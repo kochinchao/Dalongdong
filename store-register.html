@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>店家資料登錄｜街力</title>
+  <meta name="theme-color" content="#FAF3E0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF3E0;
+      --surface: #FFFFFF;
+      --surface-subtle: #FDFBF5;
+      --navy: #0D3B66;
+      --navy-hover: #082947;
+      --red: #E84A27;
+      --border: #E5DCC8;
+      --border-input: #D4CBB6;
+      --divider: #EFE9DA;
+      --text: #102A43;
+      --muted: #627485;
+      --danger: #D13426;
+      --danger-bg: #FFF5F4;
+      --font-serif: 'Noto Serif TC', 'Songti TC', serif;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部極簡列 */
+    .topbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .top-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .top-link:hover {
+      color: var(--navy);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* 簡潔標題區 */
+    .page-header {
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1.3;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+
+    .page-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .req-star {
+      color: var(--red);
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    /* 單一整合表單紙卡 */
+    .form-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 26px 32px;
+      box-shadow: 0 2px 14px rgba(13, 59, 102, 0.04);
+    }
+
+    .form-divider {
+      border: 0;
+      border-top: 1px solid var(--divider);
+      margin: 26px 0;
+    }
+
+    .group-heading {
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* 欄位 */
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .field-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+      color: #9AA8B5;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.1);
+    }
+
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* 驗證錯誤 */
+    .field.has-error .input,
+    .field.has-error .textarea,
+    .field.has-error .upload-box,
+    .field.has-error .payment-list {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--danger);
+    }
+
+    .field.has-error .error-msg {
+      display: block;
+    }
+
+    /* 店家特色列點 */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-index {
+      width: 22px;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .icon-remove-btn {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .icon-remove-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .add-link-btn {
+      margin-top: 9px;
+      margin-left: 30px;
+      padding: 4px 0;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .add-link-btn:hover:not(:disabled) {
+      color: var(--red);
+    }
+
+    .add-link-btn:disabled {
+      color: #9AA8B5;
+      cursor: default;
+    }
+
+    /* 付款方式複選 */
+    .payment-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .pay-item {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pay-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pay-chip {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-input);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+
+    .pay-item:hover .pay-chip {
+      border-color: var(--navy);
+    }
+
+    .pay-item input:checked + .pay-chip {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .other-payment {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .other-payment.is-open {
+      display: block;
+    }
+
+    /* 簡潔上傳框 */
+    .upload-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border: 1.5px dashed var(--border-input);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .upload-box:hover,
+    .upload-box.is-dragover {
+      border-color: var(--navy);
+      background: #FAF5E6;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    /* 首圖預覽 */
+    .cover-preview {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .cover-preview.has-image {
+      display: block;
+    }
+
+    .cover-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1C2B39;
+    }
+
+    .cover-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--divider);
+    }
+
+    .cover-bar-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .text-btn.danger {
+      color: var(--danger);
+    }
+
+    /* 商品圖格線 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .product-grid:empty {
+      display: none;
+    }
+
+    .thumb-card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .thumb-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #1C2B39;
+    }
+
+    .thumb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(16, 42, 67, 0.8);
+      color: #FFFFFF;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-remove:hover {
+      background: var(--danger);
+    }
+
+    /* 送出區 */
+    .submit-area {
+      margin-top: 28px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--navy-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .spinner {
+      display: none;
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .submit-btn.is-loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .submit-status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    .submit-status.is-error {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    /* 送出成功 */
+    .success-sheet {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 2px 14px rgba(13, 59, 102, 0.04);
+    }
+
+    .success-sheet.is-visible {
+      display: block;
+    }
+
+    .success-check {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .success-desc {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .success-summary {
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--divider);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .success-summary div + div {
+      margin-top: 6px;
+    }
+
+    .outline-btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .outline-btn:hover {
+      background: rgba(13, 59, 102, 0.06);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 14px 48px;
+      }
+
+      .form-sheet {
+        padding: 22px 18px 26px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">街力</a>
+      <a class="top-link" href="index.html">返回官網</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="eyebrow">台北大同區・大龍峒商圈</div>
+      <h1 class="page-title">店家資料登錄</h1>
+      <p class="page-desc">請填寫店家資訊並上傳照片，<span class="req-star">*</span> 為必填項目。</p>
+    </div>
+
+    <form id="storeForm" class="form-sheet" novalidate>
+      <div class="group-heading">基本資料</div>
+
+      <!-- 店名 -->
+      <div class="field" id="group-storeName">
+        <div class="label-row">
+          <label class="field-label" for="storeName">店名<span class="req-star">*</span></label>
+        </div>
+        <input
+          type="text"
+          id="storeName"
+          name="storeName"
+          class="input"
+          placeholder="請輸入完整店名"
+          maxlength="80"
+          required
+        />
+        <div class="error-msg">請填寫店名</div>
+      </div>
+
+      <!-- 店家分類（單選） -->
+      <div class="field" id="group-category">
+        <div class="label-row">
+          <label class="field-label">店家分類<span class="req-star">*</span></label>
+          <span class="field-meta">單選</span>
+        </div>
+        <div class="payment-list" id="categoryGrid" role="radiogroup" aria-label="店家分類">
+          <label class="pay-item">
+            <input type="radio" name="category" value="小吃店" />
+            <span class="pay-chip">小吃店</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="咖啡廳" />
+            <span class="pay-chip">咖啡廳</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="文創商店" />
+            <span class="pay-chip">文創商店</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="傳統老店 / 伴手禮" />
+            <span class="pay-chip">傳統老店 / 伴手禮</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="飲品 / 甜品" />
+            <span class="pay-chip">飲品 / 甜品</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="生活選物 / 零售" />
+            <span class="pay-chip">生活選物 / 零售</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="category" value="其他" id="categoryOtherRadio" />
+            <span class="pay-chip">其他</span>
+          </label>
+        </div>
+        <div id="otherCategoryWrap" class="other-payment">
+          <input
+            type="text"
+            id="otherCategoryText"
+            class="input"
+            placeholder="請註明店家分類（例：早午餐、居酒屋、手作教室）"
+            maxlength="40"
+          />
+        </div>
+        <div class="error-msg">請選擇店家分類</div>
+      </div>
+
+      <!-- 店家特色 -->
+      <div class="field" id="group-features">
+        <div class="label-row">
+          <label class="field-label">店家特色<span class="req-star">*</span></label>
+          <span class="field-meta">請列點 1～3 項</span>
+        </div>
+        <div id="featureList" class="feature-list"></div>
+        <button type="button" id="addFeatureBtn" class="add-link-btn">＋ 新增特色</button>
+        <div class="error-msg">請至少填寫第 1 點店家特色</div>
+      </div>
+
+      <!-- 營業時間 -->
+      <div class="field" id="group-businessHours">
+        <div class="label-row">
+          <label class="field-label" for="businessHours">營業時間<span class="req-star">*</span></label>
+        </div>
+        <textarea
+          id="businessHours"
+          name="businessHours"
+          class="textarea"
+          placeholder="例：週二至週日 10:00–20:00（週一公休）"
+          maxlength="300"
+          required
+        ></textarea>
+        <div class="error-msg">請填寫營業時間</div>
+      </div>
+
+      <!-- 付款方式 -->
+      <div class="field" id="group-paymentMethods">
+        <div class="label-row">
+          <label class="field-label">付款方式<span class="req-star">*</span></label>
+          <span class="field-meta">可複選</span>
+        </div>
+        <div class="payment-list" id="paymentGrid">
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="現金" />
+            <span class="pay-chip">現金</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="LINE Pay" />
+            <span class="pay-chip">LINE Pay</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="街口支付" />
+            <span class="pay-chip">街口支付</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="信用卡" />
+            <span class="pay-chip">信用卡</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="Apple Pay / Google Pay" />
+            <span class="pay-chip">Apple / Google Pay</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="台灣 Pay" />
+            <span class="pay-chip">台灣 Pay</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="悠遊卡 / 悠遊付" />
+            <span class="pay-chip">悠遊卡 / 悠遊付</span>
+          </label>
+          <label class="pay-item">
+            <input type="checkbox" name="payment" value="其他" id="paymentOtherCheck" />
+            <span class="pay-chip">其他</span>
+          </label>
+        </div>
+        <div id="otherPaymentWrap" class="other-payment">
+          <input
+            type="text"
+            id="otherPaymentText"
+            class="input"
+            placeholder="請註明其他付款方式（例：全支付、轉帳）"
+            maxlength="100"
+          />
+        </div>
+        <div class="error-msg">請至少勾選一種付款方式</div>
+      </div>
+
+      <!-- 電話 & 網站/FB -->
+      <div class="two-col">
+        <div class="field" id="group-phone">
+          <div class="label-row">
+            <label class="field-label" for="phone">電話<span class="req-star">*</span></label>
+          </div>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="input"
+            placeholder="02-2595-xxxx 或手機"
+            maxlength="30"
+            required
+          />
+          <div class="error-msg">請填寫聯絡電話</div>
+        </div>
+
+        <div class="field" id="group-website">
+          <div class="label-row">
+            <label class="field-label" for="website">網站或 FB 連結</label>
+            <span class="field-meta">選填</span>
+          </div>
+          <input
+            type="url"
+            id="website"
+            name="website"
+            class="input"
+            placeholder="https://..."
+            maxlength="300"
+          />
+          <div class="error-msg">網址格式不正確</div>
+        </div>
+      </div>
+
+      <!-- 地址 -->
+      <div class="field" id="group-address">
+        <div class="label-row">
+          <label class="field-label" for="address">地址<span class="req-star">*</span></label>
+        </div>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          class="input"
+          placeholder="例：台北市大同區大龍街 231 號"
+          maxlength="200"
+          required
+        />
+        <div class="error-msg">請填寫店家地址</div>
+      </div>
+
+      <!-- 所屬街區（單選） -->
+      <div class="field" id="group-zone">
+        <div class="label-row">
+          <label class="field-label">所屬街區<span class="req-star">*</span></label>
+          <span class="field-meta">單選</span>
+        </div>
+        <div class="payment-list" id="zoneGrid" role="radiogroup" aria-label="所屬街區">
+          <label class="pay-item">
+            <input type="radio" name="zone" value="44坎街區" />
+            <span class="pay-chip">44坎街區</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="zone" value="大龍市場" />
+            <span class="pay-chip">大龍市場</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="zone" value="大龍夜市" />
+            <span class="pay-chip">大龍夜市</span>
+          </label>
+          <label class="pay-item">
+            <input type="radio" name="zone" value="百年廟宇" />
+            <span class="pay-chip">百年廟宇</span>
+          </label>
+        </div>
+        <div class="error-msg">請選擇所屬街區</div>
+      </div>
+
+      <hr class="form-divider" />
+      <div class="group-heading">照片上傳</div>
+
+      <!-- 首圖 -->
+      <div class="field" id="group-coverPhoto">
+        <div class="label-row">
+          <label class="field-label">商店首圖<span class="req-star">*</span></label>
+          <span id="coverCounter" class="field-meta">限 1 張</span>
+        </div>
+
+        <div id="coverDropzone" class="upload-box" tabindex="0" role="button" aria-label="上傳商店首圖">
+          <input type="file" id="coverInput" accept="image/*" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>選擇店面或招牌首圖（1 張）</span>
+        </div>
+
+        <div id="coverPreviewCard" class="cover-preview">
+          <div class="cover-img-wrap">
+            <img id="coverPreviewImg" alt="商店首圖預覽" />
+          </div>
+          <div class="cover-bar">
+            <span id="coverMetaText">已上傳</span>
+            <div class="cover-bar-actions">
+              <button type="button" id="replaceCoverBtn" class="text-btn">更換</button>
+              <button type="button" id="removeCoverBtn" class="text-btn danger">移除</button>
+            </div>
+          </div>
+        </div>
+        <div class="error-msg">請上傳 1 張商店首圖</div>
+      </div>
+
+      <!-- 商品圖 -->
+      <div class="field" id="group-productPhotos">
+        <div class="label-row">
+          <label class="field-label">商品照片<span class="req-star">*</span></label>
+          <span id="productCounter" class="field-meta">0 / 3 張</span>
+        </div>
+
+        <div id="productDropzone" class="upload-box" tabindex="0" role="button" aria-label="上傳商品照片">
+          <input type="file" id="productInput" accept="image/*" multiple />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>選擇商品照片（1～3 張，可多選）</span>
+        </div>
+
+        <div id="productPreviewGrid" class="product-grid"></div>
+        <div class="error-msg">請上傳 1～3 張商品照片</div>
+      </div>
+
+      <!-- 送出 -->
+      <div class="submit-area">
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="submitBtnText">送出資料</span>
+        </button>
+        <div id="submitStatus" class="submit-status" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+
+    <!-- 送出成功 -->
+    <section id="successPanel" class="success-sheet" aria-live="polite">
+      <div class="success-check" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h2 class="success-title">已收到您的資料</h2>
+      <p id="successDesc" class="success-desc">感謝填寫，資料與照片皆已成功送出。</p>
+      <div id="successSummary" class="success-summary"></div>
+      <button type="button" id="resetFormBtn" class="outline-btn">填寫下一筆資料</button>
+    </section>
+  </main>
+
+  <script>
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwtYiWC0-hz_P685fPmOt6GYHwqbZpyUzGl7pd-4I1uiLc2WMOFVzCux0b6OSWy9vFT/exec';
+
+    const IMAGE_CONFIG = {
+      maxDimension: 1600,
+      quality: 0.82
+    };
+
+    const state = {
+      features: [''],
+      coverPhoto: null,
+      productPhotos: [],
+      isCompressing: false,
+      isSubmitting: false
+    };
+
+    const formEl = document.getElementById('storeForm');
+    const featureListEl = document.getElementById('featureList');
+    const addFeatureBtn = document.getElementById('addFeatureBtn');
+    const categoryOtherRadio = document.getElementById('categoryOtherRadio');
+    const otherCategoryWrap = document.getElementById('otherCategoryWrap');
+    const otherCategoryText = document.getElementById('otherCategoryText');
+    const paymentOtherCheck = document.getElementById('paymentOtherCheck');
+    const otherPaymentWrap = document.getElementById('otherPaymentWrap');
+    const otherPaymentText = document.getElementById('otherPaymentText');
+
+    const coverDropzone = document.getElementById('coverDropzone');
+    const coverInput = document.getElementById('coverInput');
+    const coverPreviewCard = document.getElementById('coverPreviewCard');
+    const coverPreviewImg = document.getElementById('coverPreviewImg');
+    const coverMetaText = document.getElementById('coverMetaText');
+    const coverCounter = document.getElementById('coverCounter');
+    const replaceCoverBtn = document.getElementById('replaceCoverBtn');
+    const removeCoverBtn = document.getElementById('removeCoverBtn');
+
+    const productDropzone = document.getElementById('productDropzone');
+    const productInput = document.getElementById('productInput');
+    const productPreviewGrid = document.getElementById('productPreviewGrid');
+    const productCounter = document.getElementById('productCounter');
+
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const submitStatus = document.getElementById('submitStatus');
+    const successPanel = document.getElementById('successPanel');
+    const successDesc = document.getElementById('successDesc');
+    const successSummary = document.getElementById('successSummary');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+
+    function isGasConfigured() {
+      return (
+        typeof GAS_WEB_APP_URL === 'string' &&
+        GAS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')
+      );
+    }
+
+    // 店家特色 1~3 點
+    function renderFeatures() {
+      featureListEl.innerHTML = '';
+      state.features.forEach((val, idx) => {
+        const row = document.createElement('div');
+        row.className = 'feature-row';
+
+        const num = document.createElement('span');
+        num.className = 'feature-index';
+        num.textContent = `${idx + 1}.`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'input';
+        input.maxLength = 120;
+        input.value = val;
+        input.placeholder = idx === 0
+          ? '例：手工現做招牌餐點'
+          : `第 ${idx + 1} 點特色（選填）`;
+        input.addEventListener('input', (e) => {
+          state.features[idx] = e.target.value;
+          clearError('group-features');
+        });
+
+        row.appendChild(num);
+        row.appendChild(input);
+
+        if (state.features.length > 1) {
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'icon-remove-btn';
+          removeBtn.setAttribute('aria-label', `刪除特色 ${idx + 1}`);
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => {
+            state.features.splice(idx, 1);
+            renderFeatures();
+          });
+          row.appendChild(removeBtn);
+        }
+
+        featureListEl.appendChild(row);
+      });
+
+      const canAdd = state.features.length < 3;
+      addFeatureBtn.disabled = !canAdd;
+      addFeatureBtn.style.display = canAdd ? 'inline-block' : 'none';
+    }
+
+    addFeatureBtn.addEventListener('click', () => {
+      if (state.features.length < 3) {
+        state.features.push('');
+        renderFeatures();
+        const inputs = featureListEl.querySelectorAll('input');
+        if (inputs.length > 0) inputs[inputs.length - 1].focus();
+      }
+    });
+
+    // 店家分類「其他」
+    document.querySelectorAll('input[name="category"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isOther = categoryOtherRadio.checked;
+        otherCategoryWrap.classList.toggle('is-open', isOther);
+        if (isOther) {
+          otherCategoryText.focus();
+        } else {
+          otherCategoryText.value = '';
+        }
+        clearError('group-category');
+      });
+    });
+
+    otherCategoryText.addEventListener('input', () => clearError('group-category'));
+
+    document.querySelectorAll('input[name="zone"]').forEach((radio) => {
+      radio.addEventListener('change', () => clearError('group-zone'));
+    });
+
+    // 付款方式「其他」
+    paymentOtherCheck.addEventListener('change', () => {
+      otherPaymentWrap.classList.toggle('is-open', paymentOtherCheck.checked);
+      if (paymentOtherCheck.checked) {
+        otherPaymentText.focus();
+      } else {
+        otherPaymentText.value = '';
+      }
+      clearError('group-paymentMethods');
+    });
+
+    document.querySelectorAll('input[name="payment"]').forEach((cb) => {
+      cb.addEventListener('change', () => clearError('group-paymentMethods'));
+    });
+
+    // 圖片壓縮
+    function formatSize(bytes) {
+      if (bytes >= 1024 * 1024) {
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+      return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith('image/')) {
+          reject(new Error(`「${file.name}」不是圖片格式，請選擇 JPG、PNG 或 WebP。`));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗，請重新選擇。'));
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error(`無法讀取圖片「${file.name}」。`));
+          img.onload = () => {
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+            const maxDim = IMAGE_CONFIG.maxDimension;
+
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', IMAGE_CONFIG.quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+
+            resolve({
+              name: file.name,
+              dataUrl,
+              originalSize: file.size,
+              compressedSize: approxBytes
+            });
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setupDropzone(dropzone, inputEl, onFiles) {
+      dropzone.addEventListener('click', () => inputEl.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          inputEl.click();
+        }
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('is-dragover');
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+          onFiles(Array.from(e.dataTransfer.files));
+        }
+      });
+
+      inputEl.addEventListener('change', () => {
+        if (inputEl.files && inputEl.files.length > 0) {
+          onFiles(Array.from(inputEl.files));
+        }
+        inputEl.value = '';
+      });
+    }
+
+    async function handleCoverFiles(files) {
+      const file = files[0];
+      if (!file) return;
+      try {
+        setCompressing(true, '正在處理首圖...');
+        const compressed = await compressImageFile(file);
+        state.coverPhoto = compressed;
+        clearError('group-coverPhoto');
+        renderCoverPreview();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        setCompressing(false);
+      }
+    }
+
+    function renderCoverPreview() {
+      if (state.coverPhoto) {
+        coverDropzone.style.display = 'none';
+        coverPreviewCard.classList.add('has-image');
+        coverPreviewImg.src = state.coverPhoto.dataUrl;
+        coverMetaText.textContent = `${state.coverPhoto.name}（${formatSize(state.coverPhoto.compressedSize)}）`;
+        coverCounter.textContent = '1 / 1 張';
+      } else {
+        coverDropzone.style.display = 'flex';
+        coverPreviewCard.classList.remove('has-image');
+        coverPreviewImg.removeAttribute('src');
+        coverCounter.textContent = '限 1 張';
+      }
+    }
+
+    replaceCoverBtn.addEventListener('click', () => coverInput.click());
+    removeCoverBtn.addEventListener('click', () => {
+      state.coverPhoto = null;
+      renderCoverPreview();
+    });
+
+    async function handleProductFiles(files) {
+      const remaining = 3 - state.productPhotos.length;
+      if (remaining <= 0) {
+        alert('商品照片最多 3 張，請先刪除再重新選擇。');
+        return;
+      }
+
+      let selected = files;
+      if (files.length > remaining) {
+        alert(`商品照片最多 3 張，已自動選取前 ${remaining} 張。`);
+        selected = files.slice(0, remaining);
+      }
+
+      try {
+        setCompressing(true, `正在處理商品照片（${selected.length} 張）...`);
+        for (const file of selected) {
+          const compressed = await compressImageFile(file);
+          state.productPhotos.push(compressed);
+        }
+        clearError('group-productPhotos');
+        renderProductPreviews();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        setCompressing(false);
+      }
+    }
+
+    function renderProductPreviews() {
+      const count = state.productPhotos.length;
+      productCounter.textContent = `${count} / 3 張`;
+      productDropzone.style.display = count >= 3 ? 'none' : 'flex';
+
+      productPreviewGrid.innerHTML = '';
+      state.productPhotos.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'thumb-img-wrap';
+        const img = document.createElement('img');
+        img.src = photo.dataUrl;
+        img.alt = `商品照片 ${idx + 1}`;
+        imgWrap.appendChild(img);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'thumb-remove';
+        removeBtn.setAttribute('aria-label', `移除商品照片 ${idx + 1}`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          state.productPhotos.splice(idx, 1);
+          renderProductPreviews();
+        });
+
+        card.appendChild(imgWrap);
+        card.appendChild(removeBtn);
+        productPreviewGrid.appendChild(card);
+      });
+    }
+
+    function setCompressing(active, msg) {
+      state.isCompressing = active;
+      submitBtn.disabled = active || state.isSubmitting;
+      submitStatus.classList.remove('is-error');
+      submitStatus.textContent = active ? (msg || '處理圖片中...') : '';
+    }
+
+    setupDropzone(coverDropzone, coverInput, handleCoverFiles);
+    setupDropzone(productDropzone, productInput, handleProductFiles);
+
+    // 驗證
+    function setError(groupId, customMessage) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.classList.add('has-error');
+      if (customMessage) {
+        const errEl = group.querySelector('.error-msg');
+        if (errEl) errEl.textContent = customMessage;
+      }
+    }
+
+    function clearError(groupId) {
+      const group = document.getElementById(groupId);
+      if (group) group.classList.remove('has-error');
+    }
+
+    ['storeName', 'businessHours', 'phone', 'address', 'website'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => clearError('group-' + id));
+    });
+
+    function normalizeWebsite(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function collectAndValidate() {
+      let firstErrorGroupId = null;
+      const markError = (groupId, msg) => {
+        setError(groupId, msg);
+        if (!firstErrorGroupId) firstErrorGroupId = groupId;
+      };
+
+      const storeName = document.getElementById('storeName').value.trim();
+      if (!storeName) markError('group-storeName', '請填寫店名');
+
+      const selectedCategoryEl = document.querySelector('input[name="category"]:checked');
+      let category = '';
+      if (!selectedCategoryEl) {
+        markError('group-category', '請選擇店家分類');
+      } else if (selectedCategoryEl.value === '其他') {
+        const otherCatVal = otherCategoryText.value.trim();
+        if (!otherCatVal) {
+          markError('group-category', '請填寫其他店家分類名稱');
+        } else {
+          category = `其他（${otherCatVal}）`;
+        }
+      } else {
+        category = selectedCategoryEl.value;
+      }
+
+      const cleanedFeatures = state.features.map((f) => f.trim()).filter(Boolean).slice(0, 3);
+      if (cleanedFeatures.length === 0) {
+        markError('group-features', '請至少填寫第 1 點店家特色');
+      }
+
+      const businessHours = document.getElementById('businessHours').value.trim();
+      if (!businessHours) markError('group-businessHours', '請填寫營業時間');
+
+      const checkedPayments = Array.from(document.querySelectorAll('input[name="payment"]:checked'))
+        .map((el) => el.value);
+      const paymentMethods = [];
+      checkedPayments.forEach((val) => {
+        if (val === '其他') {
+          const otherVal = otherPaymentText.value.trim();
+          paymentMethods.push(otherVal ? `其他（${otherVal}）` : '其他');
+        } else {
+          paymentMethods.push(val);
+        }
+      });
+      if (paymentMethods.length === 0) {
+        markError('group-paymentMethods', '請至少勾選一種付款方式');
+      }
+
+      const phone = document.getElementById('phone').value.trim();
+      if (!phone) markError('group-phone', '請填寫聯絡電話');
+
+      const address = document.getElementById('address').value.trim();
+      if (!address) markError('group-address', '請填寫店家地址');
+
+      const selectedZoneEl = document.querySelector('input[name="zone"]:checked');
+      const zone = selectedZoneEl ? selectedZoneEl.value : '';
+      if (!zone) markError('group-zone', '請選擇所屬街區');
+
+      const rawWebsite = document.getElementById('website').value.trim();
+      const website = normalizeWebsite(rawWebsite);
+      if (website) {
+        try {
+          new URL(website);
+        } catch {
+          markError('group-website', '網址格式不正確');
+        }
+      }
+
+      if (!state.coverPhoto) {
+        markError('group-coverPhoto', '請上傳 1 張商店首圖');
+      }
+
+      if (state.productPhotos.length < 1 || state.productPhotos.length > 3) {
+        markError('group-productPhotos', '請上傳 1～3 張商品照片');
+      }
+
+      if (firstErrorGroupId) {
+        const target = document.getElementById(firstErrorGroupId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return null;
+      }
+
+      return {
+        storeName,
+        category,
+        features: cleanedFeatures,
+        businessHours,
+        paymentMethods,
+        phone,
+        address,
+        zone,
+        website,
+        coverPhoto: {
+          name: state.coverPhoto.name,
+          dataUrl: state.coverPhoto.dataUrl
+        },
+        productPhotos: state.productPhotos.map((p) => ({
+          name: p.name,
+          dataUrl: p.dataUrl
+        }))
+      };
+    }
+
+    function setSubmitting(active) {
+      state.isSubmitting = active;
+      submitBtn.disabled = active;
+      submitBtn.classList.toggle('is-loading', active);
+      submitBtnText.textContent = active ? '上傳中...' : '送出資料';
+    }
+
+    function showSuccess(payload) {
+      formEl.style.display = 'none';
+      successPanel.classList.add('is-visible');
+
+      const escapeHtml = (str) =>
+        String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      successSummary.innerHTML = `
+        <div><strong>店名：</strong>${escapeHtml(payload.storeName)}</div>
+        <div><strong>店家分類：</strong>${escapeHtml(payload.category)}</div>
+        <div><strong>所屬街區：</strong>${escapeHtml(payload.zone)}</div>
+        <div><strong>店家特色：</strong>${escapeHtml(payload.features.join(' ／ '))}</div>
+        <div><strong>付款方式：</strong>${escapeHtml(payload.paymentMethods.join('、'))}</div>
+        <div><strong>照片：</strong>首圖 1 張、商品照片 ${payload.productPhotos.length} 張</div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.isSubmitting || state.isCompressing) return;
+
+      const payload = collectAndValidate();
+      if (!payload) {
+        submitStatus.classList.add('is-error');
+        submitStatus.textContent = '尚有必填欄位未完成，請查看上方紅字提示。';
+        return;
+      }
+
+      if (!isGasConfigured()) {
+        submitStatus.classList.add('is-error');
+        submitStatus.textContent = '尚未設定接收網址（GAS_WEB_APP_URL）。';
+        return;
+      }
+
+      try {
+        setSubmitting(true);
+        submitStatus.classList.remove('is-error');
+        submitStatus.textContent = '正在上傳照片與資料，請稍候...';
+
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await response.text();
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error('伺服器回應異常，請稍後再試。');
+        }
+
+        if (!response.ok || result.status !== 'ok') {
+          throw new Error(result.message || '送出失敗，請稍後再試。');
+        }
+
+        showSuccess(payload);
+      } catch (err) {
+        submitStatus.classList.add('is-error');
+        submitStatus.textContent = '送出失敗：' + (err.message || '請檢查網路連線後重試');
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      formEl.reset();
+      state.features = [''];
+      state.coverPhoto = null;
+      state.productPhotos = [];
+      otherCategoryWrap.classList.remove('is-open');
+      otherPaymentWrap.classList.remove('is-open');
+      document.querySelectorAll('.field.has-error').forEach((g) => g.classList.remove('has-error'));
+      renderFeatures();
+      renderCoverPreview();
+      renderProductPreviews();
+      submitStatus.classList.remove('is-error');
+      submitStatus.textContent = '';
+      successPanel.classList.remove('is-visible');
+      formEl.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    renderFeatures();
+    renderCoverPreview();
+    renderProductPreviews();
+  </script>
+</body>
+</html>
