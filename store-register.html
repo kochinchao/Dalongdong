@@ -693,34 +693,17 @@
             <span class="pay-chip">咖啡廳</span>
           </label>
           <label class="pay-item">
+            <input type="radio" name="category" value="飲品/甜點" />
+            <span class="pay-chip">飲品/甜點</span>
+          </label>
+          <label class="pay-item">
             <input type="radio" name="category" value="文創商店" />
             <span class="pay-chip">文創商店</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="傳統老店 / 伴手禮" />
-            <span class="pay-chip">傳統老店 / 伴手禮</span>
+            <input type="radio" name="category" value="傳統老店/伴手禮" />
+            <span class="pay-chip">傳統老店/伴手禮</span>
           </label>
-          <label class="pay-item">
-            <input type="radio" name="category" value="飲品 / 甜品" />
-            <span class="pay-chip">飲品 / 甜品</span>
-          </label>
-          <label class="pay-item">
-            <input type="radio" name="category" value="生活選物 / 零售" />
-            <span class="pay-chip">生活選物 / 零售</span>
-          </label>
-          <label class="pay-item">
-            <input type="radio" name="category" value="其他" id="categoryOtherRadio" />
-            <span class="pay-chip">其他</span>
-          </label>
-        </div>
-        <div id="otherCategoryWrap" class="other-payment">
-          <input
-            type="text"
-            id="otherCategoryText"
-            class="input"
-            placeholder="請註明店家分類（例：早午餐、居酒屋、手作教室）"
-            maxlength="40"
-          />
         </div>
         <div class="error-msg">請選擇店家分類</div>
       </div>
@@ -982,9 +965,6 @@
     const formEl = document.getElementById('storeForm');
     const featureListEl = document.getElementById('featureList');
     const addFeatureBtn = document.getElementById('addFeatureBtn');
-    const categoryOtherRadio = document.getElementById('categoryOtherRadio');
-    const otherCategoryWrap = document.getElementById('otherCategoryWrap');
-    const otherCategoryText = document.getElementById('otherCategoryText');
     const paymentOtherCheck = document.getElementById('paymentOtherCheck');
     const otherPaymentWrap = document.getElementById('otherPaymentWrap');
     const otherPaymentText = document.getElementById('otherPaymentText');
@@ -1075,21 +1055,10 @@
       }
     });
 
-    // 店家分類「其他」
+    // 店家分類單選
     document.querySelectorAll('input[name="category"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const isOther = categoryOtherRadio.checked;
-        otherCategoryWrap.classList.toggle('is-open', isOther);
-        if (isOther) {
-          otherCategoryText.focus();
-        } else {
-          otherCategoryText.value = '';
-        }
-        clearError('group-category');
-      });
+      radio.addEventListener('change', () => clearError('group-category'));
     });
-
-    otherCategoryText.addEventListener('input', () => clearError('group-category'));
 
     document.querySelectorAll('input[name="zone"]').forEach((radio) => {
       radio.addEventListener('change', () => clearError('group-zone'));
@@ -1350,19 +1319,8 @@
       if (!storeName) markError('group-storeName', '請填寫店名');
 
       const selectedCategoryEl = document.querySelector('input[name="category"]:checked');
-      let category = '';
-      if (!selectedCategoryEl) {
-        markError('group-category', '請選擇店家分類');
-      } else if (selectedCategoryEl.value === '其他') {
-        const otherCatVal = otherCategoryText.value.trim();
-        if (!otherCatVal) {
-          markError('group-category', '請填寫其他店家分類名稱');
-        } else {
-          category = `其他（${otherCatVal}）`;
-        }
-      } else {
-        category = selectedCategoryEl.value;
-      }
+      const category = selectedCategoryEl ? selectedCategoryEl.value : '';
+      if (!category) markError('group-category', '請選擇店家分類');
 
       const cleanedFeatures = state.features.map((f) => f.trim()).filter(Boolean).slice(0, 3);
       if (cleanedFeatures.length === 0) {
@@ -1528,7 +1486,6 @@
       state.features = [''];
       state.coverPhoto = null;
       state.productPhotos = [];
-      otherCategoryWrap.classList.remove('is-open');
       otherPaymentWrap.classList.remove('is-open');
       document.querySelectorAll('.field.has-error').forEach((g) => g.classList.remove('has-error'));
       renderFeatures();

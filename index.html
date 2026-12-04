@@ -237,9 +237,10 @@ h1 span{display:block}
 .z-night{--zc:var(--deep);--zfg:var(--on-deep)}
 .cat-food{--pbg:var(--hot);--pfg:var(--paper)}
 .cat-cafe{--pbg:var(--amber);--pfg:var(--ink)}
+.cat-dessert{--pbg:#2E8B78;--pfg:var(--paper)}
 .cat-craft{--pbg:var(--sun);--pfg:var(--ink)}
 .cat-temple{--pbg:var(--deep);--pfg:var(--on-deep)}
-.cat-trad{--pbg:color-mix(in srgb,var(--amber) 30%,var(--paper));--pfg:var(--ink)}
+.cat-trad{--pbg:#9C5A2C;--pfg:var(--paper)}
 .cat-station{--pbg:var(--paper);--pfg:var(--ink)}
 h4{margin:0;font:600 1.1rem/1.4 var(--font-display)}
 
@@ -623,6 +624,7 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-food" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 3.5c-1.2 1.4 1.2 2.2 0 4M12.5 3.5c-1.2 1.4 1.2 2.2 0 4M17 3.5c-1.2 1.4 1.2 2.2 0 4"/></symbol>
   <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4.5 9h11v5.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.8a2.6 2.6 0 0 1 0 5.2h-2"/><path d="M8 3.5c-.8 1 .8 1.6 0 2.6M12 3.5c-.8 1 .8 1.6 0 2.6"/></symbol>
+  <symbol id="i-dessert" viewBox="0 0 24 24"><path d="M6.5 9h11l-1.3 10.5a1.5 1.5 0 0 1-1.5 1.3H9.3a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M5.5 9h13"/><path d="M14 9l1.8-5.5h2.2"/><circle cx="10.5" cy="14.5" r=".9"/><circle cx="13.8" cy="16.5" r=".9"/></symbol>
   <symbol id="i-craft" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></symbol>
   <symbol id="i-temple" viewBox="0 0 24 24"><path d="M2.5 9.5L12 4l9.5 5.5"/><path d="M4.5 9.5v10M19.5 9.5v10M2.5 19.5h19M9 19.5v-5h6v5"/></symbol>
   <symbol id="i-trad" viewBox="0 0 24 24"><path d="M12 2.5v3"/><path d="M7 8.5c0-2 2.2-3 5-3s5 1 5 3v6c0 2-2.2 3-5 3s-5-1-5-3z"/><path d="M7 11.5h10M12 17.5v3.5"/></symbol>
@@ -1039,9 +1041,11 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 /* ---------- data ---------- */
 var CATS={
   spot:{label:'景點',icon:'i-temple'},
-  cafe:{label:'咖啡廳',icon:'i-cafe'},
-  craft:{label:'文創商店',icon:'i-craft'},
   food:{label:'小吃店',icon:'i-food'},
+  cafe:{label:'咖啡廳',icon:'i-cafe'},
+  dessert:{label:'飲品/甜點',icon:'i-dessert'},
+  craft:{label:'文創商店',icon:'i-craft'},
+  trad:{label:'傳統老店/伴手禮',icon:'i-trad'},
   station:{label:'捷運站',icon:'i-station'},
   photo:{label:'拍照打卡',icon:'i-camera'},
   family:{label:'親子同遊',icon:'i-kid'},
@@ -1100,19 +1104,19 @@ var PLACES=[
   desc:'結合孔廟儒學與當代台灣設計的選物店，販售智慧毛筆、包中祈福御守，並提供多款大龍峒限定印章免費蓋印。',must:'智慧毛筆禮盒、包中御守、古蹟限定紀念章',hours:'09:00 – 18:00（週一公休）',addr:'臺北市大同區大龍街275號（孔廟園區內）',tip:'示意資料。'},
  {id:'ts',n:'龍峒花磚陶藝工坊',s:'花磚陶藝工坊',c:'craft',z:'kan',ic:'i-craft',tags:['gift','family'],lat:25.0734,lng:121.5141,r:4.9,
   desc:'從保安宮交趾陶與老街花磚汲取靈感的獨立文創工坊，展售手繪花磚吸水杯墊與療癒神獸陶偶，週末開放彩繪體驗。',must:'復古花磚杯墊、保安宮神獸陶偶、親子彩繪體驗',hours:'11:00 – 19:00（週一、二公休）',addr:'臺北市大同區哈密街（44坎街區北側）',tip:'示意資料。'},
- {id:'ic',n:'百年老香舖・漢方選物',s:'百年香舖漢方',c:'craft',z:'kan',ic:'i-trad',tags:['gift'],lat:25.0719,lng:121.5146,r:4.7,
+ {id:'ic',n:'百年老香舖・漢方選物',s:'百年香舖漢方',c:'trad',z:'kan',ic:'i-trad',tags:['gift'],lat:25.0719,lng:121.5146,r:4.7,
   desc:'見證四十四坎歲月的工藝老店，保留古早木製百子櫃，販售天然檀香平安香包、手工線香與清涼退火漢方青草茶。',must:'天然檀香平安香包、古法青草茶與洛神烏梅飲',hours:'08:30 – 19:30',addr:'臺北市大同區哈密街（保安宮前老街段）',tip:'示意資料。'},
  {id:'po',n:'早市紅燒肉鹹粥',s:'紅燒肉鹹粥',c:'food',z:'mkt',ic:'i-food',lat:25.0753,lng:121.5137,r:4.7,
   desc:'老台北人早起也要排隊的銅板早餐！大骨熬煮粒粒分明的古早味鹹粥，配上一盤外酥內嫩的現炸五花紅燒肉最銷魂。',must:'古早味鹹肉粥、現炸紅燒肉、酥炸豆腐',hours:'06:00 – 13:30（週一公休）',addr:'臺北市大同區重慶北路三段（大龍市場旁）',tip:'示意資料，只收現金。'},
  {id:'rn',n:'大龍市場手工米苔目',s:'市場手工米苔目',c:'food',z:'mkt',ic:'i-food',lat:25.0744,lng:121.5146,r:4.6,
   desc:'藏身現代化大龍市場一樓熟食區的五十年老味道！純米手作米苔目 Q 彈滑順，搭配每日現燙黑白切與甘甜大骨湯。',must:'大骨湯手工米苔目、嘴邊肉、粉腸黑白切',hours:'06:30 – 13:00（週一配合休市）',addr:'臺北市大同區重慶北路三段347號（大龍市場一樓）',tip:'示意資料。'},
- {id:'tb',n:'太和傳統老餅舖',s:'太和傳統餅舖',c:'food',z:'kan',ic:'i-trad',tags:['gift'],lat:25.0734,lng:121.5162,r:4.8,
+ {id:'tb',n:'太和傳統老餅舖',s:'太和傳統餅舖',c:'trad',z:'kan',ic:'i-trad',tags:['gift'],lat:25.0734,lng:121.5162,r:4.8,
   desc:'大龍峒飄香世代的懷舊糕餅老店，每日手工烤製古早味鳳梨酥、綠豆椪與傳統大餅，單顆零買邊走邊吃超方便。',must:'古早味鳳梨酥、咖哩滷肉綠豆椪、平安米香',hours:'08:00 – 20:30',addr:'臺北市大同區哈密街／大龍街口',tip:'示意資料。'},
  {id:'ep',n:'大龍街現桿炸蛋餅',s:'現桿炸蛋餅',c:'food',z:'night',ic:'i-food',lat:25.0712,lng:121.5160,r:4.8,
   desc:'大龍峒夜市超人氣排隊攤位！現桿麵糰下鍋半煎炸至金黃酥脆蓬鬆，包入半熟爆漿蛋與滿滿九層塔香氣四溢。',must:'招牌九層塔炸蛋餅（加自製辣醬更對味）',hours:'16:30 – 21:30（售完為止）',addr:'臺北市大同區大龍街（大龍夜市北段）',tip:'示意資料。'},
  {id:'pr',n:'三代手切黑金滷肉飯',s:'三代滷肉飯',c:'food',z:'night',ic:'i-food',lat:25.0704,lng:121.5162,r:4.7,
   desc:'從午市賣到夜市的大龍街人氣老店，手切帶皮滷肉熬出迷人膠質，淋上熱白飯再配一盅原盅苦瓜排骨湯超級滿足。',must:'手切膠質滷肉飯、滷鴨蛋、原盅苦瓜排骨湯',hours:'11:00 – 22:00',addr:'臺北市大同區大龍街（大龍夜市中段）',tip:'示意資料。'},
- {id:'tp',n:'夜市古早味黑糖豆花',s:'古早味黑糖豆花',c:'food',z:'night',ic:'i-lantern',lat:25.0695,lng:121.5158,r:4.7,
+ {id:'tp',n:'夜市古早味黑糖豆花',s:'古早味黑糖豆花',c:'dessert',z:'night',ic:'i-dessert',lat:25.0695,lng:121.5158,r:4.7,
   desc:'大龍夜市最療癒的甜品句點！傳統鹽滷豆花入口即化，搭上手炒焦香黑糖水、軟綿花生與手工 Q 彈粉粿。',must:'花生粉圓傳統豆花、黑糖粉粿刨冰',hours:'14:30 – 22:30',addr:'臺北市大同區大龍街（大龍夜市南段）',tip:'示意資料。'},
  {id:'ww',n:'萬仞宮牆',s:'萬仞宮牆',c:'spot',z:'baoan',ic:'i-camera',art:'art-wall',tags:['photo'],px:[935,652],r:4.8,
   desc:'位於孔廟南側、面向酒泉街的高大照牆，外側題有「萬仞宮牆」四字，典故出自《論語》；屋脊有雙龍拱珠、鴟吻與一整排團壽瓦當，牆後是半月形的泮池。',must:'牆面題字、屋脊雙龍、牆內泮池與泮橋',hours:'牆外全天可拍；入內參觀時間同孔廟',addr:'臺北市大同區酒泉街（孔廟南側）',
@@ -1182,7 +1186,7 @@ setTime('am');
 
 /* ---------- explorer: draggable illustrated map ---------- */
 var ZORDER=['baoan','kan','mkt','night'];
-var CATKEYS=['spot','cafe','craft','food'];
+var CATKEYS=['spot','food','cafe','dessert','craft','trad'];
 var TAGKEYS=['photo','family','gift','park','access'];
 var MW=1600,MH=1200,B={n:25.0762,s:25.0682,w:121.5105,e:121.5223};
 function ll(lat,lng){return {x:(lng-B.w)/(B.e-B.w)*MW,y:(B.n-lat)/(B.n-B.s)*MH}}
@@ -1393,10 +1397,11 @@ var GAS_STORES_API='https://script.google.com/macros/s/AKfycbwtYiWC0-hz_P685fPmO
 function mapSheetCategory(raw){
   var s=String(raw||'').trim();
   if(/咖啡/.test(s))return {c:'cafe',ic:'i-cafe',tags:[]};
-  if(/伴手禮|傳統老店|老店|餅/.test(s))return {c:'craft',ic:'i-trad',tags:['gift']};
-  if(/小吃|飲品|甜品|美食|餐/.test(s))return {c:'food',ic:'i-food',tags:[]};
-  if(/文創|選物|零售/.test(s))return {c:'craft',ic:'i-craft',tags:[]};
-  return {c:'craft',ic:'i-house',tags:[]};
+  if(/飲品|甜點|甜品|豆花|冰/.test(s))return {c:'dessert',ic:'i-dessert',tags:[]};
+  if(/傳統老店|伴手禮|老店|餅/.test(s))return {c:'trad',ic:'i-trad',tags:['gift']};
+  if(/文創/.test(s))return {c:'craft',ic:'i-craft',tags:[]};
+  if(/小吃|美食|餐/.test(s))return {c:'food',ic:'i-food',tags:[]};
+  return {c:'food',ic:'i-food',tags:[]};
 }
 function mapSheetZone(raw){
   var s=String(raw||'').trim();
