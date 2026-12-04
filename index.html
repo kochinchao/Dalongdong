@@ -236,6 +236,7 @@ h1 span{display:block}
 .z-mkt{--zc:var(--amber);--zfg:var(--ink)}
 .z-night{--zc:var(--deep);--zfg:var(--on-deep)}
 .cat-food{--pbg:var(--hot);--pfg:var(--paper)}
+.cat-restaurant{--pbg:#B84A62;--pfg:var(--paper)}
 .cat-cafe{--pbg:var(--amber);--pfg:var(--ink)}
 .cat-dessert{--pbg:#2E8B78;--pfg:var(--paper)}
 .cat-craft{--pbg:var(--sun);--pfg:var(--ink)}
@@ -623,6 +624,7 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-food" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 3.5c-1.2 1.4 1.2 2.2 0 4M12.5 3.5c-1.2 1.4 1.2 2.2 0 4M17 3.5c-1.2 1.4 1.2 2.2 0 4"/></symbol>
+  <symbol id="i-restaurant" viewBox="0 0 24 24"><path d="M6.5 3.5v6.5a2.5 2.5 0 0 0 5 0V3.5M9 3.5v17M16.5 3.5v17M16.5 3.5c2.2 1.2 3 3.4 3 6.5h-3"/></symbol>
   <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4.5 9h11v5.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M15.5 10.5h1.8a2.6 2.6 0 0 1 0 5.2h-2"/><path d="M8 3.5c-.8 1 .8 1.6 0 2.6M12 3.5c-.8 1 .8 1.6 0 2.6"/></symbol>
   <symbol id="i-dessert" viewBox="0 0 24 24"><path d="M6.5 9h11l-1.3 10.5a1.5 1.5 0 0 1-1.5 1.3H9.3a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M5.5 9h13"/><path d="M14 9l1.8-5.5h2.2"/><circle cx="10.5" cy="14.5" r=".9"/><circle cx="13.8" cy="16.5" r=".9"/></symbol>
   <symbol id="i-craft" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M16.5 13l3.5 3.5-3.5 3.5-3.5-3.5z"/></symbol>
@@ -1042,6 +1044,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 var CATS={
   spot:{label:'景點',icon:'i-temple'},
   food:{label:'小吃店',icon:'i-food'},
+  restaurant:{label:'餐廳',icon:'i-restaurant'},
   cafe:{label:'咖啡廳',icon:'i-cafe'},
   dessert:{label:'飲品/甜點',icon:'i-dessert'},
   craft:{label:'文創商店',icon:'i-craft'},
@@ -1186,7 +1189,7 @@ setTime('am');
 
 /* ---------- explorer: draggable illustrated map ---------- */
 var ZORDER=['baoan','kan','mkt','night'];
-var CATKEYS=['spot','food','cafe','dessert','craft','trad'];
+var CATKEYS=['spot','food','restaurant','cafe','dessert','craft','trad'];
 var TAGKEYS=['photo','family','gift','park','access'];
 var MW=1600,MH=1200,B={n:25.0762,s:25.0682,w:121.5105,e:121.5223};
 function ll(lat,lng){return {x:(lng-B.w)/(B.e-B.w)*MW,y:(B.n-lat)/(B.n-B.s)*MH}}
@@ -1396,11 +1399,12 @@ var z0=ZONES.baoan;centerOn(z0.lat,z0.lng,z0.zoom,false);
 var GAS_STORES_API='https://script.google.com/macros/s/AKfycbwtYiWC0-hz_P685fPmOt6GYHwqbZpyUzGl7pd-4I1uiLc2WMOFVzCux0b6OSWy9vFT/exec';
 function mapSheetCategory(raw){
   var s=String(raw||'').trim();
+  if(/餐廳/.test(s))return {c:'restaurant',ic:'i-restaurant',tags:[]};
   if(/咖啡/.test(s))return {c:'cafe',ic:'i-cafe',tags:[]};
   if(/飲品|甜點|甜品|豆花|冰/.test(s))return {c:'dessert',ic:'i-dessert',tags:[]};
   if(/傳統老店|伴手禮|老店|餅/.test(s))return {c:'trad',ic:'i-trad',tags:['gift']};
   if(/文創/.test(s))return {c:'craft',ic:'i-craft',tags:[]};
-  if(/小吃|美食|餐/.test(s))return {c:'food',ic:'i-food',tags:[]};
+  if(/小吃|美食/.test(s))return {c:'food',ic:'i-food',tags:[]};
   return {c:'food',ic:'i-food',tags:[]};
 }
 function mapSheetZone(raw){
