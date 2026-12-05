@@ -585,8 +585,14 @@ h2{isolation:isolate}
 .stories{display:grid;gap:1.2rem;margin-top:1.6rem}
 .story{background:var(--paper);border:1.5px solid var(--ink);padding:1.3rem;display:grid;gap:.7rem;align-content:start}
 .story p{color:var(--muted);font-size:.95rem}
-.story .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.story .row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
 .story .btn{min-height:44px;padding:.3rem 1.1rem;font-size:.9rem}
+.story .speak[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.aud-prog{display:none;flex:1;min-width:110px;align-items:center;gap:.5rem}
+.story.is-playing .aud-prog{display:flex}
+.aud-track{flex:1;height:5px;border-radius:999px;background:var(--line);overflow:hidden}
+.aud-track i{display:block;height:100%;width:0%;background:var(--hot);transition:width .2s linear}
+.aud-time{font:700 .75rem var(--font-mono);color:var(--muted);white-space:nowrap}
 @media(min-width:860px){.stories{grid-template-columns:repeat(3,1fr)}}
 
 /* access */
@@ -1131,9 +1137,9 @@ var QUIZ=[
  {q:'這趟有特別的目的嗎？',o:[['為考生祈福',{4:4,1:1}],['拍美照',{3:3}],['買伴手禮',{1:1,5:1,6:1}],['單純逛逛',{6:1,2:1}]]}
 ];
 var STORIES=[
- {id:'s1',t:'44 坎的街角時光',m:'街區故事',b:'大龍峒的街區從清代就逐漸成形，廟宇是生活的中心，市集沿著廟口長出來。今天走在哈密街一帶，轉角的小店仍保留著舊日的生活節奏。放慢腳步，你會看見老宅的木窗、花磚與巷口的人情。'},
- {id:'s2',t:'早市：天亮前的備料聲',m:'早市文化',b:'天還沒亮，大龍市場已經忙起來。鹹粥冒著熱氣，米苔目一碗接一碗，熟客不用開口，老闆就知道要什麼。早起來走一趟，吃到的不只是早餐，也是在地人的一天開場。'},
- {id:'s3',t:'夜市：燈亮起以後',m:'夜市美食',b:'傍晚之後，小吃街的燈一盞盞亮起。逛完古蹟，最適合來一碗豆花或黑糖刨冰收尾。白天安靜的廟埕，到了晚上換成另一種溫暖的熱鬧。'}
+ {id:'s1',t:'44 坎的街角時光',m:'街區故事',audio:'audio/s1.m4a',b:'大龍峒的街區從清代就逐漸成形，廟宇是生活的中心，市集沿著廟口長出來。今天走在哈密街一帶，轉角的小店仍保留著舊日的生活節奏。放慢腳步，你會看見老宅的木窗、花磚與巷口的人情。'},
+ {id:'s2',t:'早市：天亮前的備料聲',m:'早市文化',audio:'audio/s2.m4a',b:'天還沒亮，大龍市場已經忙起來。鹹粥冒著熱氣，米苔目一碗接一碗，熟客不用開口，老闆就知道要什麼。早起來走一趟，吃到的不只是早餐，也是在地人的一天開場。'},
+ {id:'s3',t:'夜市：燈亮起以後',m:'夜市美食',audio:'audio/s3.m4a',b:'傍晚之後，小吃街的燈一盞盞亮起。逛完古蹟，最適合來一碗豆花或黑糖刨冰收尾。白天安靜的廟埕，到了晚上換成另一種溫暖的熱鬧。'}
 ];
 
 /* ---------- helpers ---------- */
@@ -1721,25 +1727,61 @@ function showResult(id,pct,second){
 }
 renderQ();
 
-/* ---------- stories (read aloud) ---------- */
-var speaking=null;
-function stopSpeak(){if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}speaking=null;$$('.speak').forEach(function(b){b.textContent='朗讀故事';b.setAttribute('aria-pressed','false')})}
+/* ---------- stories (HTML5 audio player — works in LINE/FB/IG/Safari/Chrome) ---------- */
+var speaking=null,storyAudio=new Audio();
+storyAudio.preload='none';
+function fmtSec(sec){var n=Math.max(0,Math.floor(sec||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function stopSpeak(){
+  try{storyAudio.pause();storyAudio.currentTime=0}catch(e){}
+  if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
+  speaking=null;
+  $$('.story').forEach(function(card){
+    card.classList.remove('is-playing');
+    var bar=$('.aud-track i',card);if(bar)bar.style.width='0%';
+    var tm=$('.aud-time',card);if(tm)tm.textContent='0:00';
+  });
+  $$('.speak').forEach(function(b){b.textContent='▶ 朗讀故事';b.setAttribute('aria-pressed','false')});
+}
+function fallbackTTS(s,b){
+  if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'){
+    try{
+      var u=new SpeechSynthesisUtterance(s.t+'。'+s.b);u.lang='zh-TW';
+      u.onend=u.onerror=function(){if(speaking===s.id)stopSpeak()};
+      window.speechSynthesis.speak(u);return;
+    }catch(e){}
+  }
+  stopSpeak();toast('無法播放語音，請確認網路連線');
+}
 $('#stories').innerHTML=STORIES.map(function(s){
-  return '<article class="story" data-rise><p class="eyebrow">'+esc(s.m)+' · 約 1 分鐘</p><h3>'+esc(s.t)+'</h3><p>'+esc(s.b)+'</p><div class="row"><button type="button" class="btn btn--ghost speak" data-id="'+s.id+'" aria-pressed="false">朗讀故事</button></div></article>';
+  return '<article class="story" data-sid="'+s.id+'" data-rise><p class="eyebrow">'+esc(s.m)+' · 語音導覽</p><h3>'+esc(s.t)+'</h3><p>'+esc(s.b)+'</p><div class="row"><button type="button" class="btn btn--ghost speak" data-id="'+s.id+'" aria-pressed="false">▶ 朗讀故事</button><div class="aud-prog" aria-hidden="true"><span class="aud-track"><i></i></span><span class="aud-time">0:00</span></div></div></article>';
 }).join('');
+storyAudio.addEventListener('timeupdate',function(){
+  if(!speaking)return;
+  var card=$('.story[data-sid="'+speaking+'"]');if(!card)return;
+  var dur=storyAudio.duration||0,cur=storyAudio.currentTime||0;
+  var bar=$('.aud-track i',card);if(bar&&dur>0)bar.style.width=Math.min(100,cur/dur*100).toFixed(1)+'%';
+  var tm=$('.aud-time',card);if(tm)tm.textContent=fmtSec(cur)+(dur>0?' / '+fmtSec(dur):'');
+});
+storyAudio.addEventListener('ended',function(){if(speaking)stopSpeak()});
+storyAudio.addEventListener('error',function(){
+  if(!speaking)return;
+  var id=speaking,s=STORIES.filter(function(x){return x.id===id})[0];
+  var b=$('.speak[data-id="'+id+'"]');
+  if(s)fallbackTTS(s,b);
+});
 $$('.speak').forEach(function(b){
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){b.disabled=true;b.textContent='此瀏覽器不支援朗讀';return}
   b.addEventListener('click',function(){
     var id=b.getAttribute('data-id');
     if(speaking===id){stopSpeak();return}
     stopSpeak();
-    var s=STORIES.filter(function(x){return x.id===id})[0];
-    try{
-      var u=new SpeechSynthesisUtterance(s.t+'。'+s.b);u.lang='zh-TW';
-      u.onend=u.onerror=function(){if(speaking===id)stopSpeak()};
-      speaking=id;b.textContent='停止朗讀';b.setAttribute('aria-pressed','true');
-      window.speechSynthesis.speak(u);
-    }catch(e){stopSpeak()}
+    var s=STORIES.filter(function(x){return x.id===id})[0];if(!s)return;
+    var card=b.closest('.story');
+    speaking=id;
+    b.textContent='■ 停止朗讀';b.setAttribute('aria-pressed','true');
+    if(card)card.classList.add('is-playing');
+    storyAudio.src=s.audio;
+    var p=storyAudio.play();
+    if(p&&p.catch){p.catch(function(){if(speaking===id)fallbackTTS(s,b)})}
   });
 });
 window.addEventListener('pagehide',stopSpeak);
