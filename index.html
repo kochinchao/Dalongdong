@@ -1063,7 +1063,7 @@ var CATS={
   cafe:{label:'咖啡廳',icon:'i-cafe'},
   dessert:{label:'飲品/甜點',icon:'i-dessert'},
   craft:{label:'文創商店',icon:'i-craft'},
-  trad:{label:'傳統老店/伴手禮',icon:'i-trad'},
+  trad:{label:'伴手禮',icon:'i-gift'},
   station:{label:'捷運站',icon:'i-station'},
   photo:{label:'拍照打卡',icon:'i-camera'},
   family:{label:'親子同遊',icon:'i-kid'},
@@ -1121,6 +1121,15 @@ var PLACES=[
   desc:'哈密街與重慶北路交會處，地面嵌有昔日「大龍峒」門的標記，走過時低頭找找看，是老街散步的小彩蛋。',must:'地面門標記、老街招牌',hours:'全日開放',addr:'臺北市大同區哈密街與重慶北路三段交會處',tip:'標記實際位置請以現場為準。'},
  {id:'hb',n:'花博公園圓山園區',s:'花博公園',c:'spot',z:'',ic:'i-tree',tags:['park','family','photo'],px:[1452,640],r:4.6,
   desc:'捷運圓山站旁的大型綠地，逛完古蹟後，可以讓孩子放電、大人坐下來休息。',must:'大草地散步、親子放電、拍照',hours:'以園區公告為準',addr:'臺北市中山區玉門街1號（圓山站旁）',tip:'示意資料，開放區域以園區公告為準。'},
+ {id:'pm',n:'小紅厝月經博物館 Period Museum',s:'小紅厝',c:'spot',z:'mkt',ic:'i-house',tags:['family','access'],px:[688,332],r:5.0,
+  desc:'全台首座以月經為主題的實體展覽空間，由老屋改造為兩層樓免費參觀博物館，以溫馨互動展品與故事帶各年齡與性別認識月經文化。',
+  must:'兩層樓互動展區、月經故事牆、免費導覽',
+  hours:'週五至週日 11:00 – 18:00（週一至週四公休，特展或活動休館請見官網公告）',
+  phone:'02-2596-6992',
+  addr:'臺北市大同區重慶北路三段335巷40號',
+  website:'https://withred.org/periodmuseum',
+  gmapUrl:'https://maps.app.goo.gl/CDztYNqRUvjErXaT6',
+  tip:'免費入館，設有無障礙入口與性別友善洗手間；造訪前建議先確認官網當月開館公告。'},
  {id:'st',n:'捷運圓山站 2 號出口',s:'圓山站',c:'station',z:'',ic:'i-station',tags:['access'],lat:25.071666,lng:121.520095,r:0,
   desc:'淡水信義線，是前往大龍峒最方便的方式。出站後沿著導航步行，約 10 至 15 分鐘到孔廟與保安宮。',must:'捷運淡水信義線 R14',hours:'行駛時間以捷運公司公告為準',addr:'臺北市大同區 捷運圓山站 2 號出口',tip:''}
 ];
@@ -1149,7 +1158,7 @@ var STORIES=[
 
 /* ---------- helpers ---------- */
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k])}if(p)p.appendChild(e);return e}
-function gmap(p){var q=p.fromSheet&&p.addr?(p.n+' '+p.addr):(p.n+' 大龍峒 台北');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function gmap(p){if(p.gmapUrl)return p.gmapUrl;var q=p.fromSheet&&p.addr?(p.n+' '+p.addr):(p.n+' 大龍峒 台北');return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
 var toastT;
 function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2400)}
 function copyText(txt){
@@ -1441,7 +1450,7 @@ function mapSheetCategory(raw){
   if(/餐廳|餐館/.test(s))return {c:'restaurant',ic:'i-restaurant',tags:[]};
   if(/咖啡/.test(s))return {c:'cafe',ic:'i-cafe',tags:[]};
   if(/飲品|甜點|甜品|豆花|冰/.test(s))return {c:'dessert',ic:'i-dessert',tags:[]};
-  if(/傳統老店|伴手禮|老店|餅/.test(s))return {c:'trad',ic:'i-trad',tags:['gift']};
+  if(/伴手禮|禮盒|傳統老店|老店|餅/.test(s))return {c:'trad',ic:'i-gift',tags:[]};
   if(/文創/.test(s))return {c:'craft',ic:'i-craft',tags:[]};
   if(/小吃|美食/.test(s))return {c:'food',ic:'i-food',tags:[]};
   return {c:'food',ic:'i-food',tags:[]};
