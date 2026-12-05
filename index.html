@@ -15,6 +15,8 @@
 <meta name="theme-color" content="#0D3B66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <script type="application/ld+json">
 {
@@ -500,10 +502,13 @@ h2{isolation:isolate}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car-track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/10;position:relative;overflow:hidden;color:var(--ink);background:var(--cream)}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.is-loading::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.42) 50%,transparent 75%);background-size:200% 100%;animation:shimmer 1.15s linear infinite;pointer-events:none}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .26s ease}
+.slide.is-loaded img{opacity:1}
 .slide .ic{position:absolute;left:50%;top:46%;width:34%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);stroke-width:1.1;opacity:.55}
 .art-big{position:absolute;left:10%;top:6%;width:80%;height:82%;fill:none;stroke:none}
-.slide small{position:absolute;left:.8rem;bottom:.7rem;background:var(--paper);padding:.15rem .6rem;font-size:.78rem;font-weight:700;color:var(--ink)}
+.slide small{position:absolute;left:.8rem;bottom:.7rem;z-index:2;background:var(--paper);padding:.15rem .6rem;font-size:.78rem;font-weight:700;color:var(--ink)}
 .hours a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 .tag--live{background:var(--sun);border-color:var(--ink);color:var(--ink)}
 .art-0{background:radial-gradient(circle at 80% 24%,var(--sun) 0 14%,transparent 15%),linear-gradient(165deg,var(--cream) 0 55%,var(--amber) 100%)}
@@ -1464,9 +1469,9 @@ function loadLiveStoresFromSheet(){
         }
         var features=String(st.featuresText||'').split(/\r?\n/).map(function(line){return line.replace(/^[•・\-\*\s]+/,'').trim()}).filter(Boolean);
         var photos=[];
-        if(st.coverImg)photos.push({url:st.coverImg,cap:'店面首圖'});
+        if(st.coverImg){var cImg=fastImgUrl(st.coverImg);photos.push({url:cImg.src,fallback:cImg.fallback,cap:'店面首圖'})}
         if(Array.isArray(st.productImgs)){
-          st.productImgs.forEach(function(u,i){if(u)photos.push({url:u,cap:'商品照片 '+(i+1)})});
+          st.productImgs.forEach(function(u,i){if(u){var pImg=fastImgUrl(u);photos.push({url:pImg.src,fallback:pImg.fallback,cap:'商品照片 '+(i+1)})}});
         }
         var fullName=cleanStoreName(st.storeName);
         var shortName=makeShortMapName(fullName);
@@ -1501,8 +1506,48 @@ function loadLiveStoresFromSheet(){
       });
       buildPins();
       renderAll();
+      preloadStoreCovers();
     })
     .catch(function(){/* 離線或尚未更新 GAS 版本時安靜略過，不影響原本官網運作 */});
+}
+var preloadedImgSet={};
+function fastImgUrl(raw){
+  var u=String(raw||'').trim();
+  if(!u)return {src:'',fallback:''};
+  var m=u.match(/[?&]id=([a-zA-Z0-9_-]+)/)||u.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if(m&&m[1]){
+    var id=m[1];
+    return {
+      src:'https://lh3.googleusercontent.com/d/'+id+'=w800',
+      fallback:'https://drive.google.com/thumbnail?id='+id+'&sz=w800'
+    };
+  }
+  return {src:u,fallback:''};
+}
+function preloadImg(ph){
+  if(!ph||!ph.url||preloadedImgSet[ph.url])return;
+  preloadedImgSet[ph.url]=true;
+  var im=new Image();
+  im.referrerPolicy='no-referrer';
+  im.decoding='async';
+  im.onerror=function(){
+    if(ph.fallback&&!preloadedImgSet[ph.fallback]){
+      preloadedImgSet[ph.fallback]=true;
+      var fb=new Image();fb.referrerPolicy='no-referrer';fb.src=ph.fallback;
+    }
+  };
+  im.src=ph.url;
+}
+function preloadStoreCovers(){
+  var queue=PLACES.filter(function(p){return p.photos&&p.photos.length}).map(function(p){return p.photos[0]});
+  if(!queue.length)return;
+  var idx=0;
+  function step(){
+    if(idx>=queue.length)return;
+    preloadImg(queue[idx++]);
+    setTimeout(step,120);
+  }
+  if(window.requestIdleCallback){requestIdleCallback(step,{timeout:1500})}else{setTimeout(step,400)}
 }
 loadLiveStoresFromSheet();
 
@@ -1511,7 +1556,9 @@ var modal=$('#modal'),sheet=$('.sheet',modal),lastFocus=null;
 function slides(p){
   if(p.photos&&p.photos.length){
     return p.photos.map(function(ph,i){
-      return '<div class="slide art-'+(i%3)+'"><img src="'+esc(ph.url)+'" alt="'+esc(p.n+' '+ph.cap)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" /><small>'+esc(ph.cap)+'</small></div>';
+      var eager=i===0?'loading="eager" fetchpriority="high"':'loading="lazy"';
+      var fb=ph.fallback?' data-fb="'+esc(ph.fallback)+'"':'';
+      return '<div class="slide is-loading art-'+(i%3)+'"><img src="'+esc(ph.url)+'"'+fb+' alt="'+esc(p.n+' '+ph.cap)+'" '+eager+' decoding="async" referrerpolicy="no-referrer" /><small>'+esc(ph.cap)+'</small></div>';
     }).join('');
   }
   var caps=['店景','招牌亮點','在地氛圍'];
@@ -1519,6 +1566,19 @@ function slides(p){
     if(i===0&&p.art)return '<div class="slide art-0"><svg class="art-big" aria-hidden="true"><use href="#'+p.art+'" width="100%" height="100%"/></svg><small>插畫示意</small></div>';
     return '<div class="slide art-'+i+'"><svg class="ic" aria-hidden="true"><use href="#'+p.ic+'"/></svg><small>'+c+'（示意圖）</small></div>';
   }).join('');
+}
+function wireSlideImages(root){
+  $$('.slide img',root).forEach(function(img){
+    var slide=img.parentNode;
+    function done(){slide.classList.remove('is-loading');slide.classList.add('is-loaded')}
+    if(img.complete&&img.naturalWidth>0){done();return}
+    img.addEventListener('load',done);
+    img.addEventListener('error',function(){
+      var fb=img.getAttribute('data-fb');
+      if(fb){img.removeAttribute('data-fb');img.src=fb}
+      else{slide.classList.remove('is-loading');img.style.display='none'}
+    });
+  });
 }
 function openPlace(id,opener){
   var p=PMAP[id];if(!p)return;
@@ -1555,6 +1615,8 @@ function openPlace(id,opener){
    +(p.website?'<a class="btn btn--ghost" href="'+esc(p.website)+'" target="_blank" rel="noopener">前往網站 / FB</a>':'')
    +'<button type="button" class="btn btn--ghost" data-close>關閉</button></div></div>';
   $('#m-body').innerHTML=html;
+  wireSlideImages($('#m-body'));
+  if(p.photos&&p.photos.length>1){p.photos.slice(1).forEach(preloadImg)}
   var tr=$('#car-track'),dots=$$('#car-dots i'),prevBtn=$('.car-btn.prev'),nextBtn=$('.car-btn.next');
   if(dots.length)tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));dots.forEach(function(d,k){d.classList.toggle('on',k===i)})});
   if(prevBtn)prevBtn.addEventListener('click',function(){tr.scrollBy({left:-tr.clientWidth,behavior:reduce?'auto':'smooth'})});
