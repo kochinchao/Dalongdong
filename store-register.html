@@ -677,39 +677,39 @@
         <div class="error-msg">請填寫店名</div>
       </div>
 
-      <!-- 店家分類（單選） -->
+      <!-- 店家分類（可複選） -->
       <div class="field" id="group-category">
         <div class="label-row">
           <label class="field-label">店家分類<span class="req-star">*</span></label>
-          <span class="field-meta">單選</span>
+          <span class="field-meta">可複選</span>
         </div>
-        <div class="payment-list" id="categoryGrid" role="radiogroup" aria-label="店家分類">
+        <div class="payment-list" id="categoryGrid" role="group" aria-label="店家分類">
           <label class="pay-item">
-            <input type="radio" name="category" value="小吃店" />
+            <input type="checkbox" name="category" value="小吃店" />
             <span class="pay-chip">小吃店</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="餐廳" />
+            <input type="checkbox" name="category" value="餐廳" />
             <span class="pay-chip">餐廳</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="咖啡廳" />
+            <input type="checkbox" name="category" value="咖啡廳" />
             <span class="pay-chip">咖啡廳</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="飲品/甜點" />
+            <input type="checkbox" name="category" value="飲品/甜點" />
             <span class="pay-chip">飲品/甜點</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="文創商店" />
+            <input type="checkbox" name="category" value="文創商店" />
             <span class="pay-chip">文創商店</span>
           </label>
           <label class="pay-item">
-            <input type="radio" name="category" value="傳統老店/伴手禮" />
+            <input type="checkbox" name="category" value="傳統老店/伴手禮" />
             <span class="pay-chip">傳統老店/伴手禮</span>
           </label>
         </div>
-        <div class="error-msg">請選擇店家分類</div>
+        <div class="error-msg">請至少勾選一項店家分類</div>
       </div>
 
       <!-- 店家特色 -->
@@ -1059,9 +1059,9 @@
       }
     });
 
-    // 店家分類單選
-    document.querySelectorAll('input[name="category"]').forEach((radio) => {
-      radio.addEventListener('change', () => clearError('group-category'));
+    // 店家分類複選
+    document.querySelectorAll('input[name="category"]').forEach((cb) => {
+      cb.addEventListener('change', () => clearError('group-category'));
     });
 
     document.querySelectorAll('input[name="zone"]').forEach((radio) => {
@@ -1322,9 +1322,10 @@
       const storeName = document.getElementById('storeName').value.trim();
       if (!storeName) markError('group-storeName', '請填寫店名');
 
-      const selectedCategoryEl = document.querySelector('input[name="category"]:checked');
-      const category = selectedCategoryEl ? selectedCategoryEl.value : '';
-      if (!category) markError('group-category', '請選擇店家分類');
+      const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+        .map((el) => el.value);
+      const category = selectedCategories.join('、');
+      if (selectedCategories.length === 0) markError('group-category', '請至少勾選一項店家分類');
 
       const cleanedFeatures = state.features.map((f) => f.trim()).filter(Boolean).slice(0, 3);
       if (cleanedFeatures.length === 0) {

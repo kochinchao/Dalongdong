@@ -1181,7 +1181,7 @@ function announce(m){$('#xp-status').textContent=m}
 function pass(p){
   if(ms.mode==='route')return true;
   if(ms.mode==='zone')return p.c!=='station'&&p.z===ms.zone;
-  return p.c===ms.cat||(p.tags||[]).indexOf(ms.cat)>=0;
+  return p.c===ms.cat||(p.cats&&p.cats.indexOf(ms.cat)>=0)||(p.tags||[]).indexOf(ms.cat)>=0;
 }
 function bounds(sc){
   var vw=vp.clientWidth,vh=vp.clientHeight,sw=MW*sc,sh=MH*sc;
@@ -1268,7 +1268,8 @@ function syncControls(){
 
 /* panel */
 function rowHTML(p){
-  return '<button type="button" class="prow cat-'+p.c+'" data-id="'+p.id+'" aria-label="查看 '+esc(p.n)+' 詳細介紹"><span class="pdot" aria-hidden="true"></span><span class="pn">'+esc(p.n)+'</span><span class="parr" aria-hidden="true">›</span></button>';
+  var dotCls=ms.mode==='cat'?ms.cat:p.c;
+  return '<button type="button" class="prow cat-'+dotCls+'" data-id="'+p.id+'" aria-label="查看 '+esc(p.n)+' 詳細介紹"><span class="pdot" aria-hidden="true"></span><span class="pn">'+esc(p.n)+'</span><span class="parr" aria-hidden="true">›</span></button>';
 }
 function histHTML(list){
   return '<ol class="hist">'+list.map(function(x){return '<li><span class="yr">'+esc(x.yr)+'</span><b>'+esc(x.t)+'</b><span class="bd">'+esc(x.b)+'</span></li>'}).join('')+'</ol>';
@@ -1434,6 +1435,20 @@ function mapSheetCategory(raw){
   if(/小吃|美食/.test(s))return {c:'food',ic:'i-food',tags:[]};
   return {c:'food',ic:'i-food',tags:[]};
 }
+function mapSheetCategories(raw){
+  var parts=Array.isArray(raw)?raw:String(raw||'').split(/[、,，|｜\n]+/);
+  parts=parts.map(function(x){return String(x||'').trim()}).filter(Boolean);
+  if(!parts.length)parts=['小吃店'];
+  var cats=[],catLabels=[],tags=[],primary=null;
+  parts.forEach(function(part){
+    var info=mapSheetCategory(part);
+    if(!primary)primary=info;
+    if(cats.indexOf(info.c)===-1)cats.push(info.c);
+    if(catLabels.indexOf(part)===-1)catLabels.push(part);
+    info.tags.forEach(function(t){if(tags.indexOf(t)===-1)tags.push(t)});
+  });
+  return {c:primary.c,ic:primary.ic,cats:cats,catLabels:catLabels,tags:tags};
+}
 function mapSheetZone(raw){
   var s=String(raw||'').trim();
   if(/廟|保安宮|孔廟/.test(s))return 'baoan';
@@ -1452,7 +1467,7 @@ function loadLiveStoresFromSheet(){
       var zoneFallbackCount={};
       data.stores.forEach(function(st){
         if(!st.storeName||PMAP[st.id])return;
-        var catInfo=mapSheetCategory(st.category);
+        var catInfo=mapSheetCategories(st.category);
         var zKey=mapSheetZone(st.zone);
         var zCenter=ZONES[zKey]||ZONES.kan;
         var hasValidCoords=typeof st.lat==='number'&&typeof st.lng==='number'&&st.lat>=B.s&&st.lat<=B.n&&st.lng>=B.w&&st.lng<=B.e;
@@ -1480,7 +1495,9 @@ function loadLiveStoresFromSheet(){
           n:fullName,
           s:shortName,
           c:catInfo.c,
-          catLabel:st.category||CATS[catInfo.c].label,
+          cats:catInfo.cats,
+          catLabels:catInfo.catLabels,
+          catLabel:catInfo.catLabels.join('、')||CATS[catInfo.c].label,
           z:zKey,
           ic:catInfo.ic,
           tags:catInfo.tags,
@@ -1600,10 +1617,12 @@ function openPlace(id,opener){
   dlHtml+='<dt>地址</dt><dd>'+esc(p.addr||'台北市大同區大龍峒')+'</dd>';
   if(p.website)dlHtml+='<dt>網站 / FB</dt><dd><a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a></dd>';
 
+  var catTags=(p.catLabels&&p.catLabels.length?p.catLabels:[p.catLabel||CATS[p.c].label])
+    .map(function(lb){return '<span class="tag">'+esc(lb)+'</span>'}).join('');
   var html='<div class="car"><div class="car-track" id="car-track" tabindex="0" aria-label="照片輪播">'+slides(p)+'</div>'+carNav+'</div>'
    +'<div class="m-info"><div class="tags">'
    +(p.fromSheet?'<span class="tag tag--live">合作店家</span>':'')
-   +'<span class="tag">'+esc(p.catLabel||CATS[p.c].label)+'</span>'
+   +catTags
    +(isSt||!p.z?'':'<span class="tag">'+esc(ZONES[p.z].label)+'</span>')
    +(p.tags||[]).map(function(t){return '<span class="tag">'+esc(CATS[t].label)+'</span>'}).join('')+'</div>'
    +'<h3 id="m-title" style="font-size:1.6rem">'+esc(p.n)+'</h3>'
