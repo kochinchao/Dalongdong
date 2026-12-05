@@ -315,12 +315,9 @@ symbol.art .a-tg{font-size:9px;fill:var(--sun);letter-spacing:.04em}
 .m-mrt-d{fill:none;stroke:var(--paper);stroke-width:2.4;stroke-dasharray:10 10}
 .m-trees circle{fill:color-mix(in srgb,var(--deep) 34%,var(--sun));stroke:var(--ink);stroke-width:1.6}
 .zone-group{cursor:pointer}
-.zone-poly{fill:color-mix(in srgb,var(--zc) 14%,transparent);stroke:none;transition:fill .3s ease,opacity .3s ease;opacity:.65}
-.zone-group:hover .zone-poly{fill:color-mix(in srgb,var(--zc) 24%,transparent);opacity:.85}
-.zone-group.is-active .zone-poly{fill:color-mix(in srgb,var(--zc) 36%,transparent);stroke:none;opacity:1}
-.ztag rect{fill:color-mix(in srgb,var(--zc) 88%,var(--paper));stroke:none;opacity:.88;transition:opacity .25s}
-.zone-group.is-active .ztag rect{fill:var(--zc);opacity:1}
-.ztag text{font:900 15px var(--font-display);fill:var(--zfg);text-anchor:middle}
+.zone-poly{fill:transparent;stroke:none;transition:fill .3s ease,opacity .3s ease;opacity:0}
+.zone-group:hover .zone-poly{fill:color-mix(in srgb,var(--zc) 18%,transparent);opacity:.8}
+.zone-group.is-active .zone-poly{fill:color-mix(in srgb,var(--zc) 32%,transparent);stroke:none;opacity:1}
 .m-bank{fill:color-mix(in srgb,var(--deep) 14%,var(--paper))}
 .m-river{fill:color-mix(in srgb,var(--deep) 30%,var(--paper))}
 .m-river-w{fill:none;stroke:color-mix(in srgb,var(--deep) 55%,var(--paper));stroke-width:3;stroke-linecap:round}
@@ -372,7 +369,7 @@ symbol.art .a-tg{font-size:9px;fill:var(--sun);letter-spacing:.04em}
 .r-n{position:absolute;right:-8px;top:-8px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--hot-text);color:var(--paper);border:2px solid var(--paper);font:700 12px/20px var(--font-mono);text-align:center}
 .floating-top-left{position:absolute;top:10px;left:10px;z-index:40;pointer-events:none;max-width:calc(100% - 66px)}
 .active-zone-toast{display:inline-flex;align-items:center;gap:.4rem;background:color-mix(in srgb,var(--paper) 94%,transparent);border:1.5px solid var(--ink);border-radius:999px;padding:.25rem .7rem;font:700 .78rem/1.4 var(--font-body);max-width:100%;box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 12%,transparent)}
-.tdot{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--zc,var(--sun));border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.tdot{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--pbg,var(--zc,var(--sun)));border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
 .floating-controls{position:absolute;top:10px;right:10px;z-index:40;display:flex;flex-direction:column;gap:6px}
 .ctrl-btn{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--paper) 94%,transparent);color:var(--ink);font:900 1.05rem var(--font-body);box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 12%,transparent);transition:transform .15s,background-color .2s}
 .ctrl-btn .ic{width:19px;height:19px}
@@ -818,19 +815,15 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
             </g>
             <g class="zone-group z-baoan" data-zone="baoan" id="zoneShape-baoan">
               <path class="zone-poly" d="M 612 415 Q 720 398 845 440 Q 992 480 1022 558 Q 1032 645 965 678 Q 842 695 732 666 Q 625 630 604 532 Q 594 452 612 415 Z"/>
-              <g class="ztag" transform="translate(760,418)"><rect width="142" height="30" rx="15"/><text x="71" y="21">百年廟宇</text></g>
             </g>
             <g class="zone-group z-mkt" data-zone="mkt" id="zoneShape-mkt">
               <path class="zone-poly" d="M 402 128 Q 485 112 560 138 Q 608 165 595 258 Q 582 308 492 312 Q 405 310 392 240 Q 382 172 402 128 Z"/>
-              <g class="ztag" transform="translate(382,92)"><rect width="142" height="30" rx="15"/><text x="71" y="21">大龍市場</text></g>
             </g>
             <g class="zone-group z-kan" data-zone="kan" id="zoneShape-kan">
               <path class="zone-poly" d="M 432 456 Q 540 448 632 472 Q 668 486 664 540 Q 658 594 595 616 Q 510 634 442 608 Q 418 575 422 508 Q 424 472 432 456 Z"/>
-              <g class="ztag" transform="translate(418,628)"><rect width="136" height="30" rx="15"/><text x="68" y="21">44坎街區</text></g>
             </g>
             <g class="zone-group z-night" data-zone="night" id="zoneShape-night">
               <path class="zone-poly" d="M 692 678 Q 748 664 804 682 Q 824 775 820 885 Q 815 1005 796 1068 Q 745 1086 692 1066 Q 674 965 678 860 Q 680 750 692 678 Z"/>
-              <g class="ztag" transform="translate(828,868)"><rect width="142" height="30" rx="15"/><text x="71" y="21">大龍夜市</text></g>
             </g>
             <g class="m-rdc">
               <path d="M 150 1200 L 166 0" stroke-width="24"/><path d="M 420 1200 L 444 0" stroke-width="32"/><path d="M 1076 1200 L 1064 0" stroke-width="32"/>
@@ -1063,7 +1056,7 @@ var CATS={
   access:{label:'無障礙友善',icon:'i-access'}
 };
 var ZONES={
-  baoan:{label:'百年廟宇',short:'百年廟宇',icon:'i-temple',toast:'百年廟宇｜保安宮與孔廟',lat:25.07305,lng:121.5162,zoom:1,
+  baoan:{label:'百年廟宇',short:'百年廟宇',icon:'i-temple',toast:'百年廟宇｜保安宮與孔廟',lat:25.07315,lng:121.5155,zoom:.86,
     one:'台北孔廟與大龍峒保安宮，兩座古蹟相距約 120 公尺，走幾步就到。',
     best:'白天，保安宮傍晚也值得一看',stay:'約 1.5～2 小時',
     hist:[
@@ -1071,7 +1064,7 @@ var ZONES={
       {yr:'1927–1939',t:'台北孔廟落成',b:'孔廟於 1927 年動工，1939 年完工，用地由大龍峒的陳悅記家族捐贈。建築採閩南式風格，如今仍是安靜的文教場域。'},
       {yr:'2003',t:'保安宮獲國際肯定',b:'保安宮歷經多年修復，於 2003 年獲聯合國教科文組織亞太文化遺產保護獎。'}
     ]},
-  kan:{label:'44坎街區',short:'44坎',icon:'i-house',toast:'44坎街區｜歷史老街與文創',lat:25.0728,lng:121.5146,zoom:1.05,
+  kan:{label:'44坎街區',short:'44坎',icon:'i-house',toast:'44坎街區｜歷史老街與文創',lat:25.0728,lng:121.5146,zoom:1,
     one:'沿著哈密街，從保安宮走向重慶北路，老街的故事藏在這段路上。',
     best:'午後，店家多已營業、光線好',stay:'約 1 小時',
     hist:[
@@ -1079,13 +1072,13 @@ var ZONES={
       {yr:'街區',t:'四十四坎街',b:'四十四坎街緊鄰保安宮，據說是台北最早規劃的街道之一，兩側曾有二十二間店舖。道路拓寬後老屋多已拆除，轉角還找得到老招牌。'},
       {yr:'地標',t:'哈密街口的「大龍峒」門',b:'哈密街與重慶北路交會處，地面上嵌著昔日「大龍峒」門的標記，走過時低頭找找看。'}
     ]},
-  mkt:{label:'大龍市場',short:'大龍市場',icon:'i-basket',toast:'大龍市場｜早市銅板美食',lat:25.0748,lng:121.5141,zoom:1.05,
+  mkt:{label:'大龍市場',short:'大龍市場',icon:'i-basket',toast:'大龍市場｜早市銅板美食',lat:25.0745,lng:121.5147,zoom:1,
     one:'清晨最熱鬧的在地早市，鹹粥、米苔目與手工小吃。',
     best:'清晨到中午',stay:'約 1 小時',
     hist:[
       {yr:'日常',t:'天亮前的備料聲',b:'傳統市場天亮前就開始忙碌。早餐是在地人的一天開場，也是旅客最容易吃到道地味道的時段。'}
     ]},
-  night:{label:'大龍夜市',short:'大龍夜市',icon:'i-lantern',toast:'大龍夜市｜大龍街小吃聚落',lat:25.0704,lng:121.5160,zoom:1.05,
+  night:{label:'大龍夜市',short:'大龍夜市',icon:'i-lantern',toast:'大龍夜市｜大龍街小吃聚落',lat:25.0704,lng:121.5160,zoom:1,
     one:'緊鄰孔廟與保安宮，下午四點起亮燈，豆花與冰品是逛街收尾首選。',
     best:'傍晚之後',stay:'約 1～1.5 小時',
     hist:[
@@ -1093,22 +1086,22 @@ var ZONES={
     ]}
 };
 var PLACES=[
- {id:'bt',n:'大龍峒保安宮',s:'大龍峒保安宮',c:'spot',z:'baoan',ic:'i-temple',hero:1,lm:1,art:'art-baoan',tags:['photo'],lat:25.0734,lng:121.5155,r:4.9,
+ {id:'bt',n:'大龍峒保安宮',s:'保安宮',c:'spot',z:'baoan',ic:'i-temple',hero:1,lm:1,art:'art-baoan',tags:['photo'],lat:25.0734,lng:121.5155,r:4.9,
   desc:'榮獲聯合國教科文組織亞太文化資產獎的國定古蹟，主祀保生大帝，擁有精彩「對場作」交趾陶、剪黏與潘麗水彩繪壁畫。',must:'正殿對場作交趾陶、潘麗水彩繪壁畫、夜間點燈散步',hours:'每日 06:00 – 21:00',addr:'臺北市大同區哈密街61號',tip:'參拜請依廟方現場指引。'},
  {id:'ct',n:'臺北市孔子廟',s:'台北孔廟',c:'spot',z:'baoan',ic:'i-temple',lm:1,art:'art-kongmiao',tags:['photo','family','access'],lat:25.0727,lng:121.5169,r:4.8,
   desc:'典雅莊嚴的閩南紅磚官廟建築，不焚香燒金紙，設有六藝互動展館，是親子共學與考生祈願金榜題名的必訪地標。',must:'萬仞宮牆紅磚打卡、大成殿、六藝互動體驗室',hours:'週二至週日 08:30 – 21:00（週一公休）',addr:'臺北市大同區大龍街275號',
   facts:['參觀動線：萬仞宮牆 → 泮池與泮橋 → 櫺星門 → 儀門 → 大成殿；黌門在西側、泮宮在東側。','大成殿匾額為黑底金字「有教無類」，屋脊有孔廟特有的通天筒。','無障礙：設有無障礙停車位、輪椅通行、輪椅租借、無障礙電梯與廁所（依台北旅遊網資訊）。'],
   tip:'入內請放輕聲音，開放時間以官方公告為準。'},
- {id:'km',n:'四十四坎舊址碑',s:'四十四坎舊址',c:'spot',z:'kan',ic:'i-house',tags:['photo'],lat:25.0729,lng:121.5146,r:4.6,
+ {id:'km',n:'四十四坎舊址碑',s:'44坎舊址',c:'spot',z:'kan',ic:'i-house',tags:['photo'],lat:25.0729,lng:121.5146,r:4.6,
   desc:'清嘉慶年間大龍峒第一條計畫性商業老街遺址，當年南北兩側各建 22 間連棟店舖，奠定大龍峒繁榮商貿歷史。',must:'四十四坎舊址石碑、哈密街閩式街屋散步',hours:'全日開放',addr:'臺北市大同區哈密街（保安宮西側）',tip:'老街巷弄請尊重居民生活。'},
- {id:'lg',n:'保安宮鄰聖苑',s:'鄰聖苑庭園',c:'spot',z:'kan',ic:'i-tree',tags:['park','photo'],lat:25.0721,lng:121.5153,r:4.7,
+ {id:'lg',n:'保安宮鄰聖苑',s:'鄰聖苑',c:'spot',z:'kan',ic:'i-tree',tags:['park','photo'],lat:25.0721,lng:121.5153,r:4.7,
   desc:'位於保安宮正對面的中式古典庭園，小橋流水與涼亭綠意盎然，是走訪古蹟途中乘涼歇腳的靜謐角落。',must:'中式曲橋涼亭、遠眺保安宮山川殿全景',hours:'每日 06:00 – 21:00',addr:'臺北市大同區哈密街（保安宮正對面）',tip:''},
  {id:'ww',n:'萬仞宮牆',s:'萬仞宮牆',c:'spot',z:'baoan',ic:'i-camera',art:'art-wall',tags:['photo'],px:[935,652],r:4.8,
   desc:'位於孔廟南側、面向酒泉街的高大照牆，外側題有「萬仞宮牆」四字，典故出自《論語》；屋脊有雙龍拱珠、鴟吻與一整排團壽瓦當，牆後是半月形的泮池。',must:'牆面題字、屋脊雙龍、牆內泮池與泮橋',hours:'牆外全天可拍；入內參觀時間同孔廟',addr:'臺北市大同區酒泉街（孔廟南側）',
   facts:['牆的內側彩繪一隻麒麟。','入孔廟的正門是西側的黌門，繞進去再回頭看這面牆，是另一種視角。'],tip:'請在人行道上拍照，注意往來車輛。'},
  {id:'ml',n:'明倫堂・4D 虛擬實境劇院',s:'明倫堂',c:'spot',z:'baoan',ic:'i-kid',tags:['family'],px:[792,566],r:4.6,
   desc:'位於孔廟黌門進門左手邊的明倫堂，內有影像劇院，以 4D 虛擬實境介紹孔廟歷史與孔子生平，適合在參觀古蹟前先了解脈絡。',must:'孔廟歷史與孔子生平影片',hours:'以孔廟現場公告為準',addr:'臺北市大同區大龍街275號（孔廟內）',tip:'場次與內容以現場公告為準。'},
- {id:'hm',n:'哈密街口「大龍峒」門標記',s:'大龍峒門標記',c:'spot',z:'kan',ic:'i-camera',tags:['photo'],px:[438,513],r:4.5,
+ {id:'hm',n:'哈密街口「大龍峒」門標記',s:'大龍峒門',c:'spot',z:'kan',ic:'i-camera',tags:['photo'],px:[438,513],r:4.5,
   desc:'哈密街與重慶北路交會處，地面嵌有昔日「大龍峒」門的標記，走過時低頭找找看，是老街散步的小彩蛋。',must:'地面門標記、老街招牌',hours:'全日開放',addr:'臺北市大同區哈密街與重慶北路三段交會處',tip:'標記實際位置請以現場為準。'},
  {id:'hb',n:'花博公園圓山園區',s:'花博公園',c:'spot',z:'',ic:'i-tree',tags:['park','family','photo'],px:[1452,640],r:4.6,
   desc:'捷運圓山站旁的大型綠地，逛完古蹟後，可以讓孩子放電、大人坐下來休息。',must:'大草地散步、親子放電、拍照',hours:'以園區公告為準',addr:'臺北市中山區玉門街1號（圓山站旁）',tip:'示意資料，開放區域以園區公告為準。'},
@@ -1176,11 +1169,15 @@ var TAGKEYS=['photo','family','gift','park','access'];
 var MW=1600,MH=1200,B={n:25.0762,s:25.0682,w:121.5105,e:121.5223};
 function ll(lat,lng){return {x:(lng-B.w)/(B.e-B.w)*MW,y:(B.n-lat)/(B.n-B.s)*MH}}
 PLACES.forEach(function(p){var q=p.px?{x:p.px[0],y:p.px[1]}:ll(p.lat,p.lng);p.x=q.x;p.y=q.y;if(p.px){p.lat=B.n-q.y/MH*(B.n-B.s);p.lng=B.w+q.x/MW*(B.e-B.w)}});
-var ms={x:0,y:0,scale:1,min:.6,max:1.55,cat:'all',zone:'baoan',route:null,sel:null,touched:false,
+var ms={x:0,y:0,scale:1,min:.6,max:1.55,mode:'cat',cat:'spot',zone:'baoan',route:null,sel:null,touched:false,
   drag:false,moved:false,sx:0,sy:0,mx:0,my:0,vx:0,vy:0,lx:0,ly:0,lt:0,inertia:null,ptrs:new Map(),pd:0,ps:1,pcx:0,pcy:0};
 var vp=$('#mapViewport'),world=$('#mapWorld'),pinsL=$('#pinsLayer'),hint=$('#swipeHint');
 function announce(m){$('#xp-status').textContent=m}
-function pass(p){return ms.cat==='all'||p.c===ms.cat||(p.tags||[]).indexOf(ms.cat)>=0}
+function pass(p){
+  if(ms.mode==='route')return true;
+  if(ms.mode==='zone')return p.c!=='station'&&p.z===ms.zone;
+  return p.c===ms.cat||(p.tags||[]).indexOf(ms.cat)>=0;
+}
 function bounds(sc){
   var vw=vp.clientWidth,vh=vp.clientHeight,sw=MW*sc,sh=MH*sc;
   return {minX:Math.min(0,vw-sw),maxX:sw<vw?(vw-sw)/2:0,minY:Math.min(0,vh-sh),maxY:sh<vh?(vh-sh)/2:0};
@@ -1225,11 +1222,12 @@ function buildPins(){
   });
 }
 function buildChips(){
-  var c='<button type="button" class="cbtn" data-cat="all" aria-pressed="true">全部</button>';
-  CATKEYS.forEach(function(k){c+='<button type="button" class="cbtn cat-'+k+'" data-cat="'+k+'" aria-pressed="false"><i class="dot"></i>'+CATS[k].label+'</button>'});
+  var c='';
+  CATKEYS.forEach(function(k){c+='<button type="button" class="cbtn cat-'+k+'" data-cat="'+k+'" aria-pressed="'+(k===ms.cat?'true':'false')+'"><i class="dot"></i>'+CATS[k].label+'</button>'});
   $('#cat-chips').innerHTML=c;
   $$('#cat-chips .cbtn').forEach(function(b){b.addEventListener('click',function(){
-    ms.cat=b.getAttribute('data-cat');ms.route=null;renderAll();
+    ms.mode='cat';ms.cat=b.getAttribute('data-cat');ms.route=null;renderAll();
+    if(ms.cat==='spot'){var z0=ZONES.baoan;centerOn(z0.lat,z0.lng,z0.zoom,true)}
     if(b.scrollIntoView){try{b.scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'})}catch(e){}}
     announce('符合條件 '+PLACES.filter(function(p){return p.c!=='station'&&pass(p)}).length+' 處');
   })});
@@ -1249,17 +1247,18 @@ function updateMap(){
     if(ms.route&&inR[p.id]){var i=document.createElement('i');i.className='r-n';i.setAttribute('aria-hidden','true');i.textContent=inR[p.id];pin.appendChild(i)}
     if(ok&&p.c!=='station')vis++;
   });
-  $$('.zone-group').forEach(function(g){g.classList.toggle('is-active',g.getAttribute('data-zone')===ms.zone&&!ms.route)});
+  $$('.zone-group').forEach(function(g){g.classList.toggle('is-active',ms.mode==='zone'&&g.getAttribute('data-zone')===ms.zone)});
   var z=ZONES[ms.zone];
-  var zc=$('#toastDot');zc.parentNode.className='active-zone-toast z-'+ms.zone;
-  $('#toastText').textContent=ms.route?'路線 '+ms.route+'｜'+ROUTES[ms.route-1].title:(ms.cat==='all'?z.label+'｜共 '+vis+' 處':CATS[ms.cat].label+'｜共 '+vis+' 處');
+  var zc=$('#toastDot');
+  zc.parentNode.className='active-zone-toast '+(ms.mode==='zone'?'z-'+ms.zone:'cat-'+ms.cat);
+  $('#toastText').textContent=ms.route?'路線 '+ms.route+'｜'+ROUTES[ms.route-1].title:(ms.mode==='zone'?z.label+'｜共 '+vis+' 處':CATS[ms.cat].label+'｜共 '+vis+' 處');
   var rl=$('#route-layer');rl.innerHTML='';
   if(ms.route){var pts=ROUTES[ms.route-1].stops.map(function(s){return PMAP[s[0]]});
     el('path',{class:'r-line',d:pts.map(function(p,i){return (i?'L':'M')+p.x+' '+p.y}).join(' ')},rl)}
 }
 function syncControls(){
-  $$('#cat-chips .cbtn').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cat')===ms.cat))});
-  $$('#zone-bar .zbtn').forEach(function(b){b.setAttribute('aria-pressed',String(!ms.route&&b.getAttribute('data-zone')===ms.zone))});
+  $$('#cat-chips .cbtn').forEach(function(b){b.setAttribute('aria-pressed',String(ms.mode==='cat'&&b.getAttribute('data-cat')===ms.cat))});
+  $$('#zone-bar .zbtn').forEach(function(b){b.setAttribute('aria-pressed',String(ms.mode==='zone'&&b.getAttribute('data-zone')===ms.zone))});
 }
 
 /* panel */
@@ -1271,28 +1270,28 @@ function histHTML(list){
 }
 function zoneNavUrl(k){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台北 大龍峒 '+ZONES[k].label)}
 function zoneHTML(k){
-  var z=ZONES[k],on=ms.cat!=='all',L=PLACES.filter(function(p){return p.c!=='station'&&pass(p)&&(on||p.z===k)});
-  var list=L.length?'<div class="plist">'+L.map(rowHTML).join('')+'</div>':'<p class="empty">目前沒有「'+esc(CATS[ms.cat].label)+'」，換個分類試試。</p>';
-  var title=on?esc(CATS[ms.cat].label)+'（全區）':esc(z.label);
+  var z=ZONES[k],isCat=ms.mode==='cat',L=PLACES.filter(function(p){return p.c!=='station'&&pass(p)});
+  var list=L.length?'<div class="plist">'+L.map(rowHTML).join('')+'</div>':'<p class="empty">目前沒有「'+esc(isCat?CATS[ms.cat].label:z.label)+'」資料，換個分類試試。</p>';
+  var title=isCat?esc(CATS[ms.cat].label):esc(z.label);
+  var foot=isCat?'':'<div class="zfoot"><details class="zhist-box"><summary>'+esc(z.label)+'・在地歷史與故事</summary>'+histHTML(z.hist)+'</details>'
+   +'<a class="btn btn--ghost" href="'+zoneNavUrl(k)+'" target="_blank" rel="noopener" style="width:100%">Google 地圖導航到'+esc(z.short)+'</a></div>';
   return '<div class="zcol">'
-   +'<div class="ph"><div class="ph-meta"><h3 id="pb-title" tabindex="-1">'+title+'</h3><span class="ph-count">'+L.length+' 處</span></div>'+(on?'<button type="button" class="link-btn" data-act="clear">顯示全部</button>':'')+'</div>'
+   +'<div class="ph"><div class="ph-meta"><h3 id="pb-title" tabindex="-1">'+title+'</h3><span class="ph-count">'+L.length+' 處</span></div></div>'
    +list
-   +'<div class="zfoot"><details class="zhist-box"><summary>'+esc(z.label)+'・在地歷史與故事</summary>'+histHTML(z.hist)+'</details>'
-   +'<a class="btn btn--ghost" href="'+zoneNavUrl(k)+'" target="_blank" rel="noopener" style="width:100%">Google 地圖導航到'+esc(z.short)+'</a></div>'
+   +foot
    +'</div>';
 }
 function routeHTML(){
   var r=ROUTES[ms.route-1];
   return '<div class="zcol"><div class="pn-sec"><h3 id="pb-title" tabindex="-1">路線 '+r.id+'｜'+esc(r.title)+'</h3>'
    +'<div class="tags"><span class="tag">'+esc(r.len)+'</span><span class="tag">適合：'+esc(r.who)+'</span></div><p class="fit">'+esc(r.fit)+'</p></div>'
-   +'<button type="button" class="link-btn back" data-act="all">← 回到街區介紹</button></div>'
+   +'<button type="button" class="link-btn back" data-act="spot">← 回到景點地圖</button></div>'
    +'<ol class="timeline">'+r.stops.map(function(s){var p=PMAP[s[0]];return '<li><span class="t">'+esc(s[1])+'</span><button type="button" class="pname" data-id="'+p.id+'">'+esc(p.n)+'</button><span class="nt">'+esc(s[2])+'</span></li>'}).join('')+'</ol>';
 }
 function bindBody(b){
   $$('[data-act]',b).forEach(function(n){n.addEventListener('click',function(){
     var a=n.getAttribute('data-act');
-    if(a==='all')setZone('baoan',true);
-    else if(a==='clear'){ms.cat='all';renderAll();announce('已清除篩選')}
+    if(a==='spot'||a==='all')resetToSpots();
   })});
   $$('.prow',b).forEach(function(n){var id=n.getAttribute('data-id');n.addEventListener('click',function(){openPlace(id,n)})});
   $$('.pname',b).forEach(function(n){n.addEventListener('click',function(){openPlace(n.getAttribute('data-id'),n)})});
@@ -1309,18 +1308,24 @@ function renderBanner(){
   var r=ROUTES[ms.route-1];
   b.hidden=false;
   b.innerHTML='<span>地圖正在標示：路線 '+r.id+'｜'+esc(r.title)+'</span><button type="button" class="link-btn" id="route-clear">清除路線</button>';
-  $('#route-clear').addEventListener('click',function(){setZone('baoan')});
+  $('#route-clear').addEventListener('click',resetToSpots);
 }
 function renderAll(){syncControls();updateMap();renderBody();renderBanner()}
+function resetToSpots(){
+  ms.mode='cat';ms.cat='spot';ms.zone='baoan';ms.route=null;ms.sel=null;
+  renderAll();
+  var z=ZONES.baoan;centerOn(z.lat,z.lng,z.zoom,true);
+  announce('已回到景點地圖與大龍峒保安宮');
+}
 function setZone(k,focusBody){
-  ms.zone=k;ms.route=null;ms.sel=null;
+  ms.mode='zone';ms.zone=k;ms.route=null;ms.sel=null;
   renderAll();
   var z=ZONES[k];centerOn(z.lat,z.lng,z.zoom,true);
   announce('已移到'+z.label);
   if(focusBody){var t=$('#pb-title');if(t)t.focus({preventScroll:true})}
 }
 function showRoute(id){
-  ms.route=id;ms.cat='all';ms.sel=null;
+  ms.mode='route';ms.route=id;ms.sel=null;
   renderAll();
   $('.map-card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   fitPts(ROUTES[id-1].stops.map(function(s){return PMAP[s[0]]}));
@@ -1370,7 +1375,7 @@ function endPtr(e){
 }
 window.addEventListener('pointerup',endPtr);
 window.addEventListener('pointercancel',endPtr);
-$('#btnRecenter').addEventListener('click',function(){dismissHint();setZone('baoan')});
+$('#btnRecenter').addEventListener('click',function(){dismissHint();resetToSpots()});
 $('#btnZoomIn').addEventListener('click',function(){zoomBy(1.2)});
 $('#btnZoomOut').addEventListener('click',function(){zoomBy(.83)});
 window.addEventListener('resize',function(){apply(false)});
@@ -1379,6 +1384,41 @@ var z0=ZONES.baoan;centerOn(z0.lat,z0.lng,z0.zoom,false);
 
 /* ---------- 動態載入 Google Sheet 合作店家至官網地圖 ---------- */
 var GAS_STORES_API='https://script.google.com/macros/s/AKfycbwtYiWC0-hz_P685fPmOt6GYHwqbZpyUzGl7pd-4I1uiLc2WMOFVzCux0b6OSWy9vFT/exec';
+function cleanStoreName(raw){
+  return String(raw||'').replace(/[（(]\s*佛系徵求接班人\s*[)）]/g,'').trim();
+}
+var SHORT_NAME_MAP={
+  '大龍峒熊會長油飯':'熊會長油飯',
+  '重慶北路3313老麵攤':'老麵攤',
+  '紅燈籠臭豆腐大腸麵線':'紅燈籠臭豆腐',
+  '重慶豆漿炸蛋餅':'重慶炸蛋餅',
+  '百年老店 柴寮鯊魚煙•排骨酥麵':'柴寮鯊魚煙',
+  '燦津 呷滷肉飯米粉湯':'燦津滷肉飯',
+  '唐山婆古早味炸肉-大同店':'唐山婆炸肉',
+  '花生舉人咖啡店（舉人豆花）':'舉人豆花',
+  '舉人豆花':'舉人豆花',
+  'Chew The Day 嚼日子':'嚼日子',
+  'JOMO Coffee 大龍店':'JOMO咖啡',
+  'OOPARTS 咖啡':'OOPARTS',
+  'Vis Cafe 圓山店（窩是咖啡）':'Vis Cafe',
+  '漫嶼 Manyu':'漫嶼',
+  'KADOKIN Café角金咖啡':'角金咖啡',
+  '魚の棧(魚之棧)':'魚之棧',
+  '阿伯快樂雞蛋糕':'阿伯雞蛋糕',
+  '綠境 Aroma':'綠境'
+};
+function makeShortMapName(fullName){
+  if(SHORT_NAME_MAP[fullName])return SHORT_NAME_MAP[fullName];
+  var s=fullName
+    .replace(/[（(][^）)]*[）)]/g,'')
+    .replace(/[-－—]\s*[^-－—]*店$/,'')
+    .replace(/^(大龍峒|百年老店\s*|台北\s*)/,'')
+    .replace(/(大龍店|圓山店|大同店)$/,'')
+    .trim();
+  if(!s)s=fullName;
+  if(s.length>6)s=s.slice(0,6);
+  return s;
+}
 function mapSheetCategory(raw){
   var s=String(raw||'').trim();
   if(/餐廳|餐館/.test(s))return {c:'restaurant',ic:'i-restaurant',tags:[]};
@@ -1428,10 +1468,11 @@ function loadLiveStoresFromSheet(){
         if(Array.isArray(st.productImgs)){
           st.productImgs.forEach(function(u,i){if(u)photos.push({url:u,cap:'商品照片 '+(i+1)})});
         }
-        var shortName=st.storeName.length>8?st.storeName.slice(0,8)+'…':st.storeName;
+        var fullName=cleanStoreName(st.storeName);
+        var shortName=makeShortMapName(fullName);
         var place={
           id:st.id,
-          n:st.storeName,
+          n:fullName,
           s:shortName,
           c:catInfo.c,
           catLabel:st.category||CATS[catInfo.c].label,
