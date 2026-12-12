@@ -582,38 +582,47 @@ h2{isolation:isolate}
 .tpl-item.is-cur{background:var(--deep);color:var(--on-deep)}
 .tpl-item small{flex:none;font:700 .72rem var(--font-mono);opacity:.72}
 
-.it-hint{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;margin-top:.1rem}
+.it-tools-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .75rem;border-radius:12px;background:var(--cream);margin-top:.15rem}
+.it-tools-meta{display:grid;gap:.12rem;min-width:0}
+.it-tools-walk{font:700 .8rem var(--font-body);color:var(--deep)}
+.it-hint{font-size:.74rem;color:var(--muted)}
+.opt-route-btn{flex:none;min-height:36px;padding:.2rem .85rem;border-radius:999px;border:1.5px solid var(--deep);background:#fff;color:var(--deep);font:700 .8rem var(--font-body);display:inline-flex;align-items:center;gap:.35rem;transition:background-color .16s,color .16s,transform .14s}
+.opt-route-btn:hover{background:var(--deep);color:var(--on-deep)}
+.opt-route-btn:active{transform:scale(.97)}
+.opt-route-btn svg{width:15px;height:15px;flex:none}
 .it-list{display:grid;gap:0;position:relative}
-.it-stop{display:grid;gap:0;position:relative;transition:transform .12s}
-.it-stop.is-dragging{z-index:20}
-.it-stop.is-dragging .it-card{box-shadow:0 16px 34px rgba(13,59,102,.24);border-color:var(--deep)}
-.it-stop.is-dragging .it-gap{opacity:0;pointer-events:none}
-.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.85rem .9rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.65rem;transition:box-shadow .16s,border-color .16s}
-.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding-bottom:.55rem;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
-.it-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .45rem;min-width:0}
-.it-drag{width:24px;height:28px;margin-left:-4px;border:0;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none}
-.it-drag:hover{color:var(--deep)}
-.it-stop.is-dragging .it-drag{cursor:grabbing;color:var(--hot-text)}
+.it-stop{display:grid;gap:0;position:relative}
+.it-stop.is-drag-src .it-card{opacity:.28;border-style:dashed;border-color:var(--deep);box-shadow:none}
+.it-drag-ghost{position:fixed;z-index:90;pointer-events:none;margin:0;border-radius:16px;background:#fff;border:2px solid var(--deep);box-shadow:0 20px 44px rgba(13,59,102,.32);transform:scale(1.02);opacity:.96;will-change:top;overflow:hidden}
+.it-drop-line{position:fixed;z-index:88;pointer-events:none;height:4px;border-radius:999px;background:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 22%,transparent);display:flex;align-items:center;justify-content:center;transition:top .07s ease-out}
+.it-drop-line::after{content:"放開插入這裡";position:absolute;padding:.14rem .62rem;border-radius:999px;background:var(--hot);color:#fff;font:700 .72rem/1.2 var(--font-body);white-space:nowrap;box-shadow:0 4px 12px rgba(201,59,30,.3)}
+.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.82rem .88rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.62rem;transition:box-shadow .16s,border-color .16s,opacity .16s}
+.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding-bottom:.52rem;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+.it-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .42rem;min-width:0}
+.it-drag{width:30px;height:32px;margin:-4px 0 -4px -6px;border:0;border-radius:8px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1.05rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
+.it-drag:hover{background:var(--cream);color:var(--deep)}
+.it-drag:active{cursor:grabbing;background:var(--cream);color:var(--hot-text)}
 .it-time{font:700 .9rem var(--font-mono);color:var(--hot-text);letter-spacing:.02em}
 .it-stay{font:600 .76rem var(--font-body);color:var(--muted);white-space:nowrap}
-.it-role{font:700 .74rem var(--font-body);color:var(--deep);padding:.1rem .48rem;border-radius:999px;background:var(--cream);white-space:nowrap}
+.it-role{font:700 .73rem var(--font-body);color:var(--deep);padding:.1rem .46rem;border-radius:999px;background:var(--cream);white-space:nowrap}
 .it-rm-btn{flex:none;width:30px;height:30px;margin:-4px -4px -4px 0;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:.9rem;display:grid;place-items:center;transition:background-color .15s,color .15s}
 .it-rm-btn:hover{background:#fee2e2;color:#b91c1c}
-.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:.75rem;align-items:start}
+.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:.75rem;align-items:stretch}
 @media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 98px;gap:1rem}}
-.it-body{min-width:0;display:grid;gap:.24rem;align-content:start}
+.it-body{min-width:0;display:grid;gap:.26rem;align-content:start}
 .it-name{background:none;border:0;padding:0;text-align:left;font:700 1.06rem/1.32 var(--font-display);color:var(--ink);cursor:pointer}
 .it-name:hover{color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
 .it-open{font-size:.76rem;color:#15803d;font-weight:600}
 .it-open.is-warn{color:#b45309}
-.it-note{font-size:.83rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.it-act{display:flex;align-items:center;gap:.4rem;margin-top:.32rem}
-.it-swap-btn{min-height:32px;padding:.18rem .72rem;border-radius:999px;border:0;background:var(--cream);color:var(--deep);font:700 .78rem var(--font-body);white-space:nowrap;transition:background-color .16s,color .16s}
-.it-swap-btn:hover,.it-swap-btn[aria-expanded="true"]{background:var(--deep);color:var(--on-deep)}
-.it-thumb{width:86px;height:86px;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
+.it-note{font-size:.83rem;line-height:1.52;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it-side{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.44rem;width:88px;flex:none}
+@media(min-width:560px){.it-side{width:98px}}
+.it-thumb{width:88px;height:88px;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
 @media(min-width:560px){.it-thumb{width:98px;height:98px}}
 .it-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .it-thumb .ic{width:28px;height:28px;color:var(--deep);opacity:.65}
+.it-swap-btn{width:100%;min-height:30px;padding:.16rem .45rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--deep) 18%,var(--line));background:var(--cream);color:var(--deep);font:700 .78rem var(--font-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.24rem;transition:background-color .16s,color .16s,border-color .16s}
+.it-swap-btn:hover,.it-swap-btn[aria-expanded="true"]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
 
 /* Connector between cards: walking time + "+" insert button */
 .it-gap{position:relative;display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.58rem 0;transition:opacity .15s}
@@ -685,12 +694,23 @@ h2{isolation:isolate}
 .events .when{font:700 .85rem var(--font-mono);letter-spacing:.05em;color:var(--hot-text)}
 .events span:last-child{color:var(--muted);font-size:.9rem}
 
-/* access */
-.access{display:grid;gap:1.2rem}
-.acc{padding:1.3rem 0;border-top:1.5px solid var(--ink);display:grid;gap:.5rem;align-content:start}
-.acc p{color:var(--muted);font-size:.95rem}
-.acc .btn{justify-self:start;min-height:44px;font-size:.9rem;padding:.3rem 1.1rem}
-@media(min-width:760px){.access{grid-template-columns:repeat(3,1fr);column-gap:2rem}}
+/* access: icon-first quick utility cards */
+.util-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:760px){.util-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
+.util-card{display:flex;flex-direction:column;gap:.55rem;padding:1.05rem .95rem;border-radius:16px;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));color:var(--ink);text-decoration:none;box-shadow:0 4px 12px rgba(13,59,102,.05);transition:transform .16s,box-shadow .16s,border-color .16s}
+.util-card:hover{transform:translateY(-2px);border-color:var(--deep);box-shadow:0 10px 22px rgba(13,59,102,.12)}
+.util-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.util-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.util-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.util-ic--mrt{background:#fee2e2;color:#b91c1c}
+.util-ic--bike{background:#fef3c7;color:#b45309}
+.util-ic--park{background:#dbeafe;color:#1d4ed8}
+.util-ic--wc{background:#dcfce7;color:#15803d}
+.util-go{width:28px;height:28px;border-radius:999px;background:var(--cream);color:var(--deep);display:grid;place-items:center;font-size:.85rem;font-weight:700;transition:background-color .16s,color .16s}
+.util-card:hover .util-go{background:var(--deep);color:var(--on-deep)}
+.util-card h3{font:700 1.05rem/1.25 var(--font-display);color:var(--ink);margin:0}
+.util-meta{font:700 .78rem/1.35 var(--font-body);color:var(--deep)}
+.util-sub{font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:auto}
 
 /* vision + faq */
 .phases{display:grid;gap:0;margin-top:1.4rem}
@@ -1055,27 +1075,45 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
     <div class="sec-head" data-rise>
       <p class="eyebrow">Access</p>
       <h2 id="h-access">交通與<span class="hl">實用資訊</span></h2>
-      <p>搭捷運最方便。自駕的旅客，先把停車場與公廁位置標好。</p>
+      <p>點擊卡片立即開啟 Google 地圖導航或查看最近站點。</p>
     </div>
-    <div class="access">
-      <div class="acc" data-rise>
-        <h3>大眾運輸</h3>
-        <p>搭乘捷運淡水信義線到圓山站，從 2 號出口出站，步行約 10 至 15 分鐘到孔廟與保安宮一帶。</p>
-        <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8F%B0%E5%8C%97%E5%AD%94%E5%BB%9F&amp;travelmode=walking" target="_blank" rel="noopener">圓山站步行到孔廟</a>
-      </div>
-      <div class="acc" data-rise>
-        <h3>YouBike 站點</h3>
-        <p>站點與還車位置正在整理。出發前可先在地圖查看孔廟與保安宮周邊的站點。</p>
-        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=YouBike%20%E5%A4%A7%E9%BE%8D%E5%B3%92" target="_blank" rel="noopener">在地圖查看 YouBike</a>
-      </div>
-      <div class="acc" data-rise>
-        <h3>自駕：停車與公廁</h3>
-        <p>假日周邊車位較緊，建議先找好停車場。逛街區時，也可以先看公廁位置。</p>
-        <div class="res-actions">
-          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">附近停車場</a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%85%AC%E5%85%B1%E5%BB%81%E6%89%80" target="_blank" rel="noopener">附近公廁</a>
+    <div class="util-grid">
+      <a class="util-card" data-rise href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%8D%B7%E9%81%8B%E5%9C%93%E5%B1%B1%E7%AB%992%E8%99%9F%E5%87%BA%E5%8F%A3&amp;destination=%E5%8F%B0%E5%8C%97%E5%AD%94%E5%BB%9F&amp;travelmode=walking" target="_blank" rel="noopener">
+        <div class="util-top">
+          <span class="util-ic util-ic--mrt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M8 17l-2 4M16 17l2 4"/></svg></span>
+          <span class="util-go" aria-hidden="true">↗</span>
         </div>
-      </div>
+        <h3>捷運圓山站</h3>
+        <span class="util-meta">紅線 R14 · 2 號出口</span>
+        <span class="util-sub">步行約 6–10 分鐘抵保安宮與孔廟</span>
+      </a>
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=YouBike%20%E5%A4%A7%E9%BE%8D%E5%B3%92" target="_blank" rel="noopener">
+        <div class="util-top">
+          <span class="util-ic util-ic--bike" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="16.5" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/><path d="M6.5 16.5l4-7.5h4l3 7.5M10.5 9l1.5 7.5M13.5 6.5h3"/></svg></span>
+          <span class="util-go" aria-hidden="true">↗</span>
+        </div>
+        <h3>YouBike</h3>
+        <span class="util-meta">借還車即時查詢</span>
+        <span class="util-sub">圓山站・孔廟・保安宮周邊站點</span>
+      </a>
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">
+        <div class="util-top">
+          <span class="util-ic util-ic--park" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3.5a2.5 2.5 0 0 1 0 5H10"/></svg></span>
+          <span class="util-go" aria-hidden="true">↗</span>
+        </div>
+        <h3>附近停車場</h3>
+        <span class="util-meta">自駕停車導航</span>
+        <span class="util-sub">大龍國小地下・保安宮周邊車位</span>
+      </a>
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%85%AC%E5%85%B1%E5%BB%81%E6%89%80" target="_blank" rel="noopener">
+        <div class="util-top">
+          <span class="util-ic util-ic--wc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><path d="M6.5 11.5a2.5 2.5 0 0 1 5 0V15H10v5H8v-5H6.5z"/><circle cx="16.5" cy="6" r="2"/><path d="M14.5 11.5a2 2 0 0 1 4 0l1 4.5h-2v4h-2v-4h-2z"/></svg></span>
+          <span class="util-go" aria-hidden="true">↗</span>
+        </div>
+        <h3>公共廁所</h3>
+        <span class="util-meta">無障礙＆親子友善</span>
+        <span class="util-sub">孔廟・保安宮・大龍市場・花博</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1985,43 +2023,166 @@ function getStayDuration(p){
   if(placeHasCat(p,'food'))return 45;
   return 45;
 }
-function getWalkMinutes(a,b){
-  if(!a||!b)return 5;
+function getWalkMeters(a,b){
+  if(!a||!b)return 360;
   var lat1=a.lat||25.073,lng1=a.lng||121.515,lat2=b.lat||25.073,lng2=b.lng||121.515;
   var R=6371000,toR=Math.PI/180;
   var dLat=(lat2-lat1)*toR,dLng=(lng2-lng1)*toR;
   var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dLng/2)*Math.sin(dLng/2);
-  var dist=2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
-  var mins=Math.round((dist*1.28)/72);
-  return Math.max(2,Math.min(30,mins));
+  return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))*1.28;
 }
+function getWalkMinutes(a,b){
+  if(!a||!b)return 5;
+  return Math.max(2,Math.min(30,Math.round(getWalkMeters(a,b)/72)));
+}
+/* 每個景點／店家精準 6 字以內特色標籤（不與營業時間衝突） */
+var PLACE_TAG_MAP={
+  bt:'百年國定古蹟',
+  ct:'紅磚儒學古蹟',
+  km:'清代商業老街',
+  lg:'中式古典庭園',
+  ww:'孔廟紅牆打卡',
+  sr:'古蹟文昌祈福',
+  lj:'日式木造禪寺',
+  hb:'草地市集散步',
+  pm:'老屋特色展館',
+  '舉人豆花':'百年老宅豆花',
+  '花生舉人咖啡店（舉人豆花）':'百年老宅豆花',
+  'Chew The Day 嚼日子':'老宅手作貝果',
+  '素園藏書':'老宅書店茶屋',
+  'JOMO Coffee 大龍店':'自家烘焙咖啡',
+  'OOPARTS 咖啡':'昭和復古喫茶',
+  'Vis Cafe 圓山店（窩是咖啡）':'深夜古董咖啡',
+  '漫嶼 Manyu':'韓系水果甜點',
+  '小里子海鮮':'預約海鮮桌菜',
+  'KADOKIN Café角金咖啡':'巷弄精品咖啡',
+  '重慶北路3313老麵攤':'深夜巷弄麵攤',
+  '紅燈籠臭豆腐大腸麵線':'酥脆臭豆腐攤',
+  '紅茶屋':'古早味冰飲店',
+  '光嶼':'貓咪療癒咖啡',
+  '阿仁炒飯':'人氣鍋氣炒飯',
+  '阿伯快樂雞蛋糕':'古早味雞蛋糕',
+  '重慶豆漿炸蛋餅':'早市人氣蛋餅',
+  '京月香':'私房質感餐館',
+  '魚の棧(魚之棧)':'創意台式熱炒',
+  '綠境 Aroma':'香料特色餐館',
+  '燦津 呷滷肉飯米粉湯':'古早味滷肉飯',
+  '第一土鵝肉':'老字號土鵝肉',
+  '唐山婆古早味炸肉-大同店':'古早味現炸肉',
+  '活力赤肉粥':'古早味赤肉粥',
+  '柴寮鯊魚煙':'百年煙燻小吃',
+  '大龍峒熊會長油飯':'早市人氣油飯',
+  '大龍峒肉羹':'古早味肉羹湯',
+  '陳員外抓餅':'酥脆手工抓餅'
+};
 function roleLabelForPlace(p){
   if(!p)return '行程站點';
+  if(PLACE_TAG_MAP[p.id])return PLACE_TAG_MAP[p.id];
+  if(PLACE_TAG_MAP[p.n])return PLACE_TAG_MAP[p.n];
+  for(var k in PLACE_TAG_MAP){if(k.length>2&&p.n.indexOf(k)>=0)return PLACE_TAG_MAP[k]}
   if(p.c==='spot')return '景點探索';
-  if(placeHasCat(p,'restaurant'))return '人氣餐廳';
+  if(placeHasCat(p,'restaurant'))return '在地餐館';
   if(placeHasCat(p,'cafe'))return '特色咖啡';
   if(placeHasCat(p,'dessert'))return '飲品甜點';
-  if(placeHasCat(p,'trad'))return '伴手禮';
+  if(placeHasCat(p,'trad'))return '在地伴手禮';
   return '在地小吃';
 }
 function recalcTimeline(plan){
   if(!plan||!plan.stops)return plan;
-  var cur=plan.startMin,prev=null,openHits=0;
+  var cur=plan.startMin,prev=null,openHits=0,totalWalkMin=0,totalWalkM=0;
   plan.stops.forEach(function(st,idx){
     var pl=PMAP[st.placeId];
-    var walk=(idx===0||!prev||!pl)?0:getWalkMinutes(prev,pl);
-    if(idx>0)cur+=walk;
+    var m=(idx===0||!prev||!pl)?0:getWalkMeters(prev,pl);
+    var walk=(idx===0||!prev||!pl)?0:Math.max(2,Math.min(30,Math.round(m/72)));
+    if(idx>0){cur+=walk;totalWalkMin+=walk;totalWalkM+=m}
     st.walkFromPrev=walk;
     st.time=cur;
     st.stay=getStayDuration(pl);
+    st.role=roleLabelForPlace(pl);
     st.openInfo=pl?getOpenInfo(pl,plan.day,st.time,st.stay):{open:true,label:'',close:0};
     if(st.openInfo.open)openHits++;
     cur+=st.stay;
     prev=pl;
   });
   plan.openHits=openHits;
+  plan.totalWalkMin=totalWalkMin;
+  plan.totalWalkM=Math.round(totalWalkM);
   plan.endMin=cur;
   return plan;
+}
+/* 一鍵順路排序：兼顧「各站抵達時有營業」與「最短步行不繞路」 */
+function evalOrderScore(stops,day,startMin){
+  var cur=startMin,prev=null,openHits=0,meters=0,walkMins=0;
+  for(var i=0;i<stops.length;i++){
+    var pl=PMAP[stops[i].placeId];
+    if(i>0&&prev&&pl){
+      var m=getWalkMeters(prev,pl);
+      var w=Math.max(2,Math.min(30,Math.round(m/72)));
+      meters+=m;walkMins+=w;cur+=w;
+    }
+    var stMin=getStayDuration(pl);
+    if(!pl||getOpenInfo(pl,day,cur,stMin).open)openHits++;
+    cur+=stMin;prev=pl;
+  }
+  return {openHits:openHits,meters:meters,walkMins:walkMins};
+}
+function optimizeRouteOrder(plan){
+  if(!plan||!plan.stops||plan.stops.length<3)return {changed:false};
+  var orig=plan.stops.slice();
+  var before=evalOrderScore(orig,plan.day,plan.startMin);
+  var bestOrder=orig,bestScore=before;
+  function better(sc,ref){
+    if(sc.openHits!==ref.openHits)return sc.openHits>ref.openHits;
+    return sc.meters<ref.meters-1;
+  }
+  if(orig.length<=7){
+    var n=orig.length,arr=orig.slice(),c=new Array(n).fill(0);
+    var i=0;
+    while(i<n){
+      if(c[i]<i){
+        var k=(i%2===0)?0:c[i];
+        var tmp=arr[k];arr[k]=arr[i];arr[i]=tmp;
+        var sc=evalOrderScore(arr,plan.day,plan.startMin);
+        if(better(sc,bestScore)){bestScore=sc;bestOrder=arr.slice()}
+        c[i]++;i=0;
+      }else{c[i]=0;i++}
+    }
+  }else{
+    for(var s=0;s<orig.length;s++){
+      var rem=orig.slice(),ord=[rem.splice(s,1)[0]];
+      while(rem.length){
+        var lastPl=PMAP[ord[ord.length-1].placeId],bi=0,bd=1e9;
+        for(var j=0;j<rem.length;j++){
+          var d=getWalkMeters(lastPl,PMAP[rem[j].placeId]);
+          if(d<bd){bd=d;bi=j}
+        }
+        ord.push(rem.splice(bi,1)[0]);
+      }
+      var improved=true;
+      while(improved){
+        improved=false;
+        for(var a=0;a<ord.length-1;a++){
+          for(var b=a+2;b<ord.length;b++){
+            var cand=ord.slice(0,a+1).concat(ord.slice(a+1,b+1).reverse(),ord.slice(b+1));
+            if(better(evalOrderScore(cand,plan.day,plan.startMin),evalOrderScore(ord,plan.day,plan.startMin))){
+              ord=cand;improved=true;
+            }
+          }
+        }
+      }
+      var sc2=evalOrderScore(ord,plan.day,plan.startMin);
+      if(better(sc2,bestScore)){bestScore=sc2;bestOrder=ord}
+    }
+  }
+  var savedM=Math.round(before.meters-bestScore.meters);
+  var savedMin=before.walkMins-bestScore.walkMins;
+  var sameOrder=bestOrder.every(function(st,idx){return st.placeId===orig[idx].placeId});
+  if(sameOrder||(bestScore.openHits<=before.openHits&&savedM<25)){
+    return {changed:false};
+  }
+  plan.stops=bestOrder;
+  recalcTimeline(plan);
+  return {changed:true,savedM:Math.max(0,savedM),savedMin:Math.max(0,savedMin),openGain:bestScore.openHits-before.openHits};
 }
 
 var plState=(function(){
@@ -2105,10 +2266,10 @@ function buildPlanFromTemplate(tpl,day,startMin){
     stops.push({
       time:arrMin,
       walkFromPrev:walk,
-      role:slot.r,
+      role:roleLabelForPlace(chosen),
       pool:slot.pool,
       stay:stay,
-      note:slot.nt,
+      note:chosen.desc||slot.nt,
       placeId:chosen.id,
       openInfo:getOpenInfo(chosen,day,arrMin,stay)
     });
@@ -2206,11 +2367,80 @@ function multiStopGmapUrl(stops){
   var wp=pts.slice(1,-1).map(encodeURIComponent).join('|');
   return 'https://www.google.com/maps/dir/?api=1&origin='+orig+'&destination='+dest+(wp?'&waypoints='+wp:'')+'&travelmode=walking';
 }
+function buildSharePlanUrl(plan){
+  var base=location.href.split('?')[0].split('#')[0];
+  var ids=plan.stops.map(function(s){return s.placeId}).join(',');
+  var code=plan.day+'~'+plan.startMin+'~'+(plan.tpl?plan.tpl.id:1)+'~'+ids;
+  return base+'?plan='+encodeURIComponent(code)+'#quiz';
+}
 function planShareText(plan){
-  var durMap={short:'2～3 小時快閃',half:'半日遊',full:'一整天'};
-  return '街力｜大龍峒 AI 智慧行程\n'
-   +plan.tpl.title+'（'+DAY_NAMES[plan.day]+' '+fmtClock(plan.startMin)+'–'+fmtClock(plan.endMin||plan.startMin)+' · '+durMap[plan.tpl.dur]+'）\n'
-   +plan.stops.map(function(s,i){var p=PMAP[s.placeId];return (i+1)+'. '+fmtClock(s.time)+' ['+s.role+'] '+(p?p.n:'')+'（停留約 '+s.stay+' 分）'}).join('\n');
+  var shareUrl=buildSharePlanUrl(plan);
+  var walkTxt=plan.totalWalkMin?('・總步行約 '+plan.totalWalkMin+' 分'):'';
+  return '🗺️ 街力｜大龍峒 AI 智慧行程\n'
+   +plan.tpl.title+'\n'
+   +'📅 '+DAY_NAMES[plan.day]+' '+fmtClock(plan.startMin)+'–'+fmtClock(plan.endMin||plan.startMin)+'（共 '+plan.stops.length+' 站'+walkTxt+'）\n\n'
+   +plan.stops.map(function(s,i){
+     var p=PMAP[s.placeId];
+     return (i+1)+'. '+fmtClock(s.time)+' '+(p?p.n:'')+'（'+s.role+'・停留 '+s.stay+' 分）';
+   }).join('\n')
+   +'\n\n🔗 開啟這份專屬行程＆一鍵導航：\n'+shareUrl;
+}
+var pendingSharedPlan=(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('plan');
+    if(!q)return null;
+    var parts=q.split('~');
+    if(parts.length<4)return null;
+    var d=parseInt(parts[0],10),sm=parseInt(parts[1],10),tid=parseInt(parts[2],10);
+    var ids=parts[3].split(',').map(function(x){return x.trim()}).filter(Boolean);
+    if(isNaN(d)||d<0||d>6||isNaN(sm)||!ids.length)return null;
+    return {day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,scrolled:false};
+  }catch(e){return null}
+})();
+function tryRestoreSharedPlan(isLiveLoaded){
+  if(!pendingSharedPlan)return false;
+  var sp=pendingSharedPlan;
+  var found=sp.ids.filter(function(id){return !!PMAP[id]});
+  if(found.length<sp.ids.length&&!isLiveLoaded)return false;
+  if(!found.length){pendingSharedPlan=null;return false}
+  var tpl=null;
+  for(var i=0;i<PLAN_TEMPLATES.length;i++){if(PLAN_TEMPLATES[i].id===sp.tplId){tpl=PLAN_TEMPLATES[i];break}}
+  if(!tpl)tpl=PLAN_TEMPLATES[0];
+  plState.mode='plan';
+  plState.day=sp.day;
+  plState.startMin=sp.startMin;
+  plState.dur=tpl.dur||'half';
+  plState.tplId=tpl.id;
+  plState.ranked=rankTemplates(plState.day,plState.startMin,plState.dur,plState.who,plState.vibe);
+  var stops=found.map(function(id){
+    var np=PMAP[id];
+    return {
+      time:0,walkFromPrev:0,
+      role:roleLabelForPlace(np),
+      pool:(np.c==='spot')?'spot_any':(placeHasCat(np,'restaurant')?'restaurant':placeHasCat(np,'cafe')?'cafe':'snack'),
+      stay:getStayDuration(np),
+      note:np.desc||'',
+      placeId:id,
+      openInfo:{open:true,label:'',close:0}
+    };
+  });
+  plState.plan=recalcTimeline({tpl:tpl,day:sp.day,startMin:sp.startMin,stops:stops,openHits:0,endMin:sp.startMin});
+  plState.view='result';
+  plState.swapIdx=-1;
+  plState.addAtIdx=-1;
+  plState.customized=true;
+  var shouldScroll=!sp.scrolled;
+  sp.scrolled=true;
+  if(isLiveLoaded||found.length===sp.ids.length)pendingSharedPlan=null;
+  renderPlanner();
+  if(shouldScroll){
+    setTimeout(function(){
+      var qz=$('#quiz');
+      if(qz)qz.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      toast('已載入分享的專屬大龍峒行程');
+    },120);
+  }
+  return true;
 }
 function thumbHtml(pl){
   if(pl&&pl.photos&&pl.photos.length){
@@ -2231,58 +2461,96 @@ function wireDragReorder(listEl){
   if(!listEl||!plState.plan||plState.plan.stops.length<2)return;
   $$('.it-drag',listEl).forEach(function(handle){
     handle.addEventListener('pointerdown',function(e){
+      if(e.button&&e.button!==0)return;
       e.preventDefault();
       var item=handle.closest('.it-stop');
-      if(!item)return;
-      if(plState.swapIdx!==-1||plState.addAtIdx!==-1){
-        plState.swapIdx=-1;plState.addAtIdx=-1;
-      }
+      var card=item&&item.querySelector('.it-card');
+      if(!item||!card)return;
       var dragIdx=parseInt(item.getAttribute('data-idx'),10);
-      var startY=e.clientY,moved=false;
-      item.classList.add('is-dragging');
+      var stops=Array.from(listEl.children);
+      var cards=stops.map(function(li){return li.querySelector('.it-card')});
+      var sy0=window.scrollY;
+      var slots=cards.map(function(c){
+        var r=c.getBoundingClientRect();
+        return {top:r.top+sy0,bottom:r.bottom+sy0,mid:r.top+sy0+r.height/2,h:r.height};
+      });
+      var cr=card.getBoundingClientRect();
+      var startClientY=e.clientY,curClientY=e.clientY;
+      var offsetY=e.clientY-cr.top;
+      var moved=false,insertPos=dragIdx,rafId=null;
+
+      var ghost=card.cloneNode(true);
+      var gSwap=ghost.querySelector('.swap-box');if(gSwap)gSwap.remove();
+      ghost.className='it-card it-drag-ghost';
+      ghost.style.left=cr.left+'px';
+      ghost.style.width=cr.width+'px';
+      ghost.style.top=cr.top+'px';
+      document.body.appendChild(ghost);
+
+      var dropLine=document.createElement('div');
+      dropLine.className='it-drop-line';
+      dropLine.style.left=cr.left+'px';
+      dropLine.style.width=cr.width+'px';
+      dropLine.style.display='none';
+      document.body.appendChild(dropLine);
+
+      item.classList.add('is-drag-src');
       try{handle.setPointerCapture(e.pointerId)}catch(err){}
-      function onMove(ev){
-        var dy=ev.clientY-startY;
-        if(Math.abs(dy)>4)moved=true;
-        item.style.transform='translate3d(0,'+dy+'px,0)';
-        var rect=item.getBoundingClientRect();
-        var mid=rect.top+rect.height/2;
-        var siblings=Array.from(listEl.children);
-        for(var i=0;i<siblings.length;i++){
-          var sib=siblings[i];
-          if(sib===item)continue;
-          var sr=sib.getBoundingClientRect();
-          var smid=sr.top+sr.height/2;
-          if(i<dragIdx&&mid<smid){
-            var arr=plState.plan.stops;
-            var tmp=arr[dragIdx];arr[dragIdx]=arr[i];arr[i]=tmp;
-            listEl.insertBefore(item,sib);
-            startY-=sr.height;
-            dragIdx=i;
-            break;
-          }else if(i>dragIdx&&mid>smid){
-            var arr2=plState.plan.stops;
-            var tmp2=arr2[dragIdx];arr2[dragIdx]=arr2[i];arr2[i]=tmp2;
-            listEl.insertBefore(item,sib.nextSibling);
-            startY+=sr.height;
-            dragIdx=i;
-            break;
-          }
+
+      function updatePos(){
+        var gTop=curClientY-offsetY;
+        ghost.style.top=gTop+'px';
+        var gDocMid=gTop+window.scrollY+cr.height/2;
+        var pos=slots.length;
+        for(var i=0;i<slots.length;i++){
+          if(gDocMid<slots[i].mid){pos=i;break}
         }
+        insertPos=pos;
+        if(pos===dragIdx||pos===dragIdx+1){
+          dropLine.style.display='none';
+        }else{
+          var docY;
+          if(pos===0)docY=slots[0].top-10;
+          else if(pos>=slots.length)docY=slots[slots.length-1].bottom+10;
+          else docY=(slots[pos-1].bottom+slots[pos].top)/2;
+          dropLine.style.display='flex';
+          dropLine.style.top=(docY-window.scrollY-2)+'px';
+        }
+      }
+      function autoScroll(){
+        var vh=window.innerHeight,edge=76,step=0;
+        if(curClientY<edge)step=-Math.ceil((edge-curClientY)/8);
+        else if(curClientY>vh-edge)step=Math.ceil((curClientY-(vh-edge))/8);
+        if(step){window.scrollBy(0,step);updatePos()}
+        rafId=requestAnimationFrame(autoScroll);
+      }
+      function onMove(ev){
+        curClientY=ev.clientY;
+        if(Math.abs(curClientY-startClientY)>5)moved=true;
+        updatePos();
       }
       function onEnd(){
         window.removeEventListener('pointermove',onMove);
         window.removeEventListener('pointerup',onEnd);
         window.removeEventListener('pointercancel',onEnd);
-        item.classList.remove('is-dragging');
-        item.style.transform='';
-        if(moved){
+        if(rafId)cancelAnimationFrame(rafId);
+        if(ghost.parentNode)ghost.parentNode.removeChild(ghost);
+        if(dropLine.parentNode)dropLine.parentNode.removeChild(dropLine);
+        item.classList.remove('is-drag-src');
+        var toIdx=insertPos>dragIdx?insertPos-1:insertPos;
+        if(moved&&toIdx!==dragIdx){
+          var arr=plState.plan.stops;
+          var movedStop=arr.splice(dragIdx,1)[0];
+          arr.splice(toIdx,0,movedStop);
+          plState.swapIdx=-1;
+          plState.addAtIdx=-1;
           recalcTimeline(plState.plan);
           plState.customized=true;
           renderPlanner();
-          toast('已調整順序，行程時間與步行距離已自動更新');
+          toast('已移動至第 '+(toIdx+1)+' 站，時間與步行距離已自動更新');
         }
       }
+      rafId=requestAnimationFrame(autoScroll);
       window.addEventListener('pointermove',onMove);
       window.addEventListener('pointerup',onEnd);
       window.addEventListener('pointercancel',onEnd);
@@ -2312,6 +2580,7 @@ function generatePlan(forceTplId,openResult){
   renderPlanner();
 }
 function onStoresLoadedForPlanner(){
+  if(tryRestoreSharedPlan(true))return;
   if(!plState.customized){generatePlan(plState.tplId,false)}
 }
 function renderOptionBtn(a,attrs){
@@ -2382,9 +2651,8 @@ function renderPlanner(){
 
   if(!plState.plan){generatePlan(null,true);return}
   var p=plState.plan;
-  var base=location.href.split('#')[0];
   var shareTxt=planShareText(p);
-  var lineHref='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(base)+'&text='+encodeURIComponent(shareTxt);
+  var lineHref='https://line.me/R/share?text='+encodeURIComponent(shareTxt);
   var gdirHref=multiStopGmapUrl(p.stops);
   var tplFiltered=PLAN_TEMPLATES.filter(function(t){return plState.tplFilter==='all'||t.dur===plState.tplFilter});
 
@@ -2458,11 +2726,13 @@ function renderPlanner(){
         +'<div class="it-card-main">'
           +'<div class="it-body">'
             +'<button type="button" class="it-name" data-pid="'+pl.id+'">'+esc(pl.n)+'</button>'
-            +'<span class="it-open'+(s.openInfo.open?'':' is-warn')+'">'+(s.openInfo.open?'● 營業 '+esc(s.openInfo.label):'⚠ 留意打烊（建議換一家）')+'</span>'
+            +'<span class="it-open'+(s.openInfo.open?'':' is-warn')+'">'+(s.openInfo.open?'● 營業 '+esc(s.openInfo.label):'⚠ 留意打烊（建議更換）')+'</span>'
             +'<span class="it-note">'+esc(s.note)+'</span>'
-            +(alts.total?'<div class="it-act"><button type="button" class="it-swap-btn" data-toggle-swap="'+idx+'" aria-expanded="'+isOpenSwap+'">'+(isOpenSwap?'收起 ▴':'⇄ 換一家')+'</button></div>':'')
           +'</div>'
-          +'<button type="button" class="it-thumb" data-pid="'+pl.id+'" aria-label="查看 '+esc(pl.n)+' 介紹">'+thumbHtml(pl)+'</button>'
+          +'<div class="it-side">'
+            +'<button type="button" class="it-thumb" data-pid="'+pl.id+'" aria-label="查看 '+esc(pl.n)+' 介紹">'+thumbHtml(pl)+'</button>'
+            +(alts.total?'<button type="button" class="it-swap-btn" data-toggle-swap="'+idx+'" aria-expanded="'+isOpenSwap+'" aria-label="更換 '+esc(pl.n)+'">'+(isOpenSwap?'收起 ▴':'⇄ 換')+'</button>':'')
+          +'</div>'
         +'</div>'
         +swapPanel
       +'</div>'
@@ -2475,8 +2745,13 @@ function renderPlanner(){
   var endAddHtml='<div class="it-end-add"><button type="button" class="it-end-btn" data-open-add="'+endIdx+'" aria-expanded="'+isAddEnd+'">'+(isAddEnd?'收起選單 ▴':'＋ 在最後新增一站')+'</button></div>'+(isAddEnd?buildAddBox(endIdx):'');
 
   var navSvg='<svg class="act-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
+  var optSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5V12a4 4 0 0 1 4-4h4a4 4 0 0 0 4-4v0"/></svg>';
   var lineSvg='<span class="line-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.3 1.7c-.1.4-.3 1.5 1.3.8 1.6-.7 8.4-4.9 10.6-8.4.8-1.1 1.3-2.3 1.3-3.5C24 6.6 18.6 3 12 3zm-4.2 10.2H5.6a.6.6 0 0 1-.6-.6V9.2a.6.6 0 1 1 1.2 0v2.8h1.6a.6.6 0 1 1 0 1.2zm2.2-.6a.6.6 0 1 1-1.2 0V9.2a.6.6 0 1 1 1.2 0v3.4zm4.8 0a.6.6 0 0 1-.6.6.6.6 0 0 1-.5-.2l-1.9-2.5v2.1a.6.6 0 1 1-1.2 0V9.2a.6.6 0 0 1 .6-.6.6.6 0 0 1 .5.2l1.9 2.5V9.2a.6.6 0 1 1 1.2 0v3.4zm3.9-2.3a.6.6 0 1 1 0 1.2h-1.6v.5h1.6a.6.6 0 1 1 0 1.2h-2.2a.6.6 0 0 1-.6-.6V9.2a.6.6 0 0 1 .6-.6h2.2a.6.6 0 1 1 0 1.2h-1.6v.5h1.6z"/></svg></span>';
   var copySvg='<svg class="act-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var toolsBarHtml='<div class="it-tools-bar">'
+   +'<div class="it-tools-meta"><span class="it-tools-walk">🚶 總步行約 '+(p.totalWalkMin||0)+' 分鐘</span><span class="it-hint">按住 ⋮⋮ 可拖曳排序，點「＋」插入新站</span></div>'
+   +(p.stops.length>=3?'<button type="button" class="opt-route-btn" id="pl-opt-route" title="依地理位置與營業時間自動排最順路動線">'+optSvg+'<span>一鍵順路排序</span></button>':'')
+   +'</div>';
 
   var resHtml='<article class="pl-card pl-result" aria-labelledby="res-t">'
    +'<div class="res-topbar">'
@@ -2487,14 +2762,14 @@ function renderPlanner(){
      +'<h3 id="res-t">'+esc(p.tpl.title)+'</h3>'
      +'<p class="fit">'+esc(p.tpl.fit)+'</p>'
      +'<div class="res-all-wrap"><button type="button" class="quiet-link" id="pl-toggle-all" style="padding:0">'+(plState.showAllTpls?'收合全部 24 種組合 ▴':'查看全部 '+PLAN_TEMPLATES.length+' 種行程組合 ▾')+'</button>'+drawerHtml+'</div>'
-     +'<p class="it-hint">⋮⋮ 按住每張卡片左上把手可滑動換順序，點區塊間「＋」可插入行程</p>'
+     +toolsBarHtml
    +'</div>'
    +'<ol class="it-list" id="it-list">'+stopsHtml+'</ol>'
    +endAddHtml
    +'<div class="res-actions">'
      +'<a class="res-nav-btn" href="'+gdirHref+'" target="_blank" rel="noopener">'+navSvg+'<span>開始導航</span></a>'
      +'<div class="res-sub-acts">'
-       +'<a class="res-sub-btn is-line" target="_blank" rel="noopener" href="'+lineHref+'" aria-label="透過 LINE 分享行程">'+lineSvg+'<span>LINE 分享</span></a>'
+       +'<a class="res-sub-btn is-line" target="_blank" rel="noopener" href="'+lineHref+'" aria-label="透過 LINE 分享這份行程">'+lineSvg+'<span>LINE 分享</span></a>'
        +'<button type="button" class="res-sub-btn" id="r-copy">'+copySvg+'<span>複製行程</span></button>'
      +'</div>'
    +'</div></article>';
@@ -2504,6 +2779,23 @@ function renderPlanner(){
   wireDragReorder($('#it-list'));
 
   $('#pl-edit').addEventListener('click',function(){plState.view='setup';plState.swapIdx=-1;plState.addAtIdx=-1;renderPlanner()});
+  var optBtn=$('#pl-opt-route');
+  if(optBtn)optBtn.addEventListener('click',function(){
+    var res=optimizeRouteOrder(plState.plan);
+    if(res.changed){
+      plState.swapIdx=-1;
+      plState.addAtIdx=-1;
+      plState.customized=true;
+      renderPlanner();
+      var msg='已優化為最順路動線！';
+      if(res.savedMin>0)msg+='省下約 '+res.savedMin+' 分鐘步行（減少 '+res.savedM+' 公尺繞路）';
+      else if(res.savedM>=25)msg+='減少約 '+res.savedM+' 公尺繞路';
+      if(res.openGain>0)msg+='，並避開打烊時段';
+      toast(msg);
+    }else{
+      toast('目前的順序已經是最順路的動線囉！');
+    }
+  });
   $('#pl-next').addEventListener('click',function(){
     var list=plState.ranked||[];if(list.length<2)return;
     var sameDur=list.filter(function(x){return x.tpl.dur===plState.dur});
@@ -2585,7 +2877,7 @@ function renderPlanner(){
   })});
   $('#r-copy').addEventListener('click',function(){copyText(planShareText(plState.plan))});
 }
-renderPlanner();
+if(!tryRestoreSharedPlan(false))renderPlanner();
 
 /* ---------- spot embedded audio guide (inside detail modal) ---------- */
 var spotPlayingId=null,spotAudio=new Audio();
