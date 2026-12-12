@@ -531,8 +531,9 @@ h2{isolation:isolate}
 .m-actions{display:flex;flex-wrap:wrap;gap:.7rem}
 
 /* quiz: 2-step immersive travel app UI (Plan A) */
-.planner-shell{max-width:780px;margin:0 auto}
-.pl-card{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(1.25rem,4vw,2.2rem);box-shadow:0 20px 48px rgba(7,22,38,.28);display:grid;gap:1.45rem}
+.planner-shell{max-width:780px;margin:0 auto;min-width:0}
+.pl-card{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(1.1rem,3.6vw,2.2rem);box-shadow:0 20px 48px rgba(7,22,38,.28);display:grid;gap:1.35rem;min-width:0;max-width:100%}
+.pl-card>*{min-width:0}
 .pl-card :focus-visible{outline:2px solid var(--hot-text);outline-offset:2px}
 .pl-step{display:grid;gap:.65rem}
 .pl-label{font:700 .86rem var(--font-body);color:var(--deep);display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
@@ -590,13 +591,13 @@ h2{isolation:isolate}
 .opt-route-btn:hover{background:var(--deep);color:var(--on-deep)}
 .opt-route-btn:active{transform:scale(.97)}
 .opt-route-btn svg{width:15px;height:15px;flex:none}
-.it-list{display:grid;gap:0;position:relative}
-.it-stop{display:grid;gap:0;position:relative}
+.it-list{display:grid;gap:0;position:relative;min-width:0}
+.it-stop{display:grid;gap:0;position:relative;min-width:0;max-width:100%}
 .it-stop.is-drag-src .it-card{opacity:.28;border-style:dashed;border-color:var(--deep);box-shadow:none}
 .it-drag-ghost{position:fixed;z-index:90;pointer-events:none;margin:0;border-radius:16px;background:#fff;border:2px solid var(--deep);box-shadow:0 20px 44px rgba(13,59,102,.32);transform:scale(1.02);opacity:.96;will-change:top;overflow:hidden}
 .it-drop-line{position:fixed;z-index:88;pointer-events:none;height:4px;border-radius:999px;background:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 22%,transparent);display:flex;align-items:center;justify-content:center;transition:top .07s ease-out}
 .it-drop-line::after{content:"放開插入這裡";position:absolute;padding:.14rem .62rem;border-radius:999px;background:var(--hot);color:#fff;font:700 .72rem/1.2 var(--font-body);white-space:nowrap;box-shadow:0 4px 12px rgba(201,59,30,.3)}
-.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.82rem .88rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.62rem;transition:box-shadow .16s,border-color .16s,opacity .16s}
+.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.82rem .88rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.62rem;min-width:0;max-width:100%;overflow:hidden;transition:box-shadow .16s,border-color .16s,opacity .16s}
 .it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding-bottom:.52rem;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
 .it-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .42rem;min-width:0}
 .it-drag{width:30px;height:32px;margin:-4px 0 -4px -6px;border:0;border-radius:8px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1.05rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
@@ -634,21 +635,24 @@ h2{isolation:isolate}
 .it-end-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.25rem .95rem;border-radius:999px;border:1.5px dashed color-mix(in srgb,var(--deep) 42%,transparent);background:#fff;color:var(--deep);font:700 .82rem var(--font-body);transition:background-color .16s,border-color .16s}
 .it-end-btn:hover,.it-end-btn[aria-expanded="true"]{background:var(--cream);border-color:var(--deep)}
 
-.swap-box,.add-box{margin-top:.2rem;padding:.8rem;border-radius:14px;background:var(--cream);display:grid;gap:.55rem}
+.swap-box,.add-box{margin-top:.2rem;padding:.72rem;border-radius:14px;background:var(--cream);display:grid;gap:.48rem;min-width:0;max-width:100%;overflow:hidden}
 .add-box{margin-bottom:.45rem;border:1px solid color-mix(in srgb,var(--deep) 18%,transparent)}
-.swap-box-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:700 .8rem var(--font-body);color:var(--deep)}
-.swap-sec-h{font:700 .76rem var(--font-body);color:var(--muted);padding:.35rem .2rem .1rem;letter-spacing:.03em}
+.swap-box-h{display:flex;align-items:center;justify-content:space-between;gap:.45rem;font:700 .8rem var(--font-body);color:var(--deep);min-width:0}
+.swap-box-h span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swap-close-x{flex:none;width:26px;height:26px;border-radius:999px;border:0;background:rgba(13,59,102,.08);color:var(--deep);font-size:.82rem;display:grid;place-items:center}
+.swap-close-x:hover{background:var(--deep);color:#fff}
+.swap-sec-h{font:700 .75rem var(--font-body);color:var(--muted);padding:.3rem .15rem .08rem;letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .swap-sec-h:first-child{padding-top:0}
-.swap-opts{display:grid;gap:.38rem;max-height:280px;overflow-y:auto}
-.swap-opt{display:flex;align-items:center;gap:.65rem;width:100%;text-align:left;padding:.45rem .6rem;border-radius:10px;border:1px solid transparent;background:#fff;color:var(--ink);font-size:.85rem;transition:border-color .15s}
+.swap-opts{display:grid;gap:.38rem;max-height:270px;overflow-y:auto;overflow-x:hidden;min-width:0;max-width:100%}
+.swap-opt{display:flex;align-items:center;gap:.55rem;width:100%;max-width:100%;min-width:0;text-align:left;padding:.45rem .52rem;border-radius:10px;border:1px solid transparent;background:#fff;color:var(--ink);font-size:.84rem;transition:border-color .15s;box-sizing:border-box}
 .swap-opt:hover{border-color:var(--deep)}
-.so-thumb{width:40px;height:40px;border-radius:8px;overflow:hidden;background:var(--cream);flex:none;display:grid;place-items:center}
+.so-thumb{width:38px;height:38px;border-radius:8px;overflow:hidden;background:var(--cream);flex:none;display:grid;place-items:center}
 .so-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .so-thumb .ic{width:18px;height:18px;color:var(--deep);opacity:.6}
-.so-info{min-width:0;flex:1}
-.so-info b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.so-info small{display:block;color:var(--muted);font-size:.74rem}
-.so-cat{flex:none;font:700 .7rem var(--font-body);padding:.14rem .48rem;border-radius:999px;background:var(--cream);color:var(--deep)}
+.so-info{min-width:0;flex:1;overflow:hidden}
+.so-info b{display:block;font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-info small{display:block;color:var(--muted);font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-cat{flex:none;font:700 .68rem var(--font-body);padding:.14rem .44rem;border-radius:999px;background:var(--cream);color:var(--deep);white-space:nowrap}
 
 .res-actions{display:grid;gap:.6rem;padding-top:.45rem}
 .res-nav-btn{width:100%;min-height:50px;padding:.55rem 1.1rem;border-radius:14px;background:var(--deep);border:1.5px solid var(--deep);color:var(--on-deep);font:700 .98rem var(--font-body);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:background-color .18s,border-color .18s}
@@ -680,19 +684,28 @@ h2{isolation:isolate}
 .spot-aud summary::-webkit-details-marker{display:none}
 .spot-aud details p{margin-top:.4rem;font-size:.86rem;line-height:1.65;color:var(--muted)}
 
-/* culture */
-.two{display:grid;gap:2.4rem}
-@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:3.5rem}}
-.steps{display:grid;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .9rem;padding:1rem 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);grid-row:span 2;font:700 1.5rem/1 var(--font-mono);color:var(--hot-text)}
-.steps b{font-family:var(--font-display);font-size:1.1rem}
-.steps span{color:var(--muted);font-size:.95rem}
-.events{display:grid}
-.events li{display:grid;gap:.15rem;padding:1rem 0;border-top:1px solid var(--line)}
-.events b{font:600 1.15rem var(--font-display)}
-.events .when{font:700 .85rem var(--font-mono);letter-spacing:.05em;color:var(--hot-text)}
-.events span:last-child{color:var(--muted);font-size:.9rem}
+/* festival highlight inside spot detail modal */
+.spot-fest{background:color-mix(in srgb,var(--sun) 20%,#fff);border:1.5px solid color-mix(in srgb,var(--amber) 55%,var(--line));border-radius:12px;padding:.8rem .95rem;display:grid;gap:.32rem}
+.spot-fest-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.spot-fest-k{font:700 .76rem var(--font-body);color:var(--hot-text);letter-spacing:.04em}
+.spot-fest-when{font:700 .74rem var(--font-mono);padding:.12rem .5rem;border-radius:999px;background:#fff;color:var(--deep);border:1px solid color-mix(in srgb,var(--deep) 20%,transparent)}
+.spot-fest b{font:700 1.05rem var(--font-display);color:var(--ink)}
+.spot-fest p{font-size:.86rem;line-height:1.55;color:var(--muted);margin:0}
+
+/* about dalongdong (illustrated history cards) */
+.about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:1.6rem}
+.about-stat{background:var(--cream);border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:14px;padding:.8rem .7rem;text-align:center;display:grid;gap:.15rem}
+.about-stat b{font:700 clamp(1.1rem,3.4vw,1.5rem)/1.15 var(--font-display);color:var(--deep)}
+.about-stat span{font-size:.76rem;color:var(--muted);font-weight:600}
+.about-grid{display:grid;gap:1.15rem}
+@media(min-width:820px){.about-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}}
+.about-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(13,59,102,.06);display:flex;flex-direction:column}
+.about-pic{position:relative;aspect-ratio:16/10;background:var(--cream);overflow:hidden}
+.about-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.about-era{position:absolute;left:.75rem;bottom:.65rem;padding:.18rem .6rem;border-radius:999px;background:rgba(13,59,102,.88);color:var(--sun);font:700 .74rem var(--font-mono);letter-spacing:.05em;backdrop-filter:blur(4px)}
+.about-body{padding:1rem 1.05rem 1.15rem;display:grid;gap:.4rem;align-content:start}
+.about-body h3{font:700 1.12rem/1.3 var(--font-display);color:var(--ink);margin:0}
+.about-body p{font-size:.88rem;line-height:1.65;color:var(--muted);margin:0}
 
 /* access: icon-first quick utility cards */
 .util-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
@@ -824,7 +837,7 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
   <div class="wrap">
     <a class="brand" href="#top" aria-label="街力 大龍峒 AI 傳送門 回到頂端"><b>街力</b><span>大龍峒 AI 傳送門</span></a>
     <nav class="nav" id="site-nav" aria-label="主選單">
-      <a href="#map">探索商圈</a><a href="#quiz">AI 行程</a><a href="#culture">深度大龍峒</a><a href="#access">交通資訊</a><a href="#faq">常見問題</a>
+      <a href="#map">探索商圈</a><a href="#quiz">AI 行程</a><a href="#culture">關於大龍峒</a><a href="#access">交通資訊</a><a href="#faq">常見問題</a>
     </nav>
     <div class="head-act">
       <a class="btn btn--primary" href="#quiz">AI 排行程</a>
@@ -1042,30 +1055,46 @@ footer p{font-size:.88rem;color:color-mix(in srgb,var(--on-deep) 80%,transparent
 <section class="band cut-l" id="culture" aria-labelledby="h-culture">
   <div class="wrap">
     <div class="sec-head" data-rise>
-      <p class="eyebrow">Local Culture</p>
-      <h2 id="h-culture">深度<span class="hl">大龍峒</span></h2>
-      <p>參拜禮儀與年度節慶整理在這裡；想聽各景點的 1 分鐘語音導覽，點開上方地圖的任一景點卡片就能隨走隨聽。</p>
+      <p class="eyebrow">About Dalongdong</p>
+      <h2 id="h-culture">關於<span class="hl">大龍峒</span></h2>
+      <p>三分鐘認識台北最具歷史底蘊的老城聚落——從平埔「大浪泵」、清代商業街屋，到百年古蹟與早夜市交織的日常。</p>
     </div>
-    <div class="two">
-      <div>
-        <h3>3 分鐘參拜禮儀</h3>
-        <p class="note" style="margin:.3rem 0 .6rem">親子共學與初次到訪的人都適用。實際動線以廟方現場指引為準。</p>
-        <ol class="steps">
-          <li><b>整理服裝，放輕聲音</b><span>入廟前稍作整理，先跟孩子說好廟內不奔跑、不大聲說話。</span></li>
-          <li><b>龍門進，虎門出</b><span>多數傳統廟宇以龍門進入、虎門離開，跟著現場標示走就可以。</span></li>
-          <li><b>保安宮：依指引參拜</b><span>先到主殿向主神致意，再依序參觀其他殿宇。</span></li>
-          <li><b>孔廟：安靜參觀、鞠躬致意</b><span>孔廟是文教聖地。是否有祈福活動請看現場公告。</span></li>
-          <li><b>離開前留意動線</b><span>在紅牆前拍照時，不要擋住出入口，也請帶走垃圾。</span></li>
-        </ol>
-      </div>
-      <div>
-        <h3>節慶活動行事曆</h3>
-        <p class="note" style="margin:.3rem 0 .6rem">日期可能調整，出發前請查看主辦單位公告。</p>
-        <ul class="events">
-          <li><span class="when">農曆三月前後</span><b>保生文化祭</b><span>大龍峒保安宮 · 保生大帝聖誕前後的系列活動</span></li>
-          <li><span class="when">每年 9 月 28 日清晨</span><b>祭孔釋奠典禮</b><span>台北孔廟 · 莊嚴的傳統祭孔儀式</span></li>
-        </ul>
-      </div>
+    <div class="about-stats" data-rise>
+      <div class="about-stat"><b>近 300 年</b><span>開墾與信仰歷史</span></div>
+      <div class="about-stat"><b>120 公尺</b><span>保安宮與孔廟步距</span></div>
+      <div class="about-stat"><b>早市 × 夜市</b><span>全天候庶民美食</span></div>
+    </div>
+    <div class="about-grid">
+      <article class="about-card" data-rise>
+        <div class="about-pic">
+          <img src="images/spots/km-1.jpg" alt="四十四坎舊址碑與哈密街老街" loading="lazy" decoding="async">
+          <span class="about-era">1802 · 四十四坎</span>
+        </div>
+        <div class="about-body">
+          <h3>從「大浪泵」到台北最早商業街</h3>
+          <p>地名源自平埔族社名「大浪泵」，位居淡水河與基隆河交會處。清嘉慶年間仕紳在保安宮西側興建南北各 22 間連棟店舖「四十四坎」，奠定老街繁榮商貿基礎。</p>
+        </div>
+      </article>
+      <article class="about-card" data-rise>
+        <div class="about-pic">
+          <img src="images/spots/bt-1.jpg" alt="大龍峒保安宮夜色點燈主殿" loading="lazy" decoding="async">
+          <span class="about-era">1742 · 保安宮</span>
+        </div>
+        <div class="about-body">
+          <h3>三百年信仰與國寶級古蹟工藝</h3>
+          <p>同安先民渡海創建大龍峒保安宮主祀保生大帝，殿內保存精彩「對場作」交趾陶與彩繪壁畫，修復成果更榮獲聯合國教科文組織亞太文化遺產保護獎。</p>
+        </div>
+      </article>
+      <article class="about-card" data-rise>
+        <div class="about-pic">
+          <img src="images/spots/ct-1.jpg" alt="臺北市孔子廟大成殿正立面" loading="lazy" decoding="async">
+          <span class="about-era">1927 · 儒風文教</span>
+        </div>
+        <div class="about-body">
+          <h3>「五步一秀、十步一舉」書香聚落</h3>
+          <p>清代曾孕育多位舉人與秀才，名門陳悅記家族捐地興建台北孔廟與文昌書院；如今百年紅牆旁緊鄰早市、老宅咖啡與夜市，保留台北最迷人的慢活氣息。</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1223,12 +1252,14 @@ var PLACES=[
   gmapUrl:'https://www.google.com/maps/place/%E8%87%BA%E5%8C%97%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE/@25.0731088,121.5155703,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a96a2f4261a1:0x85dd5571ee13ea3c!8m2!3d25.0731088!4d121.5155703',
   photos:[{url:'images/spots/bt-1.jpg',cap:'保安宮夜色點燈主殿'},{url:'images/spots/bt-2.jpg',cap:'古蹟匾額與樑柱彩繪'},{url:'images/spots/bt-3.jpg',cap:'燈籠與龍柱石雕光影'},{url:'images/spots/bt-4.jpg',cap:'保生文化祭戲台'}],
   audio:'audio/spot-bt.m4a',audioText:'歡迎來到大龍峒保安宮。這座主祀保生大帝的國定古蹟源於 1742 年，是大龍峒近三百年來的信仰中心。走進三川殿與正殿時，抬頭即可欣賞著名的「對場作」木雕、剪黏與交趾陶工藝，廊道上更保存國寶大師潘麗水的彩繪壁畫，白天莊嚴細緻，傍晚點燈後更是溫潤迷人。',
+  festival:{when:'農曆三月前後',name:'保生文化祭',desc:'保生大帝聖誕前後盛大舉行的年度民俗慶典，包含古禮三獻祭典、繞境踩街、家姓戲與放火獅等系列活動（實際日期以廟方公告為準）。'},
   tip:'參拜請依廟方現場指引。'},
  {id:'ct',n:'臺北市孔子廟',s:'台北孔廟',c:'spot',z:'baoan',ic:'i-temple',lm:1,art:'art-kongmiao',tags:['photo','family','access'],lat:25.0727623,lng:121.51655,r:4.8,
   desc:'典雅莊嚴的閩南紅磚官廟建築，不焚香燒金紙，設有六藝互動展館與明倫堂 4D 虛擬實境劇院，是親子共學與考生祈願金榜題名的必訪地標。',must:'萬仞宮牆紅磚打卡、大成殿、六藝互動體驗室、明倫堂 4D 虛擬實境劇院',hours:'週二至週日 08:30 – 21:00（週一公休）',phone:'02-2592-3934',addr:'臺北市大同區大龍街275號',
   gmapUrl:'https://www.google.com/maps/place/%E8%87%BA%E5%8C%97%E5%AD%94%E5%AD%90%E5%BB%9F/@25.0727623,121.5161793,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a96a2f4261a1:0x64e39f190506b4b3!8m2!3d25.0727623!4d121.5161793',
   photos:[{url:'images/spots/ct-1.jpg',cap:'大成殿正立面全景'},{url:'images/spots/ct-2.jpg',cap:'有教無類匾額與八卦藻井'},{url:'images/spots/ct-3.jpg',cap:'泮池泮橋與麒麟照壁'},{url:'images/spots/ct-4.jpg',cap:'孔廟常設展間'}],
   audio:'audio/spot-ct.m4a',audioText:'歡迎來到臺北市孔子廟。由大龍峒名門陳悅記家族捐地興建，不焚香也不燒金紙，屋脊保有象徵藏書避火的通天筒，殿內高懸「有教無類」金字匾額。推薦從西側黌門進入，先到左手邊明倫堂欣賞 4D 虛擬實境劇院，再漫步泮池與大成殿感受百年儒風。',
+  festival:{when:'每年 9 月 28 日清晨',name:'祭孔釋奠典禮',desc:'依循古制舉行的莊嚴傳統祭孔儀式，呈現八佾舞、古樂演奏與釋奠禮儀（觀禮與參禮方式請見台北孔廟官方公告）。'},
   facts:['參觀動線：萬仞宮牆 → 泮池與泮橋 → 櫺星門 → 儀門 → 大成殿；黌門在西側、泮宮在東側。','明倫堂・4D 虛擬實境劇院：位於黌門進門左手邊的明倫堂內，以 4D 虛擬實境介紹孔廟歷史與孔子生平（場次以孔廟現場公告為準）。','大成殿匾額為黑底金字「有教無類」，屋脊有孔廟特有的通天筒。','無障礙：設有無障礙停車位、輪椅通行、輪椅租借、無障礙電梯與廁所（依台北旅遊網資訊）。'],
   tip:'入內請放輕聲音，開放時間與 4D 劇院場次以官方公告為準。'},
  {id:'km',n:'四十四坎舊址碑',s:'44坎舊址',c:'spot',z:'kan',ic:'i-house',tags:['photo'],lat:25.07305,lng:121.51485,r:4.6,
@@ -1781,6 +1812,7 @@ function openPlace(id,opener){
     +'<div class="spot-aud-row"><button type="button" class="btn btn--ghost speak" id="spot-speak" aria-pressed="false">▶ 播放語音導覽</button>'
     +'<div class="aud-prog" aria-hidden="true"><span class="aud-track"><i></i></span><span class="aud-time">0:00</span></div></div>'
     +(p.audioText?'<details><summary>展開導覽文字稿 ▾</summary><p>'+esc(p.audioText)+'</p></details>':'')+'</div>'):'';
+  var festHtml=p.festival?('<div class="spot-fest"><div class="spot-fest-top"><span class="spot-fest-k">🏮 年度節慶盛事</span><span class="spot-fest-when">'+esc(p.festival.when)+'</span></div><b>'+esc(p.festival.name)+'</b><p>'+esc(p.festival.desc)+'</p></div>'):'';
   var html='<div class="car"><div class="car-track" id="car-track" tabindex="0" aria-label="照片輪播">'+slides(p)+'</div>'+carNav+'</div>'
    +'<div class="m-info"><div class="tags">'
    +(p.fromSheet?'<span class="tag tag--live">合作店家</span>':'')
@@ -1790,6 +1822,7 @@ function openPlace(id,opener){
    +'<h3 id="m-title" style="font-size:1.6rem">'+esc(p.n)+'</h3>'
    +(isSt||p.fromSheet||!p.r?'':'<div class="rate"><span class="stars" style="--r:'+p.r+'" aria-hidden="true">★★★★★</span><span>'+p.r.toFixed(1)+'<span class="vh"> 分，滿分 5 分</span></span><span class="note" style="font-weight:400">示意評分</span></div>')
    +audioHtml
+   +festHtml
    +'<div class="hi">'+hiHtml+'</div>'
    +'<dl class="hours">'+dlHtml+'</dl>'
    +(p.tip?'<p class="note">'+esc(p.tip)+'</p>':'')
@@ -2035,57 +2068,68 @@ function getWalkMinutes(a,b){
   if(!a||!b)return 5;
   return Math.max(2,Math.min(30,Math.round(getWalkMeters(a,b)/72)));
 }
-/* 每個景點／店家精準 6 字以內特色標籤（不與營業時間衝突） */
-var PLACE_TAG_MAP={
-  bt:'百年國定古蹟',
-  ct:'紅磚儒學古蹟',
-  km:'清代商業老街',
-  lg:'中式古典庭園',
-  ww:'孔廟紅牆打卡',
-  sr:'古蹟文昌祈福',
-  lj:'日式木造禪寺',
-  hb:'草地市集散步',
-  pm:'老屋特色展館',
-  '舉人豆花':'百年老宅豆花',
-  '花生舉人咖啡店（舉人豆花）':'百年老宅豆花',
-  'Chew The Day 嚼日子':'老宅手作貝果',
-  '素園藏書':'老宅書店茶屋',
-  'JOMO Coffee 大龍店':'自家烘焙咖啡',
-  'OOPARTS 咖啡':'昭和復古喫茶',
-  'Vis Cafe 圓山店（窩是咖啡）':'深夜古董咖啡',
-  '漫嶼 Manyu':'韓系水果甜點',
-  '小里子海鮮':'預約海鮮桌菜',
-  'KADOKIN Café角金咖啡':'巷弄精品咖啡',
-  '重慶北路3313老麵攤':'深夜巷弄麵攤',
-  '紅燈籠臭豆腐大腸麵線':'酥脆臭豆腐攤',
-  '紅茶屋':'古早味冰飲店',
-  '光嶼':'貓咪療癒咖啡',
-  '阿仁炒飯':'人氣鍋氣炒飯',
-  '阿伯快樂雞蛋糕':'古早味雞蛋糕',
-  '重慶豆漿炸蛋餅':'早市人氣蛋餅',
-  '京月香':'私房質感餐館',
-  '魚の棧(魚之棧)':'創意台式熱炒',
-  '綠境 Aroma':'香料特色餐館',
-  '燦津 呷滷肉飯米粉湯':'古早味滷肉飯',
-  '第一土鵝肉':'老字號土鵝肉',
-  '唐山婆古早味炸肉-大同店':'古早味現炸肉',
-  '活力赤肉粥':'古早味赤肉粥',
-  '柴寮鯊魚煙':'百年煙燻小吃',
-  '大龍峒熊會長油飯':'早市人氣油飯',
-  '大龍峒肉羹':'古早味肉羹湯',
-  '陳員外抓餅':'酥脆手工抓餅'
+/* 每個景點／店家「有溫度的時段動態 6 字描述」：依抵達時間自動切換（早/午/下午/晚/深夜） */
+var PLACE_WARM_ROLES={
+  bt:{e:'清晨古蹟祈福',l:'百年古蹟巡禮',a:'百年古蹟巡禮',v:'保安宮夜點燈',n:'保安宮夜點燈'},
+  ct:{e:'晨光紅磚孔廟',l:'孔廟儒風慢遊',a:'孔廟儒風慢遊',v:'夜遊莊嚴孔廟',n:'夜遊莊嚴孔廟'},
+  km:{e:'晨間老街散步',l:'四十四坎走讀',a:'午後老街慢拍',v:'老街夜色散步',n:'老街夜色散步'},
+  lg:{e:'晨間庭園乘涼',l:'中式庭園歇腳',a:'中式庭園歇腳',v:'傍晚庭園散步',n:'傍晚庭園散步'},
+  ww:{e:'晨光紅牆打卡',l:'紅磚宮牆美拍',a:'午後紅牆光影',v:'夜拍萬仞宮牆',n:'夜拍萬仞宮牆'},
+  sr:{e:'清晨文昌祈福',l:'古蹟文昌祈福',a:'午後文昌祈福',v:'巷弄文昌古蹟',n:'巷弄文昌古蹟'},
+  lj:{e:'晨間禪寺靜心',l:'日式禪寺漫步',a:'午後禪寺清遊',v:'傍晚禪寺清遊',n:'傍晚禪寺清遊'},
+  hb:{e:'晨間草地散步',l:'花博草地放電',a:'午後草地放空',v:'花博夜色市集',n:'花博夜色市集'},
+  pm:{e:'老屋展館探索',l:'老屋展館探索',a:'午後老屋看展',v:'老屋特色展館',n:'老屋特色展館'},
+  '舉人豆花':{e:'百年老宅豆花',l:'老宅豆花小憩',a:'午後老宅豆花',v:'傍晚老宅甜湯',n:'百年老宅豆花'},
+  '花生舉人咖啡店（舉人豆花）':{e:'百年老宅豆花',l:'老宅豆花小憩',a:'午後老宅豆花',v:'傍晚老宅甜湯',n:'百年老宅豆花'},
+  'Chew The Day 嚼日子':{e:'晨間老宅貝果',l:'老宅貝果早午',a:'老宅午後咖啡',v:'老宅手作貝果',n:'老宅手作貝果'},
+  '素園藏書':{e:'晨間書香茶屋',l:'老宅書店茶屋',a:'午後老宅茶香',v:'老宅書店茶屋',n:'老宅書店茶屋'},
+  'JOMO Coffee 大龍店':{e:'晨間手沖咖啡',l:'質感社區咖啡',a:'午後手沖甜點',v:'傍晚咖啡歇腳',n:'自家烘焙咖啡'},
+  'OOPARTS 咖啡':{e:'昭和晨間喫茶',l:'昭和復古喫茶',a:'復古喫茶午茶',v:'昭和復古喫茶',n:'昭和復古喫茶'},
+  'Vis Cafe 圓山店（窩是咖啡）':{e:'古董咖啡慢活',l:'古董咖啡慢活',a:'復古咖啡午茶',v:'微光古董咖啡',n:'深夜古董咖啡'},
+  '漫嶼 Manyu':{e:'靜巷甜點咖啡',l:'靜巷甜點咖啡',a:'午後水果蛋糕',v:'傍晚靜巷甜點',n:'韓系水果甜點'},
+  '小里子海鮮':{e:'澎湃海味餐館',l:'澎湃海味午餐',a:'澎湃海味餐館',v:'澎湃海味晚餐',n:'預約海鮮桌菜'},
+  'KADOKIN Café角金咖啡':{e:'轉角精品咖啡',l:'轉角精品咖啡',a:'午後質感咖啡',v:'傍晚手沖歇腳',n:'巷弄精品咖啡'},
+  '重慶北路3313老麵攤':{e:'巷弄傳統麵攤',l:'巷弄傳統麵攤',a:'巷弄傳統麵攤',v:'巷弄老味晚餐',n:'深夜人情宵夜'},
+  '紅燈籠臭豆腐大腸麵線':{e:'酥脆臭豆腐攤',l:'酥脆臭豆腐攤',a:'傍晚酥脆點心',v:'夜市酥香小吃',n:'夜市酥香小吃'},
+  '紅茶屋':{e:'晨間古早味茶',l:'佐餐古早紅茶',a:'午後解渴冰沙',v:'夜市解膩紅茶',n:'古早味冰飲店'},
+  '光嶼':{e:'午後貓咪咖啡',l:'午後貓咪咖啡',a:'午後貓咪咖啡',v:'夜色貓咪小憩',n:'夜色貓咪小憩'},
+  '阿仁炒飯':{e:'鍋氣炒飯名店',l:'鍋氣炒飯午餐',a:'傍晚搶先炒飯',v:'夜市鍋氣晚餐',n:'夜市鍋氣晚餐'},
+  '阿伯快樂雞蛋糕':{e:'散步脆皮點心',l:'散步脆皮點心',a:'午後現烤甜香',v:'傍晚暖心點心',n:'古早味雞蛋糕'},
+  '重慶豆漿炸蛋餅':{e:'早市酥脆早餐',l:'古早味早午餐',a:'早市人氣蛋餅',v:'早市人氣蛋餅',n:'早市人氣蛋餅'},
+  '京月香':{e:'微醺質感小館',l:'微醺質感午餐',a:'微醺質感小館',v:'私房微醺晚餐',n:'私房微醺晚餐'},
+  '魚の棧(魚之棧)':{e:'創意熱炒餐館',l:'創意熱炒午餐',a:'創意熱炒餐館',v:'夜市微醺熱炒',n:'夜市微醺熱炒'},
+  '綠境 Aroma':{e:'香料質感小館',l:'香料質感午餐',a:'巷弄香料午茶',v:'香料小館晚餐',n:'香料小館晚餐'},
+  '燦津 呷滷肉飯米粉湯':{e:'古早味滷肉飯',l:'古早味午間餐',a:'午後暖心小吃',v:'夜市暖胃晚餐',n:'深夜暖胃小吃'},
+  '第一土鵝肉':{e:'老字號土鵝肉',l:'老字號土鵝肉',a:'午後搶先鵝肉',v:'夜市招牌鵝肉',n:'夜市招牌鵝肉'},
+  '唐山婆古早味炸肉-大同店':{e:'古早味現炸肉',l:'酥炸古早午餐',a:'午後香酥炸肉',v:'夜市香酥晚餐',n:'深夜香酥宵夜'},
+  '活力赤肉粥':{e:'早市暖胃鹹粥',l:'在地暖胃午餐',a:'午後暖胃小吃',v:'夜市暖胃晚餐',n:'古早味赤肉粥'},
+  '柴寮鯊魚煙':{e:'百年煙燻小吃',l:'百年老味午餐',a:'午後煙燻小吃',v:'老字號味晚餐',n:'百年煙燻小吃'},
+  '大龍峒熊會長油飯':{e:'早市秒殺油飯',l:'早市秒殺油飯',a:'早市秒殺油飯',v:'早市秒殺油飯',n:'早市秒殺油飯'},
+  '大龍峒肉羹':{e:'早市暖湯早餐',l:'古早味肉羹午',a:'午後暖胃肉羹',v:'古早味肉羹湯',n:'古早味肉羹湯'},
+  '陳員外抓餅':{e:'晨間酥脆抓餅',l:'古早味抓餅餐',a:'午後解饞抓餅',v:'傍晚現煎抓餅',n:'酥脆手工抓餅'}
 };
-function roleLabelForPlace(p){
+function timeBucketOf(min){
+  var m=((Math.round(typeof min==='number'?min:720)%1440)+1440)%1440;
+  if(m<630)return 'e';
+  if(m<840)return 'l';
+  if(m<1020)return 'a';
+  if(m<1230)return 'v';
+  return 'n';
+}
+function roleLabelForPlace(p,arrMin){
   if(!p)return '行程站點';
-  if(PLACE_TAG_MAP[p.id])return PLACE_TAG_MAP[p.id];
-  if(PLACE_TAG_MAP[p.n])return PLACE_TAG_MAP[p.n];
-  for(var k in PLACE_TAG_MAP){if(k.length>2&&p.n.indexOf(k)>=0)return PLACE_TAG_MAP[k]}
-  if(p.c==='spot')return '景點探索';
-  if(placeHasCat(p,'restaurant'))return '在地餐館';
-  if(placeHasCat(p,'cafe'))return '特色咖啡';
-  if(placeHasCat(p,'dessert'))return '飲品甜點';
-  if(placeHasCat(p,'trad'))return '在地伴手禮';
-  return '在地小吃';
+  var b=timeBucketOf(arrMin);
+  var entry=PLACE_WARM_ROLES[p.id]||PLACE_WARM_ROLES[p.n];
+  if(!entry){
+    for(var k in PLACE_WARM_ROLES){if(k.length>2&&p.n.indexOf(k)>=0){entry=PLACE_WARM_ROLES[k];break}}
+  }
+  if(entry&&entry[b])return entry[b];
+  if(p.c==='spot')return b==='e'?'晨間古蹟散步':b==='v'||b==='n'?'古蹟夜色散步':'老城景點探索';
+  if(placeHasCat(p,'restaurant'))return b==='v'||b==='n'?'在地人氣晚餐':'質感餐館午餐';
+  if(placeHasCat(p,'cafe'))return b==='e'?'晨間老宅咖啡':b==='n'?'深夜復古咖啡':'午後老宅咖啡';
+  if(placeHasCat(p,'dessert'))return b==='a'?'午後療癒甜點':b==='v'||b==='n'?'夜市解膩甜飲':'古早味甜飲店';
+  if(placeHasCat(p,'trad'))return '在地文創選物';
+  return b==='e'?'早市暖胃小吃':b==='l'?'在地人氣午餐':b==='a'?'午後解饞小吃':b==='v'?'夜市人氣晚餐':'深夜巷弄宵夜';
 }
 function recalcTimeline(plan){
   if(!plan||!plan.stops)return plan;
@@ -2098,7 +2142,7 @@ function recalcTimeline(plan){
     st.walkFromPrev=walk;
     st.time=cur;
     st.stay=getStayDuration(pl);
-    st.role=roleLabelForPlace(pl);
+    st.role=roleLabelForPlace(pl,st.time);
     st.openInfo=pl?getOpenInfo(pl,plan.day,st.time,st.stay):{open:true,label:'',close:0};
     if(st.openInfo.open)openHits++;
     cur+=st.stay;
@@ -2321,17 +2365,17 @@ function getOpenAlternatives(stop,plan){
   if(isSpot){
     return {
       total:spots.length+foods.length,
-      primaryTitle:'🏛️ 同時間有開放的景點古蹟',
+      primaryTitle:'🏛️ 景點古蹟',
       primary:spots,
-      secondaryTitle:'🍽️ 想改去吃東西？同時間有營業的小吃／餐廳／咖啡',
+      secondaryTitle:'🍽️ 美食／咖啡',
       secondary:foods
     };
   }
   return {
     total:foods.length+spots.length,
-    primaryTitle:'🍽️ 同時間有營業的餐廳／小吃／咖啡',
+    primaryTitle:'🍽️ 美食／咖啡',
     primary:foods,
-    secondaryTitle:'🏛️ 想改逛景點？同時間有開放的景點古蹟',
+    secondaryTitle:'🏛️ 景點古蹟',
     secondary:spots
   };
 }
@@ -2367,11 +2411,51 @@ function multiStopGmapUrl(stops){
   var wp=pts.slice(1,-1).map(encodeURIComponent).join('|');
   return 'https://www.google.com/maps/dir/?api=1&origin='+orig+'&destination='+dest+(wp?'&waypoints='+wp:'')+'&travelmode=walking';
 }
+var PLAN_STORE_KEY='dld_planner_v1';
+function planCodeStr(plan){
+  if(!plan||!plan.stops||!plan.stops.length)return '';
+  var ids=plan.stops.map(function(s){return s.placeId}).join(',');
+  return plan.day+'~'+plan.startMin+'~'+(plan.tpl?plan.tpl.id:1)+'~'+ids;
+}
 function buildSharePlanUrl(plan){
   var base=location.href.split('?')[0].split('#')[0];
-  var ids=plan.stops.map(function(s){return s.placeId}).join(',');
-  var code=plan.day+'~'+plan.startMin+'~'+(plan.tpl?plan.tpl.id:1)+'~'+ids;
-  return base+'?plan='+encodeURIComponent(code)+'#quiz';
+  return base+'?plan='+encodeURIComponent(planCodeStr(plan))+'#quiz';
+}
+function savePlannerState(){
+  if(!plState.plan||plState.view!=='result'||!plState.plan.stops.length)return;
+  var p=plState.plan;
+  var code=planCodeStr(p);
+  try{
+    localStorage.setItem(PLAN_STORE_KEY,JSON.stringify({
+      day:p.day,
+      startMin:p.startMin,
+      tplId:p.tpl?p.tpl.id:1,
+      dur:plState.dur,
+      vibe:plState.vibe,
+      customized:!!plState.customized,
+      ids:p.stops.map(function(s){return s.placeId}),
+      savedAt:Date.now()
+    }));
+  }catch(e){}
+  try{
+    if(history&&history.replaceState&&code){
+      var u=new URL(location.href);
+      u.searchParams.set('plan',code);
+      history.replaceState(null,'',u.pathname+u.search+(u.hash||''));
+    }
+  }catch(e){}
+}
+function clearSavedPlannerState(){
+  try{localStorage.removeItem(PLAN_STORE_KEY)}catch(e){}
+  try{
+    if(history&&history.replaceState){
+      var u=new URL(location.href);
+      if(u.searchParams.has('plan')){
+        u.searchParams.delete('plan');
+        history.replaceState(null,'',u.pathname+u.search+(u.hash||''));
+      }
+    }
+  }catch(e){}
 }
 function planShareText(plan){
   var shareUrl=buildSharePlanUrl(plan);
@@ -2388,14 +2472,27 @@ function planShareText(plan){
 var pendingSharedPlan=(function(){
   try{
     var q=new URLSearchParams(location.search).get('plan');
-    if(!q)return null;
-    var parts=q.split('~');
-    if(parts.length<4)return null;
-    var d=parseInt(parts[0],10),sm=parseInt(parts[1],10),tid=parseInt(parts[2],10);
-    var ids=parts[3].split(',').map(function(x){return x.trim()}).filter(Boolean);
-    if(isNaN(d)||d<0||d>6||isNaN(sm)||!ids.length)return null;
-    return {day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,scrolled:false};
-  }catch(e){return null}
+    if(q){
+      var parts=q.split('~');
+      if(parts.length>=4){
+        var d=parseInt(parts[0],10),sm=parseInt(parts[1],10),tid=parseInt(parts[2],10);
+        var ids=parts[3].split(',').map(function(x){return x.trim()}).filter(Boolean);
+        if(!isNaN(d)&&d>=0&&d<=6&&!isNaN(sm)&&ids.length){
+          return {source:'url',day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,scrolled:false};
+        }
+      }
+    }
+  }catch(e){}
+  try{
+    var raw=localStorage.getItem(PLAN_STORE_KEY);
+    if(raw){
+      var sv=JSON.parse(raw);
+      if(sv&&Array.isArray(sv.ids)&&sv.ids.length&&(Date.now()-(sv.savedAt||0))<86400000){
+        return {source:'storage',day:sv.day,startMin:sv.startMin,tplId:sv.tplId||1,dur:sv.dur,vibe:sv.vibe,customized:!!sv.customized,ids:sv.ids,scrolled:true};
+      }
+    }
+  }catch(e){}
+  return null;
 })();
 function tryRestoreSharedPlan(isLiveLoaded){
   if(!pendingSharedPlan)return false;
@@ -2409,14 +2506,15 @@ function tryRestoreSharedPlan(isLiveLoaded){
   plState.mode='plan';
   plState.day=sp.day;
   plState.startMin=sp.startMin;
-  plState.dur=tpl.dur||'half';
+  plState.dur=sp.dur||tpl.dur||'half';
+  if(sp.vibe)plState.vibe=sp.vibe;
   plState.tplId=tpl.id;
   plState.ranked=rankTemplates(plState.day,plState.startMin,plState.dur,plState.who,plState.vibe);
   var stops=found.map(function(id){
     var np=PMAP[id];
     return {
       time:0,walkFromPrev:0,
-      role:roleLabelForPlace(np),
+      role:roleLabelForPlace(np,sp.startMin),
       pool:(np.c==='spot')?'spot_any':(placeHasCat(np,'restaurant')?'restaurant':placeHasCat(np,'cafe')?'cafe':'snack'),
       stay:getStayDuration(np),
       note:np.desc||'',
@@ -2428,8 +2526,8 @@ function tryRestoreSharedPlan(isLiveLoaded){
   plState.view='result';
   plState.swapIdx=-1;
   plState.addAtIdx=-1;
-  plState.customized=true;
-  var shouldScroll=!sp.scrolled;
+  plState.customized=(sp.source==='url')?true:!!sp.customized;
+  var shouldScroll=(sp.source==='url'&&!sp.scrolled);
   sp.scrolled=true;
   if(isLiveLoaded||found.length===sp.ids.length)pendingSharedPlan=null;
   renderPlanner();
@@ -2442,6 +2540,8 @@ function tryRestoreSharedPlan(isLiveLoaded){
   }
   return true;
 }
+window.addEventListener('pagehide',savePlannerState);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')savePlannerState()});
 function thumbHtml(pl){
   if(pl&&pl.photos&&pl.photos.length){
     var ph=pl.photos[0],fb=ph.fallback?' data-fb="'+esc(ph.fallback)+'"':'';
@@ -2583,9 +2683,14 @@ function onStoresLoadedForPlanner(){
   if(tryRestoreSharedPlan(true))return;
   if(!plState.customized){generatePlan(plState.tplId,false)}
 }
+function shortCatLabel(raw){
+  var map={'小吃店':'小吃','咖啡廳':'咖啡','飲品/甜點':'甜點','文創商店':'文創','伴手禮':'伴手'};
+  return map[raw]||raw;
+}
 function renderOptionBtn(a,attrs){
-  var catLb=(a.p.catLabels&&a.p.catLabels[0])||(CATS[a.p.c]?CATS[a.p.c].label:'');
-  var sub='停留約 '+a.stay+' 分 · 營業 '+a.oi.label+(a.walk?' · 步行 '+a.walk+' 分':'');
+  var rawCat=(a.p.catLabels&&a.p.catLabels[0])||(CATS[a.p.c]?CATS[a.p.c].label:'');
+  var catLb=shortCatLabel(rawCat);
+  var sub=a.stay+'分'+(a.walk?' · 步'+a.walk+'分':'')+' · '+a.oi.label;
   return '<button type="button" class="swap-opt" '+attrs+'><span class="so-thumb">'+thumbHtml(a.p)+'</span><span class="so-info"><b>'+esc(a.p.n)+'</b><small>'+esc(sub)+'</small></span><span class="so-cat">'+esc(catLb)+'</span></button>';
 }
 function renderPlanner(){
@@ -2669,15 +2774,15 @@ function renderPlanner(){
     var addC=getAddCandidates(p,insertAt);
     var addInner='';
     if(addC.foods.length){
-      addInner+='<div class="swap-sec-h">🍽️ 約 '+fmtClock(addC.baseTime)+' 有營業的美食／餐廳／咖啡（'+addC.foods.length+'）</div>'
+      addInner+='<div class="swap-sec-h">🍽️ 美食／咖啡（'+addC.foods.length+'）</div>'
         +addC.foods.map(function(a){return renderOptionBtn(a,'data-add-at="'+insertAt+'" data-add-id="'+a.p.id+'"')}).join('');
     }
     if(addC.spots.length){
-      addInner+='<div class="swap-sec-h">🏛️ 此時段有開放的景點古蹟（'+addC.spots.length+'）</div>'
+      addInner+='<div class="swap-sec-h">🏛️ 景點古蹟（'+addC.spots.length+'）</div>'
         +addC.spots.map(function(a){return renderOptionBtn(a,'data-add-at="'+insertAt+'" data-add-id="'+a.p.id+'"')}).join('');
     }
-    return '<div class="add-box"><div class="swap-box-h"><span>選擇要插入的景點或店家（自動算步行與停留時間）</span><button type="button" class="quiet-link" data-close-add style="padding:0;font-size:.78rem">收起</button></div>'
-     +(addInner?'<div class="swap-opts">'+addInner+'</div>':'<p class="note">這個時段已無其他可加入的營業中地點。</p>')
+    return '<div class="add-box"><div class="swap-box-h"><span>約 '+fmtClock(addC.baseTime)+' 可新增站點</span><button type="button" class="swap-close-x" data-close-add aria-label="關閉選單">✕</button></div>'
+     +(addInner?'<div class="swap-opts">'+addInner+'</div>':'<p class="note">此時段已無其他營業中地點。</p>')
      +'</div>';
   }
 
@@ -2697,8 +2802,8 @@ function renderPlanner(){
         optsInner+='<div class="swap-sec-h">'+alts.secondaryTitle+'（'+alts.secondary.length+'）</div>'
           +alts.secondary.map(function(a){return renderOptionBtn(a,'data-swap-idx="'+idx+'" data-swap-id="'+a.p.id+'"')}).join('');
       }
-      swapPanel='<div class="swap-box"><div class="swap-box-h"><span>'+DAY_NAMES[p.day]+' '+fmtClock(s.time)+' 營業中選項（換店後時間自動重算）</span><button type="button" class="quiet-link" data-close-swap style="padding:0;font-size:.78rem">收起</button></div>'
-       +(optsInner?'<div class="swap-opts">'+optsInner+'</div>':'<p class="note">這個時段暫無其他營業中地點。</p>')
+      swapPanel='<div class="swap-box"><div class="swap-box-h"><span>'+DAY_NAMES[p.day]+' '+fmtClock(s.time)+' 營業中</span></div>'
+       +(optsInner?'<div class="swap-opts">'+optsInner+'</div>':'<p class="note">此時段暫無其他營業中地點。</p>')
        +'</div>';
     }
     var nextStop=p.stops[idx+1];
@@ -2742,7 +2847,7 @@ function renderPlanner(){
 
   var endIdx=p.stops.length;
   var isAddEnd=plState.addAtIdx===endIdx;
-  var endAddHtml='<div class="it-end-add"><button type="button" class="it-end-btn" data-open-add="'+endIdx+'" aria-expanded="'+isAddEnd+'">'+(isAddEnd?'收起選單 ▴':'＋ 在最後新增一站')+'</button></div>'+(isAddEnd?buildAddBox(endIdx):'');
+  var endAddHtml='<div class="it-end-add"><button type="button" class="it-end-btn" data-open-add="'+endIdx+'" aria-expanded="'+isAddEnd+'">'+(isAddEnd?'收起 ▴':'＋ 新增一站')+'</button></div>'+(isAddEnd?buildAddBox(endIdx):'');
 
   var navSvg='<svg class="act-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
   var optSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5V12a4 4 0 0 1 4-4h4a4 4 0 0 0 4-4v0"/></svg>';
@@ -2767,18 +2872,21 @@ function renderPlanner(){
    +'<ol class="it-list" id="it-list">'+stopsHtml+'</ol>'
    +endAddHtml
    +'<div class="res-actions">'
-     +'<a class="res-nav-btn" href="'+gdirHref+'" target="_blank" rel="noopener">'+navSvg+'<span>開始導航</span></a>'
+     +'<a class="res-nav-btn" id="pl-nav-btn" href="'+gdirHref+'" target="_blank" rel="noopener">'+navSvg+'<span>開始導航</span></a>'
      +'<div class="res-sub-acts">'
-       +'<a class="res-sub-btn is-line" target="_blank" rel="noopener" href="'+lineHref+'" aria-label="透過 LINE 分享這份行程">'+lineSvg+'<span>LINE 分享</span></a>'
+       +'<a class="res-sub-btn is-line" id="pl-line-btn" target="_blank" rel="noopener" href="'+lineHref+'" aria-label="透過 LINE 分享這份行程">'+lineSvg+'<span>LINE 分享</span></a>'
        +'<button type="button" class="res-sub-btn" id="r-copy">'+copySvg+'<span>複製行程</span></button>'
      +'</div>'
    +'</div></article>';
 
   box.innerHTML=resHtml;
+  savePlannerState();
   wireThumbFallbacks(box);
   wireDragReorder($('#it-list'));
 
-  $('#pl-edit').addEventListener('click',function(){plState.view='setup';plState.swapIdx=-1;plState.addAtIdx=-1;renderPlanner()});
+  $('#pl-edit').addEventListener('click',function(){plState.view='setup';plState.swapIdx=-1;plState.addAtIdx=-1;clearSavedPlannerState();renderPlanner()});
+  var navBtn=$('#pl-nav-btn');if(navBtn)navBtn.addEventListener('click',savePlannerState);
+  var lineBtn=$('#pl-line-btn');if(lineBtn)lineBtn.addEventListener('click',savePlannerState);
   var optBtn=$('#pl-opt-route');
   if(optBtn)optBtn.addEventListener('click',function(){
     var res=optimizeRouteOrder(plState.plan);
