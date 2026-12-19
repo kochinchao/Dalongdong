@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>街力｜大龍峒智慧漫遊</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="街力｜大龍峒智慧漫遊。互動商圈地圖與 AI 智慧排行程，帶你玩遍台北孔廟、保安宮、44坎街區、大龍市場與大龍夜市。">
-<meta name="keywords" content="大龍峒,台北孔廟,保安宮,44坎,大龍市場,大龍夜市,台北半日遊,台北一日遊,街力">
+<meta name="description" content="街力｜大龍峒智慧漫遊。互動商圈地圖與 AI 智慧排行程，帶你玩遍臺北市孔廟、保安宮、44坎街區、大龍市場與大龍夜市。">
+<meta name="keywords" content="大龍峒,臺北市孔廟,保安宮,44坎,大龍市場,大龍夜市,台北半日遊,台北一日遊,街力">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -47,7 +47,7 @@
    "@type": "TouristDestination",
    "@id": "#destination",
    "name": "大龍峒商圈",
-   "description": "大龍峒位於台北市大同區，以台北孔廟、大龍峒保安宮兩座古蹟，加上大龍市場的早市與大龍夜市的夜間小吃聞名，同一個地方有早晚兩種面貌。",
+   "description": "大龍峒位於台北市大同區，以臺北市孔廟、大龍峒保安宮兩座古蹟，加上大龍市場的早市與大龍夜市的夜間小吃聞名，同一個地方有早晚兩種面貌。",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "大同區",
@@ -62,7 +62,7 @@
    "includesAttraction": [
     {
      "@type": "TouristAttraction",
-     "name": "台北孔廟"
+     "name": "臺北市孔廟"
     },
     {
      "@type": "TouristAttraction",
@@ -78,7 +78,7 @@
      "name": "大龍峒有哪些必去景點？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "首選是台北孔廟與大龍峒保安宮兩座古蹟，再加上哈密街一帶的 44 坎老街區、清晨的大龍市場與傍晚的大龍夜市。"
+      "text": "首選是臺北市孔廟與大龍峒保安宮兩座古蹟，再加上哈密街一帶的 44 坎老街區、清晨的大龍市場與傍晚的大龍夜市。"
      }
     },
     {
@@ -118,7 +118,7 @@
      "name": "帶小孩去大龍峒適合嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "適合。親子共學路線會安排台北孔廟、明倫堂 4D 劇院、保安宮認識保生大帝與花博公園圓山園區，步調輕鬆，也適合考生家庭祈願。"
+      "text": "適合。親子共學路線會安排臺北市孔廟、明倫堂 4D 劇院、保安宮認識保生大帝與花博公園圓山園區，步調輕鬆，也適合考生家庭祈願。"
      }
     }
    ]
@@ -364,7 +364,7 @@ symbol.art .a-tg{font-size:9px;fill:var(--sun);letter-spacing:.04em}
 .map-pin.is-hero-pin .pin-head{width:46px;height:46px;background:var(--hot)}
 .map-pin.is-hero-pin .pin-head .ic{width:24px;height:24px;color:var(--paper);stroke:var(--paper)}
 .map-pin.is-lm .pin-label{position:absolute;left:calc(50% + 28px);top:6px;margin:0}
-.map-pin.is-hero-pin .pin-label{left:auto;right:calc(50% + 30px)}
+.map-pin.is-hero-pin .pin-label{position:static;margin-top:6px}
 .pin-pulse{position:absolute;bottom:-5px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:color-mix(in srgb,var(--hot) 40%,transparent);animation:pinPulse 2.2s ease-out infinite;pointer-events:none}
 @keyframes pinPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.8);opacity:0}}
 .pin-label{margin-top:6px;padding:1px 7px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;font:700 11.5px/1.55 var(--font-body);color:var(--ink);white-space:nowrap}
@@ -603,7 +603,22 @@ h2{isolation:isolate}
 .it-drag:hover{background:var(--cream);color:var(--deep)}
 .it-drag:active{cursor:grabbing;background:var(--cream);color:var(--hot-text)}
 .it-time{font:700 .9rem var(--font-mono);color:var(--hot-text);letter-spacing:.02em}
-.it-stay{font:600 .76rem var(--font-body);color:var(--muted);white-space:nowrap}
+.it-stay-btn{display:inline-flex;align-items:center;gap:.2rem;padding:.1rem .48rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--deep) 35%,var(--line));background:transparent;font:600 .75rem var(--font-body);color:var(--muted);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.it-stay-btn:hover,.it-stay-btn[aria-expanded="true"]{background:var(--cream);border-style:solid;border-color:var(--deep);color:var(--deep)}
+.it-stay-btn.is-custom{background:color-mix(in srgb,var(--sun) 42%,#fff);border-style:solid;border-color:var(--amber);color:var(--ink)}
+.stay-editor{display:grid;gap:.48rem;padding:.65rem .72rem;border-radius:12px;background:var(--cream);border:1px solid color-mix(in srgb,var(--deep) 16%,transparent);min-width:0}
+.stay-ed-top{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.stay-ed-info{font:700 .76rem var(--font-body);color:var(--deep)}
+.stay-ed-info small{font-weight:500;color:var(--muted);margin-left:.3rem}
+.stay-stepper{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.14rem .22rem}
+.stay-step-btn{width:28px;height:28px;border-radius:999px;border:0;background:var(--cream);color:var(--deep);font:700 .95rem/1 var(--font-body);display:grid;place-items:center}
+.stay-step-btn:hover{background:var(--deep);color:var(--on-deep)}
+.stay-val{min-width:3.4rem;text-align:center;font:700 .8rem var(--font-mono);color:var(--ink)}
+.stay-presets{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem}
+.stay-pre-btn{min-height:28px;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .74rem var(--font-body)}
+.stay-pre-btn:hover{border-color:var(--deep);color:var(--deep)}
+.stay-pre-btn.is-on{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.stay-reset-btn{margin-left:auto;background:none;border:0;padding:.1rem .25rem;font:600 .73rem var(--font-body);color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
 .it-role{font:700 .73rem var(--font-body);color:var(--deep);padding:.1rem .46rem;border-radius:999px;background:var(--cream);white-space:nowrap}
 .it-rm-btn{flex:none;width:30px;height:30px;margin:-4px -4px -4px 0;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:.9rem;display:grid;place-items:center;transition:background-color .15s,color .15s}
 .it-rm-btn:hover{background:#fee2e2;color:#b91c1c}
@@ -692,10 +707,11 @@ h2{isolation:isolate}
 .spot-fest p{font-size:.86rem;line-height:1.55;color:var(--muted);margin:0}
 
 /* about dalongdong (illustrated history cards) */
-.about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:1.6rem}
-.about-stat{background:var(--cream);border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:14px;padding:.8rem .7rem;text-align:center;display:grid;gap:.15rem}
-.about-stat b{font:700 clamp(1.1rem,3.4vw,1.5rem)/1.15 var(--font-display);color:var(--deep)}
-.about-stat span{font-size:.76rem;color:var(--muted);font-weight:600}
+.about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;background:var(--cream);border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.85rem .25rem;margin-bottom:1.5rem;box-shadow:0 3px 10px rgba(13,59,102,.04)}
+.about-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.15rem .35rem;text-align:center;min-width:0}
+.about-stat+.about-stat{border-left:1px solid color-mix(in srgb,var(--deep) 15%,transparent)}
+.about-stat b{font:900 clamp(.98rem,3.8vw,1.45rem)/1.2 var(--font-display);color:var(--deep);white-space:nowrap}
+.about-stat span{font:600 clamp(.7rem,2.7vw,.82rem)/1.3 var(--font-body);color:var(--muted);white-space:nowrap}
 .about-grid{display:grid;gap:1.15rem}
 @media(min-width:820px){.about-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}}
 .about-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(13,59,102,.06);display:flex;flex-direction:column}
@@ -997,7 +1013,6 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
               <rect class="kc-gate" x="752" y="552" width="12" height="16"/><rect class="kc-gate" x="882" y="552" width="12" height="16"/>
               <text class="m-pl kc-t" x="758" y="580">黌門</text><text class="m-pl kc-t" x="888" y="580" text-anchor="end">泮宮</text>
             </g>
-            <text class="m-wl" x="823" y="644" text-anchor="middle">▲ 萬仞宮牆　面向酒泉街</text>
             <g class="lm" transform="translate(480,198)"><ellipse class="lm-gr" cx="0" cy="24" rx="42" ry="9"/>
               <rect class="lm-wall" x="-32" y="-4" width="64" height="26"/>
               <path class="lm-roof" d="M -38 -4 L -30 -20 L 30 -20 L 38 -4 Z"/>
@@ -1022,8 +1037,8 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
               <text class="m-rl" x="305" y="657">酒泉街</text><text class="m-rl" x="1148" y="666">庫倫街（往圓山站）</text><text class="m-rl" x="1142" y="822" transform="rotate(20 1142 822)">酒泉街</text>
               <text class="m-rl" x="570" y="1110">民族西路</text><text class="m-rl" x="920" y="1110">民族西路</text>
               <text class="m-rl m-red" x="1328" y="250" transform="rotate(90 1328 250)">捷運淡水信義線</text>
-              <text class="m-pl" x="844" y="366" text-anchor="middle">大龍國小</text><text class="m-pl" x="672" y="346" text-anchor="middle">保安宮圖書館</text>
-              <text class="m-pl" x="673" y="566" text-anchor="middle">鄰聖苑</text><text class="m-pl" x="666" y="882" text-anchor="middle">大龍公園</text>
+              <text class="m-pl" x="844" y="366" text-anchor="middle">大龍國小</text>
+              <text class="m-pl" x="666" y="882" text-anchor="middle">大龍公園</text>
               <text class="m-pl" x="990" y="766" text-anchor="middle">至聖公園</text><text class="m-pl" x="679" y="206" text-anchor="middle">哈密公園</text><text class="m-pl m-pl-l" x="1460" y="655">花博公園圓山園區</text>
             </g>
             <g class="m-north" transform="translate(1485,190)"><circle r="28"/><polygon class="n-a" points="0,-20 6,0 0,-4 -6,0"/><polygon class="n-b" points="0,20 6,0 0,4 -6,0"/><text y="-34">N</text></g>
@@ -1046,7 +1061,7 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
   <div class="wrap">
     <div class="sec-head" data-rise>
       <p class="eyebrow">AI Guide</p>
-      <h2 id="h-quiz">今天怎麼逛？<span class="hl">AI 智慧排行程</span></h2>
+      <h2 id="h-quiz"><span class="hl">AI 排行程</span></h2>
       <p>選好抵達時間與偏好，自動比對景點與各店家營業時間，為你排好最適合的動線，每一站還能自由替換、刪除和新增。</p>
     </div>
     <div class="planner-shell" id="quiz-box" aria-live="polite"></div>
@@ -1061,9 +1076,9 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
       <p>三分鐘認識台北最具歷史底蘊的老城聚落——從平埔「大浪泵」、清代商業街屋，到百年古蹟與早夜市交織的日常。</p>
     </div>
     <div class="about-stats" data-rise>
-      <div class="about-stat"><b>近 300 年</b><span>開墾與信仰歷史</span></div>
-      <div class="about-stat"><b>120 公尺</b><span>保安宮與孔廟步距</span></div>
-      <div class="about-stat"><b>早市 × 夜市</b><span>全天候庶民美食</span></div>
+      <div class="about-stat"><b>近 300 年</b><span>開墾信仰史</span></div>
+      <div class="about-stat"><b>120 公尺</b><span>雙廟步距</span></div>
+      <div class="about-stat"><b>早市×夜市</b><span>全天候美食</span></div>
     </div>
     <div class="about-grid">
       <article class="about-card" data-rise>
@@ -1088,13 +1103,13 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
         </div>
       </article>
       <article class="about-card" data-rise>
-        <a class="about-pic" href="https://tct.gov.taipei/" target="_blank" rel="noopener" aria-label="前往臺北市孔子廟官網">
-          <img src="images/spots/ct-1.jpg" alt="臺北市孔子廟大成殿正立面" loading="lazy" decoding="async">
-          <span class="about-era">1927 · 儒風文教</span>
+        <a class="about-pic" href="https://tct.gov.taipei/" target="_blank" rel="noopener" aria-label="前往臺北市孔廟官網">
+          <img src="images/spots/ct-1.jpg" alt="臺北市孔廟大成殿正立面" loading="lazy" decoding="async">
+          <span class="about-era">1927 · 臺北市孔廟</span>
         </a>
         <div class="about-body">
           <h3>「五步一秀、十步一舉」書香聚落</h3>
-          <p>清代曾孕育多位舉人與秀才，名門陳悅記家族捐地興建台北孔廟與文昌書院；如今百年紅牆旁緊鄰早市、老宅咖啡與夜市，保留台北最迷人的慢活氣息。</p>
+          <p>清代曾孕育多位舉人與秀才，名門陳悅記家族捐地興建臺北市孔廟與文昌書院；如今百年紅牆旁緊鄰早市、老宅咖啡與夜市，保留台北最迷人的慢活氣息。</p>
           <a class="about-link" href="https://tct.gov.taipei/" target="_blank" rel="noopener">前往官網 ↗</a>
         </div>
       </article>
@@ -1157,12 +1172,12 @@ footer p{font-size:.88rem;letter-spacing:.04em;color:color-mix(in srgb,var(--on-
       <h2 id="h-faq">出發前，<span class="hl">常見問題</span></h2>
     </div>
     <div class="faq">
-      <details><summary>大龍峒有哪些必去景點？</summary><p>首選是台北孔廟與大龍峒保安宮兩座古蹟，再加上哈密街一帶的 44 坎老街區、清晨的大龍市場與傍晚的大龍夜市。</p></details>
+      <details><summary>大龍峒有哪些必去景點？</summary><p>首選是臺北市孔廟與大龍峒保安宮兩座古蹟，再加上哈密街一帶的 44 坎老街區、清晨的大龍市場與傍晚的大龍夜市。</p></details>
       <details><summary>從台北市區怎麼去大龍峒？</summary><p>搭乘捷運淡水信義線到圓山站，從 2 號出口出站後步行約 10 至 15 分鐘即可到達孔廟與保安宮一帶，實際路線請以地圖導航為準。</p></details>
       <details><summary>孔廟和保安宮距離近嗎？</summary><p>很近，兩者相距約 120 公尺，走路約兩分鐘就能從一座走到另一座，很適合安排在同一趟。</p></details>
       <details><summary>大龍峒半日遊怎麼安排？</summary><p>往上看「AI 智慧排行程」，選擇現在時間或預計抵達的星期與時間，就會依店家營業狀況從 24 種組合中為你排出古蹟加美食的專屬路線，每一站還能自由換一家。</p></details>
       <details><summary>早市和夜市有什麼不同？</summary><p>早市在大龍市場，清晨是在地人的日常，以鹹粥、米苔目等小吃為主；夜市約下午 4 點開始營業，到半夜結束，各攤時間略有不同，以豆花、冰品與邊走邊吃的小吃為主。</p></details>
-      <details><summary>帶小孩去大龍峒適合嗎？</summary><p>適合。親子共學路線會安排台北孔廟、明倫堂 4D 劇院、保安宮認識保生大帝與花博公園圓山園區，步調輕鬆，也適合考生家庭祈願。</p></details>
+      <details><summary>帶小孩去大龍峒適合嗎？</summary><p>適合。親子共學路線會安排臺北市孔廟、明倫堂 4D 劇院、保安宮認識保生大帝與花博公園圓山園區，步調輕鬆，也適合考生家庭祈願。</p></details>
     </div>
   </div>
 </section>
@@ -1219,11 +1234,11 @@ var CATS={
 };
 var ZONES={
   baoan:{label:'百年廟宇',short:'百年廟宇',icon:'i-temple',toast:'百年廟宇｜保安宮與孔廟',lat:25.0731088,lng:121.5155703,zoom:.86,
-    one:'台北孔廟與大龍峒保安宮，兩座古蹟相距約 120 公尺，走幾步就到。',
+    one:'臺北市孔廟與大龍峒保安宮，兩座古蹟相距約 120 公尺，走幾步就到。',
     best:'白天，保安宮傍晚也值得一看',stay:'約 1.5～2 小時',
     hist:[
       {yr:'1742',t:'保安宮建廟',b:'相傳由來自福建同安的移民興建，供奉保生大帝，是大龍峒居民的信仰中心。'},
-      {yr:'1927–1939',t:'台北孔廟落成',b:'孔廟於 1927 年動工，1939 年完工，用地由大龍峒的陳悅記家族捐贈。建築採閩南式風格，如今仍是安靜的文教場域。'},
+      {yr:'1927–1939',t:'臺北市孔廟落成',b:'孔廟於 1927 年動工，1939 年完工，用地由大龍峒的陳悅記家族捐贈。建築採閩南式風格，如今仍是安靜的文教場域。'},
       {yr:'2003',t:'保安宮獲國際肯定',b:'保安宮歷經多年修復，於 2003 年獲聯合國教科文組織亞太文化遺產保護獎。'}
     ]},
   kan:{label:'44坎街區',short:'44坎',icon:'i-house',toast:'44坎街區｜歷史老街與文創',lat:25.0728,lng:121.5146,zoom:1,
@@ -1248,38 +1263,38 @@ var ZONES={
     ]}
 };
 var PLACES=[
- {id:'bt',n:'大龍峒保安宮',s:'保安宮',c:'spot',z:'baoan',ic:'i-temple',hero:1,lm:1,art:'art-baoan',tags:['photo'],lat:25.0731088,lng:121.5155703,r:4.9,
+ {id:'bt',n:'大龍峒保安宮',s:'保安宮',c:'spot',z:'baoan',ic:'i-temple',hero:1,lm:1,art:'art-baoan',tags:['photo'],px:[695,430],lat:25.0731088,lng:121.5155703,r:4.9,
   desc:'榮獲聯合國教科文組織亞太文化資產獎的國定古蹟，主祀保生大帝，擁有精彩「對場作」交趾陶、剪黏與潘麗水彩繪壁畫。',must:'正殿對場作交趾陶、潘麗水彩繪壁畫、夜間點燈散步',hours:'每日 06:00 – 21:00',phone:'02-2595-1676',addr:'臺北市大同區哈密街61號',website:'https://www.baoan.org.tw/',
   gmapUrl:'https://www.google.com/maps/place/%E8%87%BA%E5%8C%97%E5%A4%A7%E9%BE%8D%E5%B3%92%E4%BF%9D%E5%AE%89%E5%AE%AE/@25.0731088,121.5155703,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a96a2f4261a1:0x85dd5571ee13ea3c!8m2!3d25.0731088!4d121.5155703',
   photos:[{url:'images/spots/bt-1.jpg',cap:'保安宮夜色點燈主殿'},{url:'images/spots/bt-2.jpg',cap:'古蹟匾額與樑柱彩繪'},{url:'images/spots/bt-3.jpg',cap:'燈籠與龍柱石雕光影'},{url:'images/spots/bt-4.jpg',cap:'保生文化祭戲台'}],
   audio:'audio/spot-bt.m4a',audioText:'歡迎來到大龍峒保安宮。這座主祀保生大帝的國定古蹟源於 1742 年，是大龍峒近三百年來的信仰中心。走進三川殿與正殿時，抬頭即可欣賞著名的「對場作」木雕、剪黏與交趾陶工藝，廊道上更保存國寶大師潘麗水的彩繪壁畫，白天莊嚴細緻，傍晚點燈後更是溫潤迷人。',
   festival:{when:'農曆三月前後',name:'保生文化祭',desc:'保生大帝聖誕前後盛大舉行的年度民俗慶典，包含古禮三獻祭典、繞境踩街、家姓戲與放火獅等系列活動（實際日期以廟方公告為準）。'},
   tip:'參拜請依廟方現場指引。'},
- {id:'ct',n:'臺北市孔子廟',s:'台北孔廟',c:'spot',z:'baoan',ic:'i-temple',lm:1,art:'art-kongmiao',tags:['photo','family','access'],lat:25.0727623,lng:121.51655,r:4.8,
+ {id:'ct',n:'臺北市孔子廟',s:'臺北市孔廟',c:'spot',z:'baoan',ic:'i-temple',lm:1,art:'art-kongmiao',tags:['photo','family','access'],lat:25.0727623,lng:121.51655,r:4.8,
   desc:'典雅莊嚴的閩南紅磚官廟建築，不焚香燒金紙，設有六藝互動展館與明倫堂 4D 虛擬實境劇院，是親子共學與考生祈願金榜題名的必訪地標。',must:'萬仞宮牆紅磚打卡、大成殿、六藝互動體驗室、明倫堂 4D 虛擬實境劇院',hours:'週二至週日 08:30 – 21:00（週一公休）',phone:'02-2592-3934',addr:'臺北市大同區大龍街275號',website:'https://tct.gov.taipei/',
   gmapUrl:'https://www.google.com/maps/place/%E8%87%BA%E5%8C%97%E5%AD%94%E5%AD%90%E5%BB%9F/@25.0727623,121.5161793,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a96a2f4261a1:0x64e39f190506b4b3!8m2!3d25.0727623!4d121.5161793',
   photos:[{url:'images/spots/ct-1.jpg',cap:'大成殿正立面全景'},{url:'images/spots/ct-2.jpg',cap:'有教無類匾額與八卦藻井'},{url:'images/spots/ct-3.jpg',cap:'泮池泮橋與麒麟照壁'},{url:'images/spots/ct-4.jpg',cap:'孔廟常設展間'}],
   audio:'audio/spot-ct.m4a',audioText:'歡迎來到臺北市孔子廟。由大龍峒名門陳悅記家族捐地興建，不焚香也不燒金紙，屋脊保有象徵藏書避火的通天筒，殿內高懸「有教無類」金字匾額。推薦從西側黌門進入，先到左手邊明倫堂欣賞 4D 虛擬實境劇院，再漫步泮池與大成殿感受百年儒風。',
-  festival:{when:'每年 9 月 28 日清晨',name:'祭孔釋奠典禮',desc:'依循古制舉行的莊嚴傳統祭孔儀式，呈現八佾舞、古樂演奏與釋奠禮儀（觀禮與參禮方式請見台北孔廟官方公告）。'},
+  festival:{when:'每年 9 月 28 日清晨',name:'祭孔釋奠典禮',desc:'依循古制舉行的莊嚴傳統祭孔儀式，呈現八佾舞、古樂演奏與釋奠禮儀（觀禮與參禮方式請見臺北市孔廟官方公告）。'},
   facts:['參觀動線：萬仞宮牆 → 泮池與泮橋 → 櫺星門 → 儀門 → 大成殿；黌門在西側、泮宮在東側。','明倫堂・4D 虛擬實境劇院：位於黌門進門左手邊的明倫堂內，以 4D 虛擬實境介紹孔廟歷史與孔子生平（場次以孔廟現場公告為準）。','大成殿匾額為黑底金字「有教無類」，屋脊有孔廟特有的通天筒。','無障礙：設有無障礙停車位、輪椅通行、輪椅租借、無障礙電梯與廁所（依台北旅遊網資訊）。'],
   tip:'入內請放輕聲音，開放時間與 4D 劇院場次以官方公告為準。'},
- {id:'km',n:'四十四坎舊址碑',s:'44坎舊址',c:'spot',z:'kan',ic:'i-house',tags:['photo'],lat:25.07305,lng:121.51485,r:4.6,
+ {id:'km',n:'四十四坎舊址碑',s:'44坎舊址',c:'spot',z:'kan',ic:'i-house',tags:['photo'],px:[548,456],lat:25.07305,lng:121.51485,r:4.6,
   desc:'清嘉慶年間大龍峒第一條計畫性商業老街遺址，當年南北兩側各建 22 間連棟店舖，奠定大龍峒繁榮商貿歷史。',must:'四十四坎舊址石碑、哈密街閩式街屋散步',hours:'每日 24 小時開放（戶外街區石碑）',addr:'臺北市大同區哈密街（保安宮西側牌樓旁）',
   gmapUrl:'https://www.google.com/maps/search/?api=1&query=25.07298,121.51535',
   photos:[{url:'images/spots/km-1.jpg',cap:'四十四坎舊址碑與哈密街'},{url:'images/spots/km-2.jpg',cap:'四十四坎舊址石碑'},{url:'images/spots/km-3.jpg',cap:'哈密街百年老街風貌'}],
   audio:'audio/spot-km.m4a',audioText:'您正站在四十四坎舊址碑旁。清嘉慶年間，仕紳在保安宮西側規劃台北最早的計畫性商業老街，南北兩側各建二十二間連棟店舖，合稱「四十四坎」，匯聚中藥行、香舖與雜貨商號。沿著哈密街散步，仍能在轉角遇見老招牌與紅磚亭仔腳。',
   tip:'石碑位於保安宮西側人行道旁；老街巷弄請尊重居民生活。'},
- {id:'lg',n:'保安宮鄰聖苑',s:'鄰聖苑',c:'spot',z:'kan',ic:'i-tree',tags:['park','photo'],lat:25.0726743,lng:121.5156114,r:4.7,
+ {id:'lg',n:'保安宮鄰聖苑',s:'鄰聖苑',c:'spot',z:'kan',ic:'i-tree',tags:['park','photo'],px:[673,563],lat:25.0726743,lng:121.5156114,r:4.7,
   desc:'位於保安宮正對面的中式古典庭園，小橋流水與涼亭綠意盎然，是走訪古蹟途中乘涼歇腳的靜謐角落。',must:'中式曲橋涼亭、遠眺保安宮山川殿全景',hours:'每日 05:30 – 13:00、17:00 – 19:00',addr:'臺北市大同區哈密街（保安宮正對面）',
   gmapUrl:'https://maps.app.goo.gl/aEHySfiSgCFPhSQ58',
   photos:[{url:'images/spots/lg-1.jpg',cap:'鄰聖苑門樓與交趾陶屋脊'},{url:'images/spots/lg-2.jpg',cap:'庭園水池與蟠龍照壁'},{url:'images/spots/lg-3.jpg',cap:'中式庭園與保安宮牌樓'}],
   audio:'audio/spot-lg.m4a',audioText:'歡迎走進保安宮正對面的鄰聖苑。這座中式古典庭園擁有精緻交趾陶門樓、彩繪照壁與曲橋水池，池中盤踞生動的綠龍雕塑，還可遠望保安宮山川殿全景。提醒您中午 13:00 到 17:00 暫時休園，把握清晨或傍晚前來最愜意。',
   tip:''},
  {id:'ww',n:'萬仞宮牆',s:'萬仞宮牆',c:'spot',z:'baoan',ic:'i-camera',art:'art-wall',tags:['photo'],px:[823,632],r:4.8,
-  desc:'位於孔廟南側、面向酒泉街的高大照牆，外側題有「萬仞宮牆」四字，典故出自《論語》；屋脊有雙龍拱珠、鴟吻與一整排團壽瓦當，牆後是半月形的泮池。',must:'牆面題字、屋脊雙龍、牆內泮池與泮橋',hours:'牆外 24 小時可拍；入內參觀時間同台北孔廟（週二至週日 08:30 – 21:00）',addr:'臺北市大同區酒泉街（孔廟南側）',
+  desc:'位於孔廟南側、面向酒泉街的高大照牆，外側題有「萬仞宮牆」四字，典故出自《論語》；屋脊有雙龍拱珠、鴟吻與一整排團壽瓦當，牆後是半月形的泮池。',must:'牆面題字、屋脊雙龍、牆內泮池與泮橋',hours:'牆外 24 小時可拍；入內參觀時間同臺北市孔廟（週二至週日 08:30 – 21:00）',addr:'臺北市大同區酒泉街（孔廟南側）',
   gmapUrl:'https://www.google.com/maps/place/%E8%90%AC%E4%BB%9E%E5%AE%AE%E7%89%86/@25.0720283,121.5165789,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a90016fac765:0x7c8c7b1c73e2e3d3!8m2!3d25.0720283!4d121.5165789',
   photos:[{url:'images/spots/ww-1.jpg',cap:'萬仞宮牆與雙龍護珠'}],
-  audio:'audio/spot-ww.m4a',audioText:'眼前這面朱紅色高大照牆就是台北孔廟最具代表性的「萬仞宮牆」，典故出自《論語》子貢讚嘆孔子學問高深。屋脊飾有雙龍搶珠與團壽瓦當，牆內更彩繪著吉祥麒麟並緊鄰半月形泮池，拍完照記得從西側黌門入廟欣賞另一面風景。',
+  audio:'audio/spot-ww.m4a',audioText:'眼前這面朱紅色高大照牆就是臺北市孔廟最具代表性的「萬仞宮牆」，典故出自《論語》子貢讚嘆孔子學問高深。屋脊飾有雙龍搶珠與團壽瓦當，牆內更彩繪著吉祥麒麟並緊鄰半月形泮池，拍完照記得從西側黌門入廟欣賞另一面風景。',
   facts:['牆的內側彩繪一隻麒麟。','入孔廟的正門是西側的黌門，繞進去再回頭看這面牆，是另一種視角。'],tip:'請在人行道上拍照，注意往來車輛。'},
  {id:'sr',n:'樹人書院文昌祠',s:'樹人書院',c:'spot',z:'',ic:'i-temple',tags:['photo','family'],lat:25.0729262,lng:121.5121429,r:4.7,
   desc:'源於清咸豐三年（1853年）由舉人陳維英創立的樹人書院，1928–1932 年遷建現址並成為文昌祠，為臺北市市定古蹟，完整保留前殿、廟埕、御路與廂廊格局。',must:'百年文昌帝君祈福（考生必拜）、傳統御路與廟埕建築、串聯老師府文化散步',hours:'週一至週六 09:00 – 17:00（週日公休）',phone:'02-2599-2878',addr:'臺北市大同區迪化街二段364巷14號',website:'https://gisrl.ascdc.sinica.edu.tw/religiontw/?q=node/5310',
@@ -1299,7 +1314,7 @@ var PLACES=[
   photos:[{url:'images/spots/hb-1.jpg',cap:'花博公園植生牆入口'},{url:'images/spots/hb-2.jpg',cap:'傍晚集食行樂市集氛圍'}],
   audio:'audio/spot-hb.m4a',audioText:'歡迎來到捷運圓山站旁的花博公園圓山園區。白天適合在開闊草地散步野餐、帶孩子放電，週末常有農民市集與手作活動；傍晚燈光亮起後，不妨走進 MAJI 集食行樂貨櫃市集享用異國料理，為大龍峒之旅畫下悠閒句點。',
   tip:'戶外公園全天候開放，週末常有農民市集與藝文活動。'},
- {id:'pm',n:'小紅厝月經博物館 Period Museum',s:'小紅厝',c:'spot',z:'mkt',ic:'i-house',tags:['family','access'],px:[688,332],r:5.0,
+ {id:'pm',n:'小紅厝月經博物館',s:'小紅厝',c:'spot',z:'mkt',ic:'i-house',tags:['family','access'],px:[688,332],r:5.0,
   desc:'全台首座以月經為主題的實體展覽空間，由老屋改造為兩層樓免費參觀博物館，以溫馨互動展品與故事帶各年齡與性別認識月經文化。',
   must:'兩層樓互動展區、月經故事牆、免費導覽',
   hours:'週五至週日 11:00 – 18:00（週一至週四公休，特展或活動休館請見官網公告）',
@@ -1311,18 +1326,22 @@ var PLACES=[
   audio:'audio/spot-pm.m4a',audioText:'歡迎來到全台首座以月經為主題的實體空間「小紅厝月經博物館」。這座由老屋改造的兩層樓免費展館，以溫暖可愛的毛絨互動展牆與世界各地的故事，邀請不分年齡與性別的旅人自在認識身體與生命，週末逛完大龍市場很推薦順道走訪。',
   tip:'免費入館，設有無障礙入口與性別友善洗手間；造訪前建議先確認官網當月開館公告。'},
  {id:'dm',n:'大龍市場',s:'大龍市場',c:'spot',z:'mkt',ic:'i-basket',tags:['photo'],lat:25.07488,lng:121.51412,r:4.3,
-  desc:'大龍峒最具人情味的傳統早市聚落，一樓為明亮整潔的公有市場與熟食攤位，周邊巷弄清晨聚集油飯、鹹粥、炸蛋餅與肉羹等在地排隊老店。',
-  must:'早市銅板早餐、傳統公有市場、周邊巷弄排隊美食',
+  desc:'大龍峒最具人情味的傳統早市聚落，一樓為明亮整潔的現代化公有市場與熟食攤位，周邊巷弄清晨聚集油飯、鹹粥、炸蛋餅與肉羹等在地排隊老店。',
+  must:'現代化公有市場、60 年老字號肉舖與海產攤、周邊早市排隊美食',
   hours:'週二至週日 06:00 – 15:00（週一公休，各攤位營業時間略有不同）',
   addr:'臺北市大同區重慶北路三段347號',
   gmapUrl:'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%BE%8D%E5%B8%82%E5%A0%B4+%E9%87%8D%E6%85%B6%E5%8C%97%E8%B7%AF%E4%B8%89%E6%AE%B5347%E8%99%9F',
+  photos:[{url:'images/spots/dm-1.jpg',cap:'大龍市場明亮整潔的現代化室內通道'},{url:'images/spots/dm-2.jpg',cap:'市場生鮮海產攤與特色布簾'},{url:'images/spots/dm-3.jpg',cap:'大龍市場周邊熱鬧的早市老街巷弄'}],
+  audio:'audio/spot-dm.m4a',audioText:'歡迎來到大龍市場。這座陪伴大龍峒居民數十年的傳統市場，經過全面改建後搖身一變成為明亮整潔、設有冷氣空調的現代化公有市場，保留了六十年老字號肉舖與生鮮海產攤的人情味。走出市場周邊巷弄，清晨更是台北最道地的早市美食聚落，從排隊油飯、不勾芡肉羹到現炸蛋餅，是體驗在地人日常早晨的最佳起點。',
   tip:'建議上午前往最熱鬧，多數排隊早市小吃售完為止。'},
  {id:'dn',n:'大龍夜市',s:'大龍夜市',c:'spot',z:'night',ic:'i-lantern',tags:['photo'],lat:25.07065,lng:121.5160,r:4.4,
-  desc:'緊鄰大龍峒保安宮與台北孔廟的大龍街在地夜市，傍晚起燈火亮起，匯聚土鵝肉、滷肉飯、鍋氣炒飯、熱炒與古早味冰飲等庶民美味。',
+  desc:'緊鄰大龍峒保安宮與臺北市孔廟的大龍街在地夜市，傍晚起燈火亮起，匯聚土鵝肉、滷肉飯、鍋氣炒飯、熱炒與古早味冰飲等庶民美味。',
   must:'大龍街燈火夜景、老字號土鵝肉與熱炒、邊走邊吃在地小吃',
   hours:'每日 16:00 – 23:30（各攤位營業時間略有不同）',
   addr:'臺北市大同區大龍街（酒泉街至民族西路段）',
   gmapUrl:'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%BE%8D%E8%A1%97%E5%A4%9C%E5%B8%82',
+  photos:[{url:'images/spots/dn-1.jpg',cap:'大龍夜市入口地標與傍晚街景'},{url:'images/spots/dn-2.jpg',cap:'入夜後熱鬧滾滾的大龍街美食人潮'}],
+  audio:'audio/spot-dn.m4a',audioText:'歡迎走進緊鄰保安宮與臺北市孔廟的大龍夜市。每當傍晚燈火亮起，大龍街兩側便湧現香氣四溢的在地攤商與老字號店面。相較於觀光型夜市，這裡多了一份老台北的親切與高性價比，從厚切多汁的土鵝肉、鑊氣十足的炒飯、現炸酥脆臭豆腐，到古早味紅茶與豆花，逛完保安宮夜間點燈走幾步就能開吃，是老饕私藏的深夜食堂。',
   tip:'逛完保安宮點燈後步行 1 分鐘即可開吃，適合傍晚與宵夜時段造訪。'},
  {id:'st',n:'捷運圓山站 2 號出口',s:'圓山站',c:'station',z:'',ic:'i-station',tags:['access'],lat:25.071666,lng:121.520095,r:0,
   desc:'淡水信義線，是前往大龍峒最方便的方式。出站後沿著導航步行，約 10 至 15 分鐘到孔廟與保安宮。',must:'捷運淡水信義線 R14',hours:'行駛時間以捷運公司公告為準',addr:'臺北市大同區 捷運圓山站 2 號出口',tip:''}
@@ -1367,7 +1386,7 @@ var CATKEYS=['spot','food','restaurant','cafe','dessert','craft','trad'];
 var TAGKEYS=['photo','family','gift','park','access'];
 var MW=1600,MH=1200,B={n:25.0762,s:25.0682,w:121.5105,e:121.5223};
 function ll(lat,lng){return {x:(lng-B.w)/(B.e-B.w)*MW,y:(B.n-lat)/(B.n-B.s)*MH}}
-PLACES.forEach(function(p){var q=p.px?{x:p.px[0],y:p.px[1]}:ll(p.lat,p.lng);p.x=q.x;p.y=q.y;if(p.px){p.lat=B.n-q.y/MH*(B.n-B.s);p.lng=B.w+q.x/MW*(B.e-B.w)}});
+PLACES.forEach(function(p){var q=p.px?{x:p.px[0],y:p.px[1]}:ll(p.lat,p.lng);p.x=q.x;p.y=q.y;if(p.px&&!p.lat){p.lat=B.n-q.y/MH*(B.n-B.s);p.lng=B.w+q.x/MW*(B.e-B.w)}});
 var ms={x:0,y:0,scale:1,min:.6,max:1.55,mode:'cat',cat:'spot',zone:'baoan',route:null,sel:null,touched:false,
   drag:false,moved:false,sx:0,sy:0,mx:0,my:0,vx:0,vy:0,lx:0,ly:0,lt:0,inertia:null,ptrs:new Map(),pd:0,ps:1,pcx:0,pcy:0};
 var vp=$('#mapViewport'),world=$('#mapWorld'),pinsL=$('#pinsLayer'),hint=$('#swipeHint');
@@ -1992,7 +2011,7 @@ var PLAN_TEMPLATES=[
    slots:[{r:'早市在地早餐',pool:'breakfast',prefer:['大龍峒肉羹','重慶豆漿炸蛋餅','Chew The Day 嚼日子'],stay:45,nt:'融入在地人的清晨生活節奏'},{r:'百年廟宇文化',pool:'spot_temple',prefer:['bt','ct'],stay:70,nt:'細細品味保安宮與孔廟的閩南建築美學'},{r:'在地特色餐廳',pool:'restaurant',prefer:['綠境 Aroma','京月香','小里子海鮮','魚の棧(魚之棧)'],stay:65,nt:'中午選間質感小餐館坐下來好好吃頓飯'},{r:'日式禪寺/展館',pool:'spot_any',prefer:['lj','pm','sr'],stay:55,nt:'午後造訪清幽的日式木造禪寺或月經博物館'},{r:'精品咖啡下午茶',pool:'cafe',prefer:['KADOKIN Café角金咖啡','OOPARTS 咖啡','JOMO Coffee 大龍店'],stay:60,nt:'挑間風格獨立咖啡館歇腳看書'},{r:'夜市美食巡禮',pool:'night_food',prefer:['第一土鵝肉','燦津 呷滷肉飯米粉湯','重慶北路3313老麵攤'],stay:60,nt:'入夜後逛進大龍夜市享受台味晚餐'}]},
   {id:8,dur:'short',win:'morning',vibe:'mix',who:['mix','solo','couple'],title:'上午精華快閃：雙廟＋銅板小吃',fit:'只有 2～3 小時？這條濃縮大龍峒最核心古蹟與口碑小吃，完全不踩雷。',
    slots:[{r:'百年古蹟巡禮',pool:'spot_temple',prefer:['bt','ct'],stay:55,nt:'走訪大龍峒最具代表性的國定古蹟'},{r:'四十四坎老街',pool:'spot_park',prefer:['km','lg','ww'],stay:35,nt:'沿哈密街打卡老街碑與紅磚古牆'},{r:'在地人氣午餐',pool:'meal',prefer:['活力赤肉粥','阿仁炒飯','柴寮鯊魚煙'],stay:55,nt:'用一頓道地古早味小吃劃下滿足句點'}]},
-  {id:9,dur:'short',win:'morning',vibe:'family',who:['family','elder'],title:'考生金榜題名・雙聖地快閃祈福',fit:'一次拜訪台北孔廟與樹人書院文昌祠，再吃頓順口古早味午餐，步調輕鬆。',
+  {id:9,dur:'short',win:'morning',vibe:'family',who:['family','elder'],title:'考生金榜題名・雙聖地快閃祈福',fit:'一次拜訪臺北市孔廟與樹人書院文昌祠，再吃頓順口古早味午餐，步調輕鬆。',
    slots:[{r:'孔廟參拜導覽',pool:'spot_temple',prefer:['ct','ww'],stay:60,nt:'從萬仞宮牆進孔廟，欣賞明倫堂 4D 劇院'},{r:'樹人書院文昌祠',pool:'spot_temple',prefer:['sr','bt'],stay:45,nt:'走進清代市定古蹟文昌祠誠心祈福'},{r:'古早味暖心午餐',pool:'meal',prefer:['活力赤肉粥','燦津 呷滷肉飯米粉湯','大龍峒肉羹'],stay:50,nt:'周邊高 CP 值傳統台味小吃補充體力'}]},
   {id:10,dur:'half',win:'morning',vibe:'culture',who:['culture','elder','solo'],title:'文史控深度古蹟巡禮半日遊',fit:'專為熱愛建築工藝與老城歷史的旅人規劃，串聯四大古蹟與書香老宅茶屋。',
    slots:[{r:'國定古蹟保安宮',pool:'spot_temple',prefer:['bt','ct'],stay:60,nt:'欣賞對場作交趾陶與潘麗水大師彩繪'},{r:'孔廟與萬仞宮牆',pool:'spot_temple',prefer:['ct','ww','sr'],stay:60,nt:'漫步紅磚官廟、泮池與通天筒建築群'},{r:'百年老味午餐',pool:'meal',prefer:['柴寮鯊魚煙','活力赤肉粥','京月香'],stay:55,nt:'品嚐傳承數代的大龍峒經典好味道'},{r:'老宅書香茶屋',pool:'cafe',prefer:['素園藏書','舉人豆花','KADOKIN Café角金咖啡'],stay:55,nt:'在老師府後人創立的獨立書店或百年舉人老宅喝茶'}]},
@@ -2013,7 +2032,7 @@ var PLAN_TEMPLATES=[
   {id:18,dur:'short',win:'afternoon',vibe:'food',who:['food','mix','solo'],title:'午後巷弄解饞＋展館快閃',fit:'下午嘴饞剛剛好！現烤雞蛋糕、臭豆腐配大杯冰沙，穿插一處大龍市場巷弄景點。',
    slots:[{r:'午後銅板點心',pool:'snack',prefer:['阿伯快樂雞蛋糕','陳員外抓餅','柴寮鯊魚煙'],stay:40,nt:'熱騰騰現做點心開啟午後解饞行程'},{r:'古早味解渴飲品',pool:'dessert',prefer:['紅茶屋','舉人豆花'],stay:30,nt:'買杯 1000 c.c. 古早味紅茶或綠豆沙邊走邊喝'},{r:'巷弄景點散步',pool:'spot_any',prefer:['pm','bt','ct'],stay:55,nt:'順道探索小紅厝月經博物館或保安宮古蹟'}]},
   {id:19,dur:'half',win:'afternoon',vibe:'mix',who:['mix','couple','solo'],title:'午後古蹟光影＋大龍夜市半日遊',fit:'最受歡迎的午後到夜晚玩法：日式禪寺與老宅下午茶接棒保安宮點燈與夜市美食！',
-   slots:[{r:'午後古蹟慢遊',pool:'spot_any',prefer:['lj','ct','pm'],stay:55,nt:'從日式全木造禪寺或台北孔廟悠閒開場'},{r:'質感咖啡下午茶',pool:'cafe',prefer:['KADOKIN Café角金咖啡','光嶼','漫嶼 Manyu','OOPARTS 咖啡'],stay:60,nt:'坐進巷弄特色咖啡館避暑小憩'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚 17:00 後鄰聖苑重開、保安宮漸次亮燈'},{r:'大龍夜市人氣晚餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)','燦津 呷滷肉飯米粉湯'],stay:55,nt:'大啖夜市招牌土鵝肉、熱炒或滷肉飯'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 圓山店（窩是咖啡）'],stay:35,nt:'帶杯古早味紅茶散步回捷運圓山站'}]},
+   slots:[{r:'午後古蹟慢遊',pool:'spot_any',prefer:['lj','ct','pm'],stay:55,nt:'從日式全木造禪寺或臺北市孔廟悠閒開場'},{r:'質感咖啡下午茶',pool:'cafe',prefer:['KADOKIN Café角金咖啡','光嶼','漫嶼 Manyu','OOPARTS 咖啡'],stay:60,nt:'坐進巷弄特色咖啡館避暑小憩'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚 17:00 後鄰聖苑重開、保安宮漸次亮燈'},{r:'大龍夜市人氣晚餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)','燦津 呷滷肉飯米粉湯'],stay:55,nt:'大啖夜市招牌土鵝肉、熱炒或滷肉飯'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 圓山店（窩是咖啡）'],stay:35,nt:'帶杯古早味紅茶散步回捷運圓山站'}]},
   {id:20,dur:'half',win:'afternoon',vibe:'food',who:['food'],title:'午後吃貨掃街・下午茶一路吃到宵夜',fit:'專為大胃王準備的 4 連吃路線！從下午點心一路橫掃到大龍夜市深夜老麵攤。',
    slots:[{r:'午後點心飲品',pool:'snack',prefer:['陳員外抓餅','阿伯快樂雞蛋糕','活力赤肉粥'],stay:40,nt:'午後熱呼呼抓餅或雞蛋糕先墊墊胃'},{r:'巷弄臭豆腐麵線',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','柴寮鯊魚煙'],stay:45,nt:'傍晚開賣的人氣隱藏版酥脆臭豆腐'},{r:'夜市主餐大滿足',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','綠境 Aroma','京月香'],stay:60,nt:'切盤厚切土鵝肉或來份鍋氣炒飯主餐'},{r:'深夜炸物老麵攤',pool:'night_food',prefer:['唐山婆古早味炸肉-大同店','重慶北路3313老麵攤','燦津 呷滷肉飯米粉湯'],stay:45,nt:'最後用香酥古早味炸肉或巷弄老麵攤收官'}]},
   {id:21,dur:'half',win:'afternoon',vibe:'family',who:['family','elder'],title:'親子午後放電＋夜市覓食半日',fit:'下午先逛臨濟禪寺與花博大草地讓孩子放電，傍晚散步保安宮再輕鬆吃夜市。',
@@ -2155,7 +2174,7 @@ function recalcTimeline(plan){
     if(idx>0){cur+=walk;totalWalkMin+=walk;totalWalkM+=m}
     st.walkFromPrev=walk;
     st.time=cur;
-    st.stay=getStayDuration(pl);
+    st.stay=(st.customStay&&st.customStay>0)?st.customStay:getStayDuration(pl);
     st.role=roleLabelForPlace(pl,st.time);
     st.openInfo=pl?getOpenInfo(pl,plan.day,st.time,st.stay):{open:true,label:'',close:0};
     if(st.openInfo.open)openHits++;
@@ -2178,7 +2197,7 @@ function evalOrderScore(stops,day,startMin){
       var w=Math.max(2,Math.min(30,Math.round(m/72)));
       meters+=m;walkMins+=w;cur+=w;
     }
-    var stMin=getStayDuration(pl);
+    var stMin=(stops[i].customStay&&stops[i].customStay>0)?stops[i].customStay:getStayDuration(pl);
     if(!pl||getOpenInfo(pl,day,cur,stMin).open)openHits++;
     cur+=stMin;prev=pl;
   }
@@ -2263,6 +2282,7 @@ var plState=(function(){
     tplFilter:'all',
     plan:null,
     swapIdx:-1,
+    stayEditIdx:-1,
     customized:false
   };
 })();
@@ -2428,7 +2448,9 @@ function multiStopGmapUrl(stops){
 var PLAN_STORE_KEY='dld_planner_v1';
 function planCodeStr(plan){
   if(!plan||!plan.stops||!plan.stops.length)return '';
-  var ids=plan.stops.map(function(s){return s.placeId}).join(',');
+  var ids=plan.stops.map(function(s){
+    return (s.customStay&&s.customStay>0)?(s.placeId+':'+s.customStay):s.placeId;
+  }).join(',');
   return plan.day+'~'+plan.startMin+'~'+(plan.tpl?plan.tpl.id:1)+'~'+ids;
 }
 function buildSharePlanUrl(plan){
@@ -2448,6 +2470,7 @@ function savePlannerState(){
       vibe:plState.vibe,
       customized:!!plState.customized,
       ids:p.stops.map(function(s){return s.placeId}),
+      stays:p.stops.map(function(s){return (s.customStay&&s.customStay>0)?s.customStay:0}),
       savedAt:Date.now()
     }));
   }catch(e){}
@@ -2490,9 +2513,16 @@ var pendingSharedPlan=(function(){
       var parts=q.split('~');
       if(parts.length>=4){
         var d=parseInt(parts[0],10),sm=parseInt(parts[1],10),tid=parseInt(parts[2],10);
-        var ids=parts[3].split(',').map(function(x){return x.trim()}).filter(Boolean);
+        var tokens=parts[3].split(',').map(function(x){return x.trim()}).filter(Boolean);
+        var ids=[],stays=[];
+        tokens.forEach(function(tk){
+          var seg=tk.split(':');
+          ids.push(seg[0]);
+          var sv=seg[1]?parseInt(seg[1],10):0;
+          stays.push((!isNaN(sv)&&sv>=15&&sv<=180)?sv:0);
+        });
         if(!isNaN(d)&&d>=0&&d<=6&&!isNaN(sm)&&ids.length){
-          return {source:'url',day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,scrolled:false};
+          return {source:'url',day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,stays:stays,scrolled:false};
         }
       }
     }
@@ -2502,7 +2532,7 @@ var pendingSharedPlan=(function(){
     if(raw){
       var sv=JSON.parse(raw);
       if(sv&&Array.isArray(sv.ids)&&sv.ids.length&&(Date.now()-(sv.savedAt||0))<86400000){
-        return {source:'storage',day:sv.day,startMin:sv.startMin,tplId:sv.tplId||1,dur:sv.dur,vibe:sv.vibe,customized:!!sv.customized,ids:sv.ids,scrolled:true};
+        return {source:'storage',day:sv.day,startMin:sv.startMin,tplId:sv.tplId||1,dur:sv.dur,vibe:sv.vibe,customized:!!sv.customized,ids:sv.ids,stays:Array.isArray(sv.stays)?sv.stays:[],scrolled:true};
       }
     }
   }catch(e){}
@@ -2511,7 +2541,10 @@ var pendingSharedPlan=(function(){
 function tryRestoreSharedPlan(isLiveLoaded){
   if(!pendingSharedPlan)return false;
   var sp=pendingSharedPlan;
-  var found=sp.ids.filter(function(id){return !!PMAP[id]});
+  var found=[];
+  sp.ids.forEach(function(id,i){
+    if(PMAP[id])found.push({id:id,stay:(sp.stays&&sp.stays[i])?sp.stays[i]:0});
+  });
   if(found.length<sp.ids.length&&!isLiveLoaded)return false;
   if(!found.length){pendingSharedPlan=null;return false}
   var tpl=null;
@@ -2524,21 +2557,24 @@ function tryRestoreSharedPlan(isLiveLoaded){
   if(sp.vibe)plState.vibe=sp.vibe;
   plState.tplId=tpl.id;
   plState.ranked=rankTemplates(plState.day,plState.startMin,plState.dur,plState.who,plState.vibe);
-  var stops=found.map(function(id){
-    var np=PMAP[id];
+  var stops=found.map(function(entry){
+    var np=PMAP[entry.id];
+    var defStay=getStayDuration(np);
     return {
       time:0,walkFromPrev:0,
       role:roleLabelForPlace(np,sp.startMin),
       pool:(np.c==='spot')?'spot_any':(placeHasCat(np,'restaurant')?'restaurant':placeHasCat(np,'cafe')?'cafe':'snack'),
-      stay:getStayDuration(np),
+      stay:entry.stay||defStay,
+      customStay:entry.stay||0,
       note:np.desc||'',
-      placeId:id,
+      placeId:entry.id,
       openInfo:{open:true,label:'',close:0}
     };
   });
   plState.plan=recalcTimeline({tpl:tpl,day:sp.day,startMin:sp.startMin,stops:stops,openHits:0,endMin:sp.startMin});
   plState.view='result';
   plState.swapIdx=-1;
+  plState.stayEditIdx=-1;
   plState.addAtIdx=-1;
   plState.customized=(sp.source==='url')?true:!!sp.customized;
   var shouldScroll=(sp.source==='url'&&!sp.scrolled);
@@ -2595,6 +2631,7 @@ function wireDragReorder(listEl){
 
       var ghost=card.cloneNode(true);
       var gSwap=ghost.querySelector('.swap-box');if(gSwap)gSwap.remove();
+      var gStay=ghost.querySelector('.stay-editor');if(gStay)gStay.remove();
       ghost.className='it-card it-drag-ghost';
       ghost.style.left=cr.left+'px';
       ghost.style.width=cr.width+'px';
@@ -2657,6 +2694,7 @@ function wireDragReorder(listEl){
           var movedStop=arr.splice(dragIdx,1)[0];
           arr.splice(toIdx,0,movedStop);
           plState.swapIdx=-1;
+          plState.stayEditIdx=-1;
           plState.addAtIdx=-1;
           recalcTimeline(plState.plan);
           plState.customized=true;
@@ -2688,6 +2726,7 @@ function generatePlan(forceTplId,openResult){
   plState.plan=picked.built;
   plState.ranked=ranked;
   plState.swapIdx=-1;
+  plState.stayEditIdx=-1;
   plState.addAtIdx=-1;
   plState.customized=false;
   if(openResult)plState.view='result';
@@ -2820,6 +2859,27 @@ function renderPlanner(){
        +(optsInner?'<div class="swap-opts">'+optsInner+'</div>':'<p class="note">此時段暫無其他營業中地點。</p>')
        +'</div>';
     }
+    var defStay=getStayDuration(pl);
+    var isCustomStay=!!(s.customStay&&s.customStay>0&&s.customStay!==defStay);
+    var isOpenStay=plState.stayEditIdx===idx;
+    var stayPanel='';
+    if(isOpenStay){
+      var presets=[20,40,60,90,120];
+      stayPanel='<div class="stay-editor">'
+        +'<div class="stay-ed-top">'
+          +'<span class="stay-ed-info">調整停留時間<small>建議 '+defStay+' 分</small></span>'
+          +'<div class="stay-stepper">'
+            +'<button type="button" class="stay-step-btn" data-stay-delta="-15" data-stay-idx="'+idx+'" aria-label="減少 15 分鐘">−</button>'
+            +'<span class="stay-val">'+s.stay+' 分</span>'
+            +'<button type="button" class="stay-step-btn" data-stay-delta="15" data-stay-idx="'+idx+'" aria-label="增加 15 分鐘">＋</button>'
+          +'</div>'
+        +'</div>'
+        +'<div class="stay-presets">'
+          +presets.map(function(pv){return '<button type="button" class="stay-pre-btn'+(s.stay===pv?' is-on':'')+'" data-stay-set="'+pv+'" data-stay-idx="'+idx+'">'+pv+'分</button>'}).join('')
+          +(isCustomStay?'<button type="button" class="stay-reset-btn" data-stay-reset="'+idx+'">恢復建議</button>':'')
+        +'</div>'
+      +'</div>';
+    }
     var nextStop=p.stops[idx+1];
     var insertAt=idx+1;
     var isAddHere=plState.addAtIdx===insertAt;
@@ -2837,11 +2897,12 @@ function renderPlanner(){
           +'<div class="it-top-left">'
             +'<button type="button" class="it-drag" aria-label="按住上下拖曳調整 '+esc(pl.n)+' 順序" title="按住上下拖曳調整順序">⋮⋮</button>'
             +'<span class="it-time">'+fmtClock(s.time)+'</span>'
-            +'<span class="it-stay">停留 '+s.stay+' 分</span>'
+            +'<button type="button" class="it-stay-btn'+(isCustomStay?' is-custom':'')+'" data-toggle-stay="'+idx+'" aria-expanded="'+isOpenStay+'" title="點此自訂停留時間">停留 '+s.stay+' 分 ▾</button>'
             +'<span class="it-role">'+esc(s.role)+'</span>'
           +'</div>'
           +(canRemove?'<button type="button" class="it-rm-btn" data-rm-idx="'+idx+'" aria-label="移除 '+esc(pl.n)+'" title="移除此站">✕</button>':'')
         +'</div>'
+        +stayPanel
         +'<div class="it-card-main">'
           +'<div class="it-body">'
             +'<button type="button" class="it-name" data-pid="'+pl.id+'">'+esc(pl.n)+'</button>'
@@ -2898,7 +2959,7 @@ function renderPlanner(){
   wireThumbFallbacks(box);
   wireDragReorder($('#it-list'));
 
-  $('#pl-edit').addEventListener('click',function(){plState.view='setup';plState.swapIdx=-1;plState.addAtIdx=-1;clearSavedPlannerState();renderPlanner()});
+  $('#pl-edit').addEventListener('click',function(){plState.view='setup';plState.swapIdx=-1;plState.stayEditIdx=-1;plState.addAtIdx=-1;clearSavedPlannerState();renderPlanner()});
   var navBtn=$('#pl-nav-btn');if(navBtn)navBtn.addEventListener('click',savePlannerState);
   var lineBtn=$('#pl-line-btn');if(lineBtn)lineBtn.addEventListener('click',savePlannerState);
   var optBtn=$('#pl-opt-route');
@@ -2906,6 +2967,7 @@ function renderPlanner(){
     var res=optimizeRouteOrder(plState.plan);
     if(res.changed){
       plState.swapIdx=-1;
+      plState.stayEditIdx=-1;
       plState.addAtIdx=-1;
       plState.customized=true;
       renderPlanner();
@@ -2933,9 +2995,41 @@ function renderPlanner(){
     generatePlan(parseInt(b.getAttribute('data-picktpl'),10),true);
   })});
   $$('[data-pid]',box).forEach(function(b){b.addEventListener('click',function(){openPlace(b.getAttribute('data-pid'),b)})});
+  $$('[data-toggle-stay]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-toggle-stay'),10);
+    plState.swapIdx=-1;plState.addAtIdx=-1;
+    plState.stayEditIdx=(plState.stayEditIdx===idx)?-1:idx;
+    renderPlanner();
+  })});
+  function applyCustomStay(idx,mins){
+    var st=plState.plan&&plState.plan.stops[idx];
+    if(!st)return;
+    var clamped=Math.max(15,Math.min(180,Math.round(mins)));
+    var defStay=getStayDuration(PMAP[st.placeId]);
+    st.customStay=(clamped===defStay)?0:clamped;
+    plState.customized=true;
+    recalcTimeline(plState.plan);
+    renderPlanner();
+  }
+  $$('[data-stay-delta]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-stay-idx'),10);
+    var delta=parseInt(b.getAttribute('data-stay-delta'),10);
+    var st=plState.plan.stops[idx];
+    if(st)applyCustomStay(idx,st.stay+delta);
+  })});
+  $$('[data-stay-set]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-stay-idx'),10);
+    var val=parseInt(b.getAttribute('data-stay-set'),10);
+    applyCustomStay(idx,val);
+  })});
+  $$('[data-stay-reset]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-stay-reset'),10);
+    var st=plState.plan.stops[idx];
+    if(st){applyCustomStay(idx,getStayDuration(PMAP[st.placeId]));toast('已恢復建議停留時間')}
+  })});
   $$('[data-toggle-swap]',box).forEach(function(b){b.addEventListener('click',function(){
     var idx=parseInt(b.getAttribute('data-toggle-swap'),10);
-    plState.addAtIdx=-1;
+    plState.addAtIdx=-1;plState.stayEditIdx=-1;
     plState.swapIdx=(plState.swapIdx===idx)?-1:idx;
     renderPlanner();
   })});
@@ -2946,10 +3040,12 @@ function renderPlanner(){
     var st=plState.plan.stops[idx],np=PMAP[nid];
     if(st&&np){
       st.placeId=nid;
+      st.customStay=0;
       st.role=roleLabelForPlace(np);
       st.pool=(np.c==='spot')?'spot_any':(placeHasCat(np,'restaurant')?'restaurant':placeHasCat(np,'cafe')?'cafe':'snack');
       st.note=np.desc||st.note;
       plState.swapIdx=-1;
+      plState.stayEditIdx=-1;
       plState.customized=true;
       recalcTimeline(plState.plan);
       renderPlanner();
@@ -2962,6 +3058,7 @@ function renderPlanner(){
     var removed=PMAP[plState.plan.stops[idx].placeId];
     plState.plan.stops.splice(idx,1);
     plState.swapIdx=-1;
+    plState.stayEditIdx=-1;
     plState.addAtIdx=-1;
     plState.customized=true;
     recalcTimeline(plState.plan);
@@ -2970,7 +3067,7 @@ function renderPlanner(){
   })});
   $$('[data-open-add]',box).forEach(function(b){b.addEventListener('click',function(){
     var at=parseInt(b.getAttribute('data-open-add'),10);
-    plState.swapIdx=-1;
+    plState.swapIdx=-1;plState.stayEditIdx=-1;
     plState.addAtIdx=(plState.addAtIdx===at)?-1:at;
     renderPlanner();
   })});
