@@ -627,10 +627,12 @@ h2{isolation:isolate}
 .stay-pop-wheel{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%)}
 .stay-pop-wheel::-webkit-scrollbar{display:none}
 .stay-pop-pad{height:72px;flex:none}
-.stay-pop-opt{display:flex;align-items:center;justify-content:center;gap:.2rem;width:100%;height:36px;border:0;background:transparent;scroll-snap-align:center;font:600 .8rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .12s,transform .12s}
-.stay-pop-opt.is-cur{font:800 .86rem var(--font-body);color:var(--deep);transform:scale(1.03)}
+.stay-pop-opt{display:flex;align-items:center;justify-content:center;gap:.16rem;width:100%;height:36px;border:0;background:transparent;scroll-snap-align:center;font:600 .8rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .12s,transform .12s}
+.stay-pop-opt.is-cur{font:800 .85rem var(--font-body);color:var(--deep);transform:scale(1.03)}
 .stay-pop-opt.is-over{color:#dc2626}
 .stay-pop-opt.is-cur.is-over{color:#b91c1c}
+.stay-pop-rec{font:700 .7rem var(--font-body);color:var(--hot-text);margin-left:1px}
+.stay-pop-opt:not(.is-cur) .stay-pop-rec{opacity:.78}
 .it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:.68rem;align-items:stretch}
 @media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 92px;gap:.9rem}}
 .it-body{min-width:0;display:grid;gap:.24rem;align-content:start}
@@ -2449,6 +2451,7 @@ var SHORT_NAME_MAP={
   '魚の棧(魚之棧)':'魚之棧',
   '阿伯快樂雞蛋糕':'阿伯雞蛋糕',
   '綠境 Aroma':'綠境',
+  '正一堂養生膳食坊':'正一堂',
   '大龍峒肉羹-米粉湯':'大龍峒肉羹',
   '大龍峒肉羹':'大龍峒肉羹',
   '陳員外抓餅':'陳員外抓餅'
@@ -2563,13 +2566,14 @@ function loadLiveStoresFromSheet(){
         PLACES.push(place);
         PMAP[place.id]=place;
       });
-      // 將綠境、活力赤肉粥、舉人豆花與素園藏書整齊定位在 44 坎街區範圍內（保安宮西側），互不重疊且好點選
+      // 將綠境、舉人豆花、素園藏書與活力赤肉粥依實際東西向順序定位在 44 坎街區內（舉人豆花在素園藏書左側、均位於保安宮西側）
       var sheetPlaces=PLACES.filter(function(p){return p.fromSheet});
       sheetPlaces.forEach(function(p){
-        if(p.n.indexOf('綠境')>=0||p.s==='綠境'){p.x=588;p.y=456;p.pinFixed=true}
-        else if(p.n.indexOf('活力赤肉粥')>=0||p.s==='活力赤肉粥'){p.x=594;p.y=496;p.pinFixed=true}
-        else if(p.n.indexOf('素園藏書')>=0||p.s==='素園藏書'){p.x=638;p.y=460;p.pinFixed=true}
-        else if(p.n.indexOf('舉人豆花')>=0||p.s==='舉人豆花'){p.x=638;p.y=498;p.pinFixed=true}
+        if(p.n.indexOf('綠境')>=0||p.s==='綠境'){p.x=578;p.y=456;p.pinFixed=true}
+        else if(p.n.indexOf('舉人豆花')>=0||p.s==='舉人豆花'){p.x=612;p.y=464;p.pinFixed=true}
+        else if(p.n.indexOf('素園藏書')>=0||p.s==='素園藏書'){p.x=644;p.y=464;p.pinFixed=true}
+        else if(p.n.indexOf('活力赤肉粥')>=0||p.s==='活力赤肉粥'){p.x=598;p.y=500;p.pinFixed=true}
+        else if(p.n.indexOf('正一堂')>=0||p.s==='正一堂'){p.pinFixed=true}
       });
       // 微調其餘座標幾乎重疊的相鄰店家，僅載入時一次性分開，縮放絕不跳動
       for(var si=0;si<sheetPlaces.length;si++){
@@ -2923,6 +2927,7 @@ var STAY_MAP={
   '小里子海鮮':90,
   '魚の棧(魚之棧)':75,
   '綠境 Aroma':60,
+  '正一堂養生膳食坊':65,
   '京月香':60,
   'Vis Cafe 窩是咖啡':60,
   'OOPARTS 咖啡':60,
@@ -3004,6 +3009,7 @@ var PLACE_WARM_ROLES={
   '京月香':{e:'微醺質感小館',l:'微醺質感午餐',a:'微醺質感小館',v:'私房微醺晚餐',n:'私房微醺晚餐'},
   '魚の棧(魚之棧)':{e:'創意熱炒餐館',l:'創意熱炒午餐',a:'創意熱炒餐館',v:'夜市微醺熱炒',n:'夜市微醺熱炒'},
   '綠境 Aroma':{e:'香料質感小館',l:'香料質感午餐',a:'巷弄香料午茶',v:'香料小館晚餐',n:'香料小館晚餐'},
+  '正一堂養生膳食坊':{e:'養生藥膳補湯',l:'溫補藥膳午餐',a:'溫補藥膳湯品',v:'暖心藥膳晚餐',n:'養生藥膳補湯'},
   '燦津 呷滷肉飯米粉湯':{e:'古早味滷肉飯',l:'古早味午間餐',a:'午後暖心小吃',v:'夜市暖胃晚餐',n:'深夜暖胃小吃'},
   '第一土鵝肉':{e:'老字號土鵝肉',l:'老字號土鵝肉',a:'午後搶先鵝肉',v:'夜市招牌鵝肉',n:'夜市招牌鵝肉'},
   '唐山婆古早味炸肉':{e:'古早味現炸肉',l:'酥炸古早午餐',a:'午後香酥炸肉',v:'夜市香酥晚餐',n:'深夜香酥宵夜'},
@@ -3911,11 +3917,16 @@ function renderPlanner(){
     var pl=st&&PMAP[st.placeId];
     if(!st||!pl||!anchorBtn)return;
     var ITEM_H=36,MIN_V=10,MAX_V=180,STEP=5,COUNT=(MAX_V-MIN_V)/STEP+1;
+    var defStay=getStayDuration(pl);
     var rect=anchorBtn.getBoundingClientRect();
-    var popW=Math.max(108,Math.round(rect.width+16));
+    var popW=Math.max(142,Math.round(rect.width+46));
     var popH=ITEM_H*5;
     var left=Math.max(8,Math.min(window.innerWidth-popW-8,Math.round(rect.left+rect.width/2-popW/2)));
     var top=Math.max(10,Math.min(window.innerHeight-popH-10,Math.round(rect.top+rect.height/2-popH/2)));
+
+    function buildOptInner(v,isCur,isDef,isOver){
+      return (isCur?'停留 ':'')+v+' 分'+(isDef?'<small class="stay-pop-rec">(建議)</small>':'')+(isOver?' ⚠':'');
+    }
 
     var bg=document.createElement('div');
     bg.id='stay-wheel-bg';
@@ -3924,8 +3935,10 @@ function renderPlanner(){
     for(var wm=MIN_V;wm<=MAX_V;wm+=STEP){
       var woi=getOpenInfo(pl,plState.plan.day,st.time,wm);
       var isCur=(wm===st.stay);
-      var wCls='stay-pop-opt'+(isCur?' is-cur':'')+(!woi.fits?' is-over':'');
-      optsHtml+='<button type="button" class="'+wCls+'" data-pval="'+wm+'">'+(isCur?'停留 ':'')+wm+' 分'+(!woi.fits&&woi.status==='overtime'?' ⚠':'')+'</button>';
+      var isDef=(wm===defStay);
+      var isOver=(!woi.fits&&woi.status==='overtime');
+      var wCls='stay-pop-opt'+(isCur?' is-cur':'')+(isOver?' is-over':'');
+      optsHtml+='<button type="button" class="'+wCls+'" data-pval="'+wm+'">'+buildOptInner(wm,isCur,isDef,isOver)+'</button>';
     }
     bg.innerHTML='<div class="stay-pop" id="stay-wheel-pop" style="left:'+left+'px;top:'+top+'px;width:'+popW+'px">'
       +'<div class="stay-pop-band" aria-hidden="true"></div>'
@@ -3954,7 +3967,7 @@ function renderPlanner(){
         opt.classList.toggle('is-cur',isC);
         var v=MIN_V+i*STEP;
         var over=opt.classList.contains('is-over');
-        opt.textContent=(isC?'停留 ':'')+v+' 分'+(over?' ⚠':'');
+        opt.innerHTML=buildOptInner(v,isC,v===defStay,over);
       });
       anchorBtn.textContent='停留 '+picked+' 分 ▾';
     }
