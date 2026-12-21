@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="街力 大龍峒智慧漫遊 LOGO">
+  <defs>
+    <linearGradient id="jl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#185287"/>
+      <stop offset="100%" stop-color="#0B3258"/>
+    </linearGradient>
+    <linearGradient id="jl-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF6D4D"/>
+      <stop offset="100%" stop-color="#E44728"/>
+    </linearGradient>
+    <linearGradient id="jl-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAE07A"/>
+      <stop offset="100%" stop-color="#EE964B"/>
+    </linearGradient>
+    <filter id="jl-sh" x="-16%" y="-16%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#05182D" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <!-- Die-cut layered papercraft squircle seal -->
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#jl-bg)" stroke="#FFFDF5" stroke-width="2.5"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="12.5" fill="none" stroke="rgba(255,253,245,0.16)" stroke-width="1"/>
+  <!-- Upper motif: refined Minnan swallowtail temple roof (from logo2) -->
+  <g filter="url(#jl-sh)">
+    <!-- Central ridge pearl & twin scrolls -->
+    <circle cx="32" cy="14.2" r="2.8" fill="url(#jl-gold)"/>
+    <path d="M25.6 20.6 C22.4 19.6 22.8 15.6 25.8 15.6 C27.8 15.6 28.4 17.6 27.1 18.7" fill="none" stroke="#FF6D4D" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M38.4 20.6 C41.6 19.6 41.2 15.6 38.2 15.6 C36.2 15.6 35.6 17.6 36.9 18.7" fill="none" stroke="#FF6D4D" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Lower gold eave trim -->
+    <path d="M12.5 29.8 Q22.5 29.5 32 24.8 Q41.5 29.5 51.5 29.8 L48.5 33.4 Q40 32.8 32 29.2 Q24 32.8 15.5 33.4 Z" fill="url(#jl-gold)"/>
+    <!-- Main vermilion swallowtail roof -->
+    <path d="M11 16.2 C14.5 22.8 22.5 23.6 32 20.8 C41.5 23.6 49.5 22.8 53 16.2 C51.6 24.4 45.8 28.6 32 26.8 C18.2 28.6 12.4 24.4 11 16.2 Z" fill="url(#jl-roof)"/>
+  </g>
+  <!-- Lower motif: dynamic twin street-power strokes + spark (from logo1) -->
+  <g filter="url(#jl-sh)">
+    <path d="M20.5 51.2 L29.2 38.2" stroke="#FCF6DD" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M31.6 51.6 L41.4 37.2" stroke="url(#jl-gold)" stroke-width="5.6" stroke-linecap="round"/>
+    <circle cx="45.8" cy="48.2" r="2.7" fill="#F95738"/>
+  </g>
+</svg>
