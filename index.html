@@ -605,54 +605,40 @@ h2{isolation:isolate}
 .it-drag-ghost{position:fixed;z-index:90;pointer-events:none;margin:0;border-radius:16px;background:#fff;border:2px solid var(--deep);box-shadow:0 20px 44px rgba(13,59,102,.32);transform:scale(1.02);opacity:.96;will-change:top;overflow:hidden}
 .it-drop-line{position:fixed;z-index:88;pointer-events:none;height:4px;border-radius:999px;background:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 22%,transparent);display:flex;align-items:center;justify-content:center;transition:top .07s ease-out}
 .it-drop-line::after{content:"放開插入這裡";position:absolute;padding:.14rem .62rem;border-radius:999px;background:var(--hot);color:#fff;font:700 .72rem/1.2 var(--font-body);white-space:nowrap;box-shadow:0 4px 12px rgba(201,59,30,.3)}
-.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.7rem .8rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.5rem;min-width:0;max-width:100%;overflow:hidden;transition:box-shadow .16s,border-color .16s,opacity .16s}
+.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.72rem .82rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.54rem;min-width:0;max-width:100%;overflow:hidden;transition:box-shadow .16s,border-color .16s,opacity .16s}
 .it-card.is-conflict{border-color:#dc2626!important;box-shadow:0 0 0 1px rgba(220,38,38,.18),0 4px 12px rgba(185,28,28,.12)!important}
-.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding-bottom:.42rem;border-bottom:1px solid color-mix(in srgb,var(--line) 62%,transparent)}
-.it-top-left{display:flex;align-items:center;flex-wrap:nowrap;gap:.35rem;min-width:0;overflow:hidden}
-.it-drag{width:26px;height:28px;margin:-3px 0 -3px -5px;border:0;border-radius:7px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
+.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.32rem;padding-bottom:.46rem;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.it-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:.24rem .36rem;min-width:0;flex:1}
+.it-drag{width:24px;height:28px;margin:-3px 0 -3px -5px;border:0;border-radius:7px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:.98rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
 .it-drag:hover{background:var(--cream);color:var(--deep)}
 .it-drag:active{cursor:grabbing;background:var(--cream);color:var(--hot-text)}
-.it-time{font:700 .84rem var(--font-mono);color:var(--hot-text);letter-spacing:.01em;white-space:nowrap}
-.it-time .it-dep{color:var(--muted);font-weight:600}
-.it-card.is-conflict .it-time .it-dep{color:#dc2626;font-weight:700}
-.it-stay-btn{display:inline-flex;align-items:center;gap:.16rem;padding:.12rem .48rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--deep) 35%,var(--line));background:transparent;font:700 .74rem var(--font-body);color:var(--deep);white-space:nowrap;flex:none;transition:background-color .15s,border-color .15s,color .15s}
+.it-time{font:700 .88rem var(--font-mono);color:var(--hot-text);letter-spacing:.01em;white-space:nowrap}
+.it-stay-btn{display:inline-flex;align-items:center;gap:.16rem;padding:.12rem .46rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--deep) 35%,var(--line));background:transparent;font:700 .73rem var(--font-body);color:var(--deep);white-space:nowrap;flex:none;transition:background-color .15s,border-color .15s,color .15s}
 .it-stay-btn:hover,.it-stay-btn[aria-expanded="true"]{background:var(--cream);border-style:solid;border-color:var(--deep);color:var(--deep)}
 .it-stay-btn.is-custom{background:color-mix(in srgb,var(--sun) 44%,#fff);border-style:solid;border-color:var(--amber);color:var(--ink)}
-.stay-editor{display:grid;gap:.5rem;padding:.62rem .72rem;border-radius:12px;background:var(--cream);border:1px solid color-mix(in srgb,var(--deep) 16%,transparent);min-width:0}
-.stay-ed-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
-.stay-ed-info{font:700 .76rem var(--font-body);color:var(--deep)}
-.stay-ed-info small{font-weight:500;color:var(--muted);margin-left:.28rem}
-.stay-ed-live{font:700 .74rem var(--font-mono);color:#15803d;white-space:nowrap}
-.stay-ed-live.is-warn{color:#dc2626}
-.stay-wheel-wrap{position:relative;display:flex;align-items:center;gap:.4rem}
-.stay-wheel-box{position:relative;flex:1;height:126px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--deep) 14%,var(--line));overflow:hidden;box-shadow:inset 0 2px 6px rgba(13,59,102,.06)}
-.stay-wheel-band{position:absolute;left:6px;right:6px;top:42px;height:42px;border-radius:8px;background:color-mix(in srgb,var(--sun) 30%,var(--cream));border-top:1px solid color-mix(in srgb,var(--amber) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--amber) 55%,transparent);pointer-events:none;z-index:1}
-.stay-wheel{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(to bottom,transparent 0%,#000 28%,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 28%,#000 72%,transparent 100%)}
-.stay-wheel::-webkit-scrollbar{display:none}
-.stay-wheel-pad{height:42px;flex:none}
-.stay-wheel-opt{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;height:42px;border:0;background:transparent;scroll-snap-align:center;font:600 .9rem var(--font-mono);color:var(--muted);cursor:pointer;transition:color .14s,transform .14s}
-.stay-wheel-opt.is-cur{font:800 1.05rem var(--font-mono);color:var(--deep);transform:scale(1.04)}
-.stay-wheel-opt.is-over{color:#dc2626}
-.stay-wheel-opt small{font:600 .7rem var(--font-body);opacity:.78}
-.stay-wheel-nudge{display:flex;flex-direction:column;gap:.35rem;flex:none}
-.stay-step-btn{width:34px;height:34px;border-radius:10px;border:1px solid color-mix(in srgb,var(--deep) 16%,var(--line));background:#fff;color:var(--deep);font:700 .95rem/1 var(--font-body);display:grid;place-items:center}
-.stay-step-btn:hover{background:var(--deep);color:var(--on-deep)}
-.stay-ed-foot{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
-.stay-ed-hint{font-size:.71rem;color:var(--muted)}
-.stay-ed-acts{display:flex;align-items:center;gap:.45rem}
-.stay-reset-btn{background:none;border:0;padding:.15rem .3rem;font:600 .74rem var(--font-body);color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
-.stay-apply-btn{min-height:30px;padding:.18rem .78rem;border-radius:999px;border:0;background:var(--deep);color:var(--on-deep);font:700 .76rem var(--font-body)}
-.stay-apply-btn:hover{background:var(--hot-text);color:#fff}
-.it-role{display:inline-flex;align-items:center;font:700 .7rem var(--font-body);color:var(--deep);padding:.08rem .44rem;border-radius:999px;background:var(--cream);white-space:nowrap;width:fit-content}
+.it-role{display:inline-flex;align-items:center;font:700 .69rem var(--font-body);color:var(--deep);padding:.1rem .44rem;border-radius:999px;background:var(--cream);white-space:nowrap}
 .it-rm-btn{flex:none;width:28px;height:28px;margin:-3px -4px -3px 0;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:.86rem;display:grid;place-items:center;transition:background-color .15s,color .15s}
 .it-rm-btn:hover{background:#fee2e2;color:#b91c1c}
-.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:.68rem;align-items:center}
-@media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 84px;gap:.85rem}}
-.it-body{min-width:0;display:grid;gap:.24rem;align-content:center}
-.it-name{background:none;border:0;padding:0;text-align:left;font:700 1.02rem/1.28 var(--font-display);color:var(--ink);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Inline floating stay-duration wheel overlay anchored directly over the 停留XX分 button */
+.stay-pop-bg{position:fixed;inset:0;z-index:120;background:rgba(13,59,102,.08);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+.stay-pop{position:fixed;z-index:121;height:180px;border-radius:16px;background:var(--p-paper-hi,#fffdf6);border:1.5px solid rgba(13,59,102,.22);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(13,59,102,.28),0 3px 10px rgba(13,59,102,.14);overflow:hidden;touch-action:pan-y;animation:stayPopIn .16s cubic-bezier(.22,1,.36,1)}
+@keyframes stayPopIn{from{opacity:0;transform:scaleY(.72)}to{opacity:1;transform:scaleY(1)}}
+.stay-pop-band{position:absolute;left:5px;right:5px;top:72px;height:36px;border-radius:999px;background:color-mix(in srgb,var(--sun) 48%,#fff);border:1.5px solid var(--amber);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);pointer-events:none;z-index:1}
+.stay-pop-wheel{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%)}
+.stay-pop-wheel::-webkit-scrollbar{display:none}
+.stay-pop-pad{height:72px;flex:none}
+.stay-pop-opt{display:flex;align-items:center;justify-content:center;gap:.2rem;width:100%;height:36px;border:0;background:transparent;scroll-snap-align:center;font:600 .8rem var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .12s,transform .12s}
+.stay-pop-opt.is-cur{font:800 .86rem var(--font-body);color:var(--deep);transform:scale(1.03)}
+.stay-pop-opt.is-over{color:#dc2626}
+.stay-pop-opt.is-cur.is-over{color:#b91c1c}
+.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:.68rem;align-items:stretch}
+@media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 92px;gap:.9rem}}
+.it-body{min-width:0;display:grid;gap:.24rem;align-content:start}
+.it-name{background:none;border:0;padding:0;text-align:left;font:700 1.03rem/1.28 var(--font-display);color:var(--ink);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it-name:hover{color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
 .it-open{font-size:.75rem;color:#15803d;font-weight:600;line-height:1.35}
 .it-open.is-warn{color:#dc2626;font-weight:700}
+.it-note{font-size:.78rem;line-height:1.48;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it-alert{display:grid;gap:.38rem;padding:.55rem .68rem;border-radius:11px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.77rem;line-height:1.45}
 .it-alert b{display:block;font-weight:700;color:#b91c1c}
 .it-alert-acts{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.06rem}
@@ -661,13 +647,13 @@ h2{isolation:isolate}
 .it-fix-btn.is-ghost{background:#fff;color:#b91c1c;border-color:#fca5a5}
 .it-fix-btn.is-ghost:hover{background:#fee2e2}
 .res-warn-banner{display:flex;align-items:flex-start;gap:.45rem;padding:.58rem .76rem;border-radius:12px;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;font:700 .8rem/1.45 var(--font-body)}
-.it-side{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.38rem;width:74px;flex:none}
-@media(min-width:560px){.it-side{width:84px}}
-.it-thumb{width:74px;height:66px;border-radius:12px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
-@media(min-width:560px){.it-thumb{width:84px;height:74px}}
+.it-side{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.4rem;width:82px;flex:none}
+@media(min-width:560px){.it-side{width:92px}}
+.it-thumb{width:82px;height:78px;border-radius:13px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
+@media(min-width:560px){.it-thumb{width:92px;height:86px}}
 .it-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.it-thumb .ic{width:24px;height:24px;color:var(--deep);opacity:.65}
-.it-swap-btn{width:100%;min-height:27px;padding:.12rem .35rem;border-radius:9px;border:1px solid color-mix(in srgb,var(--deep) 18%,var(--line));background:var(--cream);color:var(--deep);font:700 .75rem var(--font-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;transition:background-color .16s,color .16s,border-color .16s}
+.it-thumb .ic{width:26px;height:26px;color:var(--deep);opacity:.65}
+.it-swap-btn{width:100%;min-height:28px;padding:.14rem .38rem;border-radius:9px;border:1px solid color-mix(in srgb,var(--deep) 18%,var(--line));background:var(--cream);color:var(--deep);font:700 .76rem var(--font-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;transition:background-color .16s,color .16s,border-color .16s}
 .it-swap-btn:hover,.it-swap-btn[aria-expanded="true"]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
 
 /* Connector between cards: walking time + "+" insert button */
@@ -2438,6 +2424,10 @@ function cleanStoreName(raw){
   return String(raw||'')
     .replace(/[（(]\s*佛系徵求接班人\s*[)）]/g,'')
     .replace(/^百年老店\s*柴寮鯊魚煙[•・·\s]*排骨酥麵$/,'柴寮鯊魚煙')
+    .replace(/^唐山婆古早味炸肉\s*[-－—]\s*大同店$/,'唐山婆古早味炸肉')
+    .replace(/^JOMO\s*Coffee\s*大龍店$/i,'JOMO Coffee')
+    .replace(/^Vis\s*Cafe\s*圓山店\s*[（(]\s*窩是咖啡\s*[)）]$/i,'Vis Cafe 窩是咖啡')
+    .replace(/^KADOKIN\s*Caf[eéè]\s*角金咖啡$/i,'KADOKIN Cafè 角金咖啡')
     .trim();
 }
 var SHORT_NAME_MAP={
@@ -2447,15 +2437,15 @@ var SHORT_NAME_MAP={
   '重慶豆漿炸蛋餅':'重慶炸蛋餅',
   '柴寮鯊魚煙':'柴寮鯊魚煙',
   '燦津 呷滷肉飯米粉湯':'燦津滷肉飯',
-  '唐山婆古早味炸肉-大同店':'唐山婆炸肉',
+  '唐山婆古早味炸肉':'唐山婆炸肉',
   '花生舉人咖啡店（舉人豆花）':'舉人豆花',
   '舉人豆花':'舉人豆花',
   'Chew The Day 嚼日子':'嚼日子',
-  'JOMO Coffee 大龍店':'JOMO咖啡',
+  'JOMO Coffee':'JOMO咖啡',
   'OOPARTS 咖啡':'OOPARTS',
-  'Vis Cafe 圓山店（窩是咖啡）':'Vis Cafe',
+  'Vis Cafe 窩是咖啡':'Vis Cafe',
   '漫嶼 Manyu':'漫嶼',
-  'KADOKIN Café角金咖啡':'角金咖啡',
+  'KADOKIN Cafè 角金咖啡':'角金咖啡',
   '魚の棧(魚之棧)':'魚之棧',
   '阿伯快樂雞蛋糕':'阿伯雞蛋糕',
   '綠境 Aroma':'綠境',
@@ -2882,49 +2872,49 @@ var PLAN_TEMPLATES=[
   {id:2,dur:'short',win:'early',vibe:'culture',who:['elder','culture','mix'],title:'清晨雙廟祈福＋早市暖胃行',fit:'避開中午人潮，先吃碗熱騰騰古早味早餐，再悠閒參拜保安宮與孔廟。',
    slots:[{r:'早市暖胃早餐',pool:'breakfast',prefer:['大龍峒肉羹','活力赤肉粥','大龍峒熊會長油飯'],stay:45,nt:'來碗熱湯或鹹粥暖胃，開啟大龍峒的一天'},{r:'百年國定古蹟',pool:'spot_temple',prefer:['bt','ct'],stay:55,nt:'細看對場作交趾陶與彩繪壁畫，感受晨間香火'},{r:'中式庭園散步',pool:'spot_park',prefer:['lg','km'],stay:35,nt:'趁中午休園前走進古典庭園乘涼歇腳'}]},
   {id:3,dur:'short',win:'early',vibe:'cafe',who:['couple','solo','cafe'],title:'晨間老宅貝果咖啡＋老街漫步',fit:'以手工貝果與精品咖啡開場，再沿著四十四坎老街與古蹟慢拍光影。',
-   slots:[{r:'晨間咖啡早午餐',pool:'cafe',prefer:['Chew The Day 嚼日子','JOMO Coffee 大龍店','素園藏書'],stay:60,nt:'在復古老宅裡吃手作早點、喝杯手沖咖啡'},{r:'百年古蹟打卡',pool:'spot_temple',prefer:['ct','ww','bt'],stay:50,nt:'晨光照在紅磚古蹟上特別好拍'},{r:'老街巷弄散步',pool:'spot_park',prefer:['km','lg'],stay:35,nt:'沿哈密街老店招牌慢慢散步消化'}]},
+   slots:[{r:'晨間咖啡早午餐',pool:'cafe',prefer:['Chew The Day 嚼日子','JOMO Coffee','素園藏書'],stay:60,nt:'在復古老宅裡吃手作早點、喝杯手沖咖啡'},{r:'百年古蹟打卡',pool:'spot_temple',prefer:['ct','ww','bt'],stay:50,nt:'晨光照在紅磚古蹟上特別好拍'},{r:'老街巷弄散步',pool:'spot_park',prefer:['km','lg'],stay:35,nt:'沿哈密街老店招牌慢慢散步消化'}]},
   {id:4,dur:'half',win:'early',vibe:'mix',who:['mix','food','couple','solo'],title:'早市吃逛＋古蹟文青半日遊',fit:'最經典的大龍峒上午節奏：早市早餐、百年古蹟、在地午餐到老宅咖啡一次滿足。',
-   slots:[{r:'早市人氣早餐',pool:'breakfast',prefer:['大龍峒熊會長油飯','重慶豆漿炸蛋餅','陳員外抓餅'],stay:45,nt:'從大龍市場早市傳奇美食揭開序幕'},{r:'百年古蹟巡禮',pool:'spot_temple',prefer:['bt','ct'],stay:60,nt:'深度參觀百年國定古蹟與建築工藝'},{r:'四十四坎老街',pool:'spot_museum',prefer:['km','pm','lg'],stay:40,nt:'走讀清代商業老街故事或特色展館'},{r:'在地人氣午餐',pool:'meal',prefer:['活力赤肉粥','阿仁炒飯','綠境 Aroma'],stay:55,nt:'坐下來享用在地熱騰騰招牌主餐'},{r:'老宅咖啡歇腳',pool:'cafe',prefer:['舉人豆花','素園藏書','KADOKIN Café角金咖啡'],stay:50,nt:'點杯飲品或鹽滷豆花，為半日旅途收尾'}]},
+   slots:[{r:'早市人氣早餐',pool:'breakfast',prefer:['大龍峒熊會長油飯','重慶豆漿炸蛋餅','陳員外抓餅'],stay:45,nt:'從大龍市場早市傳奇美食揭開序幕'},{r:'百年古蹟巡禮',pool:'spot_temple',prefer:['bt','ct'],stay:60,nt:'深度參觀百年國定古蹟與建築工藝'},{r:'四十四坎老街',pool:'spot_museum',prefer:['km','pm','lg'],stay:40,nt:'走讀清代商業老街故事或特色展館'},{r:'在地人氣午餐',pool:'meal',prefer:['活力赤肉粥','阿仁炒飯','綠境 Aroma'],stay:55,nt:'坐下來享用在地熱騰騰招牌主餐'},{r:'老宅咖啡歇腳',pool:'cafe',prefer:['舉人豆花','素園藏書','KADOKIN Cafè 角金咖啡'],stay:50,nt:'點杯飲品或鹽滷豆花，為半日旅途收尾'}]},
   {id:5,dur:'half',win:'early',vibe:'family',who:['family','elder'],title:'清晨考生必勝祈福＋古早味半日',fit:'專為考生與親子設計：串聯孔廟、明倫堂 4D 劇院與樹人書院文昌祠，搭配在地美味。',
    slots:[{r:'活力中式早餐',pool:'breakfast',prefer:['重慶豆漿炸蛋餅','大龍峒肉羹','活力赤肉粥'],stay:45,nt:'吃飽飽再出發祈福，元氣滿滿'},{r:'孔廟與4D劇院',pool:'spot_temple',prefer:['ct','bt'],stay:65,nt:'參觀大成殿並欣賞明倫堂 4D 虛擬實境劇院'},{r:'文昌祠考運祈福',pool:'spot_temple',prefer:['sr','bt'],stay:45,nt:'向樹人書院文昌帝君祈求學業與考運順利'},{r:'親子古早味午餐',pool:'meal',prefer:['燦津 呷滷肉飯米粉湯','阿仁炒飯','活力赤肉粥'],stay:55,nt:'環境舒適、大人小孩都愛的台式招牌料理'}]},
   {id:6,dur:'full',win:'early',vibe:'food',who:['food','mix'],title:'大龍峒從早吃到晚全制霸一日',fit:'為真正吃貨打造的夢幻一日線：早市油飯肉羹、午餐餐廳、下午茶豆花一路吃到夜市！',
-   slots:[{r:'早市招牌早餐',pool:'breakfast',prefer:['大龍峒熊會長油飯','重慶豆漿炸蛋餅','大龍峒肉羹'],stay:45,nt:'第一站直衝早市秒殺級古早味早餐'},{r:'古蹟散步消化',pool:'spot_temple',prefer:['bt','ct'],stay:65,nt:'邊看古蹟邊消化，為午餐騰出空間'},{r:'人氣午餐正餐',pool:'meal',prefer:['阿仁炒飯','京月香','綠境 Aroma','柴寮鯊魚煙'],stay:60,nt:'品嚐大龍峒口碑爆棚的午間正餐'},{r:'老宅甜點/飲品',pool:'dessert',prefer:['舉人豆花','紅茶屋','漫嶼 Manyu'],stay:50,nt:'午後來碗手工豆花、蛋糕或古早味冰沙'},{r:'特色展館/古蹟',pool:'spot_museum',prefer:['pm','sr','lj'],stay:55,nt:'走訪特色博物館或日式木造禪寺'},{r:'傍晚開胃小吃',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','阿伯快樂雞蛋糕','陳員外抓餅'],stay:40,nt:'傍晚點心先來份現炸臭豆腐或雞蛋糕'},{r:'夜市晚餐收尾',pool:'night_food',prefer:['第一土鵝肉','魚の棧(魚之棧)','唐山婆古早味炸肉-大同店'],stay:60,nt:'大龍夜市燈亮起，以經典夜市美食完美收官'}]},
+   slots:[{r:'早市招牌早餐',pool:'breakfast',prefer:['大龍峒熊會長油飯','重慶豆漿炸蛋餅','大龍峒肉羹'],stay:45,nt:'第一站直衝早市秒殺級古早味早餐'},{r:'古蹟散步消化',pool:'spot_temple',prefer:['bt','ct'],stay:65,nt:'邊看古蹟邊消化，為午餐騰出空間'},{r:'人氣午餐正餐',pool:'meal',prefer:['阿仁炒飯','京月香','綠境 Aroma','柴寮鯊魚煙'],stay:60,nt:'品嚐大龍峒口碑爆棚的午間正餐'},{r:'老宅甜點/飲品',pool:'dessert',prefer:['舉人豆花','紅茶屋','漫嶼 Manyu'],stay:50,nt:'午後來碗手工豆花、蛋糕或古早味冰沙'},{r:'特色展館/古蹟',pool:'spot_museum',prefer:['pm','sr','lj'],stay:55,nt:'走訪特色博物館或日式木造禪寺'},{r:'傍晚開胃小吃',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','阿伯快樂雞蛋糕','陳員外抓餅'],stay:40,nt:'傍晚點心先來份現炸臭豆腐或雞蛋糕'},{r:'夜市晚餐收尾',pool:'night_food',prefer:['第一土鵝肉','魚の棧(魚之棧)','唐山婆古早味炸肉'],stay:60,nt:'大龍夜市燈亮起，以經典夜市美食完美收官'}]},
   {id:7,dur:'full',win:'early',vibe:'mix',who:['mix','couple','solo'],title:'雙時態深度一日：早市×古蹟×夜市',fit:'完整體驗大龍峒「白天廟宇早市、入夜燈火小吃」的雙重魅力。',
-   slots:[{r:'早市在地早餐',pool:'breakfast',prefer:['大龍峒肉羹','重慶豆漿炸蛋餅','Chew The Day 嚼日子'],stay:45,nt:'融入在地人的清晨生活節奏'},{r:'百年廟宇文化',pool:'spot_temple',prefer:['bt','ct'],stay:70,nt:'細細品味保安宮與孔廟的閩南建築美學'},{r:'在地特色餐廳',pool:'restaurant',prefer:['綠境 Aroma','京月香','小里子海鮮','魚の棧(魚之棧)'],stay:65,nt:'中午選間質感小餐館坐下來好好吃頓飯'},{r:'日式禪寺/展館',pool:'spot_any',prefer:['lj','pm','sr'],stay:55,nt:'午後造訪清幽的日式木造禪寺或月經博物館'},{r:'精品咖啡下午茶',pool:'cafe',prefer:['KADOKIN Café角金咖啡','OOPARTS 咖啡','JOMO Coffee 大龍店'],stay:60,nt:'挑間風格獨立咖啡館歇腳看書'},{r:'夜市美食巡禮',pool:'night_food',prefer:['第一土鵝肉','燦津 呷滷肉飯米粉湯','重慶北路3313老麵攤'],stay:60,nt:'入夜後逛進大龍夜市享受台味晚餐'}]},
+   slots:[{r:'早市在地早餐',pool:'breakfast',prefer:['大龍峒肉羹','重慶豆漿炸蛋餅','Chew The Day 嚼日子'],stay:45,nt:'融入在地人的清晨生活節奏'},{r:'百年廟宇文化',pool:'spot_temple',prefer:['bt','ct'],stay:70,nt:'細細品味保安宮與孔廟的閩南建築美學'},{r:'在地特色餐廳',pool:'restaurant',prefer:['綠境 Aroma','京月香','小里子海鮮','魚の棧(魚之棧)'],stay:65,nt:'中午選間質感小餐館坐下來好好吃頓飯'},{r:'日式禪寺/展館',pool:'spot_any',prefer:['lj','pm','sr'],stay:55,nt:'午後造訪清幽的日式木造禪寺或月經博物館'},{r:'精品咖啡下午茶',pool:'cafe',prefer:['KADOKIN Cafè 角金咖啡','OOPARTS 咖啡','JOMO Coffee'],stay:60,nt:'挑間風格獨立咖啡館歇腳看書'},{r:'夜市美食巡禮',pool:'night_food',prefer:['第一土鵝肉','燦津 呷滷肉飯米粉湯','重慶北路3313老麵攤'],stay:60,nt:'入夜後逛進大龍夜市享受台味晚餐'}]},
   {id:8,dur:'short',win:'morning',vibe:'mix',who:['mix','solo','couple'],title:'上午精華快閃：雙廟＋銅板小吃',fit:'只有 2～3 小時？這條濃縮大龍峒最核心古蹟與口碑小吃，完全不踩雷。',
    slots:[{r:'百年古蹟巡禮',pool:'spot_temple',prefer:['bt','ct'],stay:55,nt:'走訪大龍峒最具代表性的國定古蹟'},{r:'四十四坎老街',pool:'spot_park',prefer:['km','lg','ww'],stay:35,nt:'沿哈密街打卡老街碑與紅磚古牆'},{r:'在地人氣午餐',pool:'meal',prefer:['活力赤肉粥','阿仁炒飯','柴寮鯊魚煙'],stay:55,nt:'用一頓道地古早味小吃劃下滿足句點'}]},
   {id:9,dur:'short',win:'morning',vibe:'family',who:['family','elder'],title:'考生金榜題名・雙聖地快閃祈福',fit:'一次拜訪臺北市孔廟與樹人書院文昌祠，再吃頓順口古早味午餐，步調輕鬆。',
    slots:[{r:'孔廟參拜導覽',pool:'spot_temple',prefer:['ct','ww'],stay:60,nt:'從萬仞宮牆進孔廟，欣賞明倫堂 4D 劇院'},{r:'樹人書院文昌祠',pool:'spot_temple',prefer:['sr','bt'],stay:45,nt:'走進清代市定古蹟文昌祠誠心祈福'},{r:'古早味暖心午餐',pool:'meal',prefer:['活力赤肉粥','燦津 呷滷肉飯米粉湯','大龍峒肉羹'],stay:50,nt:'周邊高 CP 值傳統台味小吃補充體力'}]},
   {id:10,dur:'half',win:'morning',vibe:'culture',who:['culture','elder','solo'],title:'文史控深度古蹟巡禮半日遊',fit:'專為熱愛建築工藝與老城歷史的旅人規劃，串聯四大古蹟與書香老宅茶屋。',
-   slots:[{r:'國定古蹟保安宮',pool:'spot_temple',prefer:['bt','ct'],stay:60,nt:'欣賞對場作交趾陶與潘麗水大師彩繪'},{r:'孔廟與萬仞宮牆',pool:'spot_temple',prefer:['ct','ww','sr'],stay:60,nt:'漫步紅磚官廟、泮池與通天筒建築群'},{r:'百年老味午餐',pool:'meal',prefer:['柴寮鯊魚煙','活力赤肉粥','京月香'],stay:55,nt:'品嚐傳承數代的大龍峒經典好味道'},{r:'老宅書香茶屋',pool:'cafe',prefer:['素園藏書','舉人豆花','KADOKIN Café角金咖啡'],stay:55,nt:'在老師府後人創立的獨立書店或百年舉人老宅喝茶'}]},
+   slots:[{r:'國定古蹟保安宮',pool:'spot_temple',prefer:['bt','ct'],stay:60,nt:'欣賞對場作交趾陶與潘麗水大師彩繪'},{r:'孔廟與萬仞宮牆',pool:'spot_temple',prefer:['ct','ww','sr'],stay:60,nt:'漫步紅磚官廟、泮池與通天筒建築群'},{r:'百年老味午餐',pool:'meal',prefer:['柴寮鯊魚煙','活力赤肉粥','京月香'],stay:55,nt:'品嚐傳承數代的大龍峒經典好味道'},{r:'老宅書香茶屋',pool:'cafe',prefer:['素園藏書','舉人豆花','KADOKIN Cafè 角金咖啡'],stay:55,nt:'在老師府後人創立的獨立書店或百年舉人老宅喝茶'}]},
   {id:11,dur:'half',win:'morning',vibe:'cafe',who:['cafe','couple','solo'],title:'老宅咖啡控的上午慢活半日',fit:'結合質感餐館、昭和喫茶店與百年老宅豆花咖啡，拍美照兼享受慢節奏。',
-   slots:[{r:'古蹟光影散步',pool:'spot_temple',prefer:['ww','ct','bt'],stay:45,nt:'趁上午好光線拍下紅磚古牆與飛簷'},{r:'質感主餐午餐',pool:'restaurant',prefer:['綠境 Aroma','京月香','魚の棧(魚之棧)'],stay:60,nt:'在巷弄人氣小餐館享用主廚現做料理'},{r:'風格老宅咖啡',pool:'cafe',prefer:['OOPARTS 咖啡','Chew The Day 嚼日子','漫嶼 Manyu'],stay:65,nt:'選一間復古喫茶店或韓系咖啡館慢慢放空'},{r:'文創伴手禮選物',pool:'gift',prefer:['舉人豆花','KADOKIN Café角金咖啡','JOMO Coffee 大龍店'],stay:40,nt:'順手挑選自家烘焙咖啡豆或老宅手作選物'}]},
+   slots:[{r:'古蹟光影散步',pool:'spot_temple',prefer:['ww','ct','bt'],stay:45,nt:'趁上午好光線拍下紅磚古牆與飛簷'},{r:'質感主餐午餐',pool:'restaurant',prefer:['綠境 Aroma','京月香','魚の棧(魚之棧)'],stay:60,nt:'在巷弄人氣小餐館享用主廚現做料理'},{r:'風格老宅咖啡',pool:'cafe',prefer:['OOPARTS 咖啡','Chew The Day 嚼日子','漫嶼 Manyu'],stay:65,nt:'選一間復古喫茶店或韓系咖啡館慢慢放空'},{r:'文創伴手禮選物',pool:'gift',prefer:['舉人豆花','KADOKIN Cafè 角金咖啡','JOMO Coffee'],stay:40,nt:'順手挑選自家烘焙咖啡豆或老宅手作選物'}]},
   {id:12,dur:'half',win:'morning',vibe:'food',who:['food','mix'],title:'吃貨朋友團・午間小吃餐廳連擊',fit:'專攻大龍峒高評分餐飲！先吃市場老店、再攻熱炒或香料小館，最後冰沙收尾。',
    slots:[{r:'市場口碑小吃',pool:'snack',prefer:['柴寮鯊魚煙','大龍峒肉羹','重慶豆漿炸蛋餅'],stay:45,nt:'先用大龍市場排隊小吃開胃暖身'},{r:'古蹟巷弄散步',pool:'spot_any',prefer:['bt','pm','km'],stay:45,nt:'穿過哈密街散步拍照幫助消化'},{r:'人氣主餐餐廳',pool:'restaurant',prefer:['小里子海鮮','魚の棧(魚之棧)','綠境 Aroma','京月香'],stay:65,nt:'朋友聚餐必吃的口碑餐廳或創意料理'},{r:'古早味飲品甜點',pool:'dessert',prefer:['紅茶屋','舉人豆花','漫嶼 Manyu'],stay:45,nt:'來杯超大容量古早味冰沙或手工甜點'}]},
   {id:13,dur:'half',win:'morning',vibe:'family',who:['family'],title:'親子共學・古蹟×展館×花博放電',fit:'動靜皆宜的親子半日行：孔廟互動體驗、老屋展覽、美味午餐再到花博草地放電。',
    slots:[{r:'孔廟六藝互動',pool:'spot_temple',prefer:['ct','bt'],stay:60,nt:'體驗六藝互動館與明倫堂 4D 劇場'},{r:'老屋探索展館',pool:'spot_museum',prefer:['pm','lj','lg'],stay:50,nt:'週末推薦造訪免費友善的小紅厝月經博物館'},{r:'親子友善午餐',pool:'meal',prefer:['阿仁炒飯','燦津 呷滷肉飯米粉湯','活力赤肉粥'],stay:55,nt:'點盤鍋氣炒飯或赤肉粥，大小朋友都愛吃'},{r:'花博公園大草地',pool:'spot_park',prefer:['hb','lg'],stay:65,nt:'到捷運圓山站旁花博大草地盡情奔跑放電'}]},
   {id:14,dur:'half',win:'morning',vibe:'mix',who:['mix','elder','couple'],title:'伴手禮採買＋老城人文半日散步',fit:'邊逛百年老街與古蹟，邊把大龍峒限定的精品咖啡豆、文創選書與伴手禮帶回家。',
-   slots:[{r:'四十四坎與保安宮',pool:'spot_temple',prefer:['bt','km'],stay:55,nt:'認識大龍峒發跡史與國定古蹟工藝'},{r:'在地口碑午餐',pool:'meal',prefer:['活力赤肉粥','綠境 Aroma','柴寮鯊魚煙'],stay:55,nt:'在保安宮周邊享用豐盛午餐'},{r:'老宅文創伴手禮',pool:'gift',prefer:['舉人豆花','素園藏書'],stay:50,nt:'在百年舉人老宅品豆花、挑選在地特色禮盒'},{r:'精品咖啡伴手禮',pool:'gift',prefer:['KADOKIN Café角金咖啡','JOMO Coffee 大龍店'],stay:50,nt:'外帶自家烘焙咖啡豆與手作點心當伴手禮'}]},
+   slots:[{r:'四十四坎與保安宮',pool:'spot_temple',prefer:['bt','km'],stay:55,nt:'認識大龍峒發跡史與國定古蹟工藝'},{r:'在地口碑午餐',pool:'meal',prefer:['活力赤肉粥','綠境 Aroma','柴寮鯊魚煙'],stay:55,nt:'在保安宮周邊享用豐盛午餐'},{r:'老宅文創伴手禮',pool:'gift',prefer:['舉人豆花','素園藏書'],stay:50,nt:'在百年舉人老宅品豆花、挑選在地特色禮盒'},{r:'精品咖啡伴手禮',pool:'gift',prefer:['KADOKIN Cafè 角金咖啡','JOMO Coffee'],stay:50,nt:'外帶自家烘焙咖啡豆與手作點心當伴手禮'}]},
   {id:15,dur:'full',win:'morning',vibe:'mix',who:['mix','food','couple'],title:'大龍峒全感官經典一日遊',fit:'第一次來大龍峒首選！古蹟、特色餐館、老宅咖啡、日式禪寺與大龍夜市全部打包。',
-   slots:[{r:'百年國定古蹟',pool:'spot_temple',prefer:['bt','ct'],stay:65,nt:'走訪保安宮與孔廟，建立對大龍峒的完整印象'},{r:'四十四坎老街',pool:'spot_park',prefer:['km','lg'],stay:40,nt:'散步哈密街老店與鄰聖苑庭園'},{r:'主廚推薦午餐',pool:'restaurant',prefer:['綠境 Aroma','京月香','魚の棧(魚之棧)','小里子海鮮'],stay:65,nt:'中午品嚐大龍峒獨具特色的口碑餐館'},{r:'禪寺或博物館',pool:'spot_any',prefer:['lj','pm','sr'],stay:55,nt:'午後探索日式木造臨濟護國禪寺或小紅厝'},{r:'老宅咖啡下午茶',pool:'cafe',prefer:['舉人豆花','KADOKIN Café角金咖啡','光嶼'],stay:60,nt:'放慢腳步享受咖啡香與療癒甜點'},{r:'大龍夜市晚餐',pool:'night_food',prefer:['第一土鵝肉','燦津 呷滷肉飯米粉湯','阿仁炒飯'],stay:55,nt:'傍晚走進大龍夜市品嚐在地人氣主食'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 圓山店（窩是咖啡）'],stay:40,nt:'喝杯古早味紅茶或坐進深夜咖啡館收尾'}]},
+   slots:[{r:'百年國定古蹟',pool:'spot_temple',prefer:['bt','ct'],stay:65,nt:'走訪保安宮與孔廟，建立對大龍峒的完整印象'},{r:'四十四坎老街',pool:'spot_park',prefer:['km','lg'],stay:40,nt:'散步哈密街老店與鄰聖苑庭園'},{r:'主廚推薦午餐',pool:'restaurant',prefer:['綠境 Aroma','京月香','魚の棧(魚之棧)','小里子海鮮'],stay:65,nt:'中午品嚐大龍峒獨具特色的口碑餐館'},{r:'禪寺或博物館',pool:'spot_any',prefer:['lj','pm','sr'],stay:55,nt:'午後探索日式木造臨濟護國禪寺或小紅厝'},{r:'老宅咖啡下午茶',pool:'cafe',prefer:['舉人豆花','KADOKIN Cafè 角金咖啡','光嶼'],stay:60,nt:'放慢腳步享受咖啡香與療癒甜點'},{r:'大龍夜市晚餐',pool:'night_food',prefer:['第一土鵝肉','燦津 呷滷肉飯米粉湯','阿仁炒飯'],stay:55,nt:'傍晚走進大龍夜市品嚐在地人氣主食'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 窩是咖啡'],stay:40,nt:'喝杯古早味紅茶或坐進深夜咖啡館收尾'}]},
   {id:16,dur:'full',win:'morning',vibe:'cafe',who:['cafe','couple','solo'],title:'文青攝影・古蹟光影到深夜咖啡一日',fit:'從上午紅磚光影拍到保安宮夜間點燈，一路串起四家大龍峒特色空間與深夜咖啡。',
-   slots:[{r:'紅牆古蹟攝影',pool:'spot_temple',prefer:['ww','ct','sr'],stay:60,nt:'捕捉萬仞宮牆紅磚、雙龍屋脊與光影線條'},{r:'微醺感午餐小館',pool:'restaurant',prefer:['京月香','綠境 Aroma'],stay:60,nt:'在精緻小席次餐館享用細膩午餐'},{r:'復古喫茶下午茶',pool:'cafe',prefer:['OOPARTS 咖啡','素園藏書','漫嶼 Manyu'],stay:65,nt:'昭和黑膠、老書牆與手作布丁蛋糕'},{r:'日式禪寺午後光',pool:'spot_any',prefer:['lj','hb','pm'],stay:50,nt:'午後斜陽照進紅檜木造大雄寶殿超好拍'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚點燈時刻是保安宮最迷人的魔幻時段'},{r:'夜市晚餐小吃',pool:'night_food',prefer:['第一土鵝肉','紅燈籠臭豆腐大腸麵線','燦津 呷滷肉飯米粉湯'],stay:50,nt:'體驗大龍夜市熱鬧的人情味小吃'},{r:'深夜古董咖啡館',pool:'late_cafe',prefer:['Vis Cafe 圓山店（窩是咖啡）','光嶼'],stay:60,nt:'營業至深夜的古董復古咖啡館完美句點'}]},
+   slots:[{r:'紅牆古蹟攝影',pool:'spot_temple',prefer:['ww','ct','sr'],stay:60,nt:'捕捉萬仞宮牆紅磚、雙龍屋脊與光影線條'},{r:'微醺感午餐小館',pool:'restaurant',prefer:['京月香','綠境 Aroma'],stay:60,nt:'在精緻小席次餐館享用細膩午餐'},{r:'復古喫茶下午茶',pool:'cafe',prefer:['OOPARTS 咖啡','素園藏書','漫嶼 Manyu'],stay:65,nt:'昭和黑膠、老書牆與手作布丁蛋糕'},{r:'日式禪寺午後光',pool:'spot_any',prefer:['lj','hb','pm'],stay:50,nt:'午後斜陽照進紅檜木造大雄寶殿超好拍'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚點燈時刻是保安宮最迷人的魔幻時段'},{r:'夜市晚餐小吃',pool:'night_food',prefer:['第一土鵝肉','紅燈籠臭豆腐大腸麵線','燦津 呷滷肉飯米粉湯'],stay:50,nt:'體驗大龍夜市熱鬧的人情味小吃'},{r:'深夜古董咖啡館',pool:'late_cafe',prefer:['Vis Cafe 窩是咖啡','光嶼'],stay:60,nt:'營業至深夜的古董復古咖啡館完美句點'}]},
   {id:17,dur:'short',win:'afternoon',vibe:'cafe',who:['cafe','couple','solo'],title:'午後文青老宅咖啡快閃',fit:'下午來大龍峒放空 2～3 小時：先看古蹟、喝老宅咖啡、再帶份特色伴手禮回家。',
-   slots:[{r:'午後古蹟散步',pool:'spot_any',prefer:['bt','lj','pm'],stay:50,nt:'午後陽光斜灑古蹟或走訪特色老屋展館'},{r:'老宅咖啡下午茶',pool:'cafe',prefer:['舉人豆花','漫嶼 Manyu','KADOKIN Café角金咖啡','光嶼'],stay:65,nt:'享受精品手沖、手工豆花或季節水果蛋糕'},{r:'文創伴手禮小逛',pool:'gift',prefer:['素園藏書','JOMO Coffee 大龍店','舉人豆花'],stay:40,nt:'挑份書香選物或自家烘焙咖啡豆帶走'}]},
+   slots:[{r:'午後古蹟散步',pool:'spot_any',prefer:['bt','lj','pm'],stay:50,nt:'午後陽光斜灑古蹟或走訪特色老屋展館'},{r:'老宅咖啡下午茶',pool:'cafe',prefer:['舉人豆花','漫嶼 Manyu','KADOKIN Cafè 角金咖啡','光嶼'],stay:65,nt:'享受精品手沖、手工豆花或季節水果蛋糕'},{r:'文創伴手禮小逛',pool:'gift',prefer:['素園藏書','JOMO Coffee','舉人豆花'],stay:40,nt:'挑份書香選物或自家烘焙咖啡豆帶走'}]},
   {id:18,dur:'short',win:'afternoon',vibe:'food',who:['food','mix','solo'],title:'午後巷弄解饞＋展館快閃',fit:'下午嘴饞剛剛好！現烤雞蛋糕、臭豆腐配大杯冰沙，穿插一處大龍市場巷弄景點。',
    slots:[{r:'午後銅板點心',pool:'snack',prefer:['阿伯快樂雞蛋糕','陳員外抓餅','柴寮鯊魚煙'],stay:40,nt:'熱騰騰現做點心開啟午後解饞行程'},{r:'古早味解渴飲品',pool:'dessert',prefer:['紅茶屋','舉人豆花'],stay:30,nt:'買杯 1000 c.c. 古早味紅茶或綠豆沙邊走邊喝'},{r:'巷弄景點散步',pool:'spot_any',prefer:['pm','bt','ct'],stay:55,nt:'順道探索小紅厝月經博物館或保安宮古蹟'}]},
   {id:19,dur:'half',win:'afternoon',vibe:'mix',who:['mix','couple','solo'],title:'午後古蹟光影＋大龍夜市半日遊',fit:'最受歡迎的午後到夜晚玩法：日式禪寺與老宅下午茶接棒保安宮點燈與夜市美食！',
-   slots:[{r:'午後古蹟慢遊',pool:'spot_any',prefer:['lj','ct','pm'],stay:55,nt:'從日式全木造禪寺或臺北市孔廟悠閒開場'},{r:'質感咖啡下午茶',pool:'cafe',prefer:['KADOKIN Café角金咖啡','光嶼','漫嶼 Manyu','OOPARTS 咖啡'],stay:60,nt:'坐進巷弄特色咖啡館避暑小憩'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚 17:00 後鄰聖苑重開、保安宮漸次亮燈'},{r:'大龍夜市人氣晚餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)','燦津 呷滷肉飯米粉湯'],stay:55,nt:'大啖夜市招牌土鵝肉、熱炒或滷肉飯'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 圓山店（窩是咖啡）'],stay:35,nt:'帶杯古早味紅茶散步回捷運圓山站'}]},
+   slots:[{r:'午後古蹟慢遊',pool:'spot_any',prefer:['lj','ct','pm'],stay:55,nt:'從日式全木造禪寺或臺北市孔廟悠閒開場'},{r:'質感咖啡下午茶',pool:'cafe',prefer:['KADOKIN Cafè 角金咖啡','光嶼','漫嶼 Manyu','OOPARTS 咖啡'],stay:60,nt:'坐進巷弄特色咖啡館避暑小憩'},{r:'保安宮傍晚點燈',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚 17:00 後鄰聖苑重開、保安宮漸次亮燈'},{r:'大龍夜市人氣晚餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)','燦津 呷滷肉飯米粉湯'],stay:55,nt:'大啖夜市招牌土鵝肉、熱炒或滷肉飯'},{r:'古早味飲品收尾',pool:'dessert',prefer:['紅茶屋','Vis Cafe 窩是咖啡'],stay:35,nt:'帶杯古早味紅茶散步回捷運圓山站'}]},
   {id:20,dur:'half',win:'afternoon',vibe:'food',who:['food'],title:'午後吃貨掃街・下午茶一路吃到宵夜',fit:'專為大胃王準備的 4 連吃路線！從下午點心一路橫掃到大龍夜市深夜老麵攤。',
-   slots:[{r:'午後點心飲品',pool:'snack',prefer:['陳員外抓餅','阿伯快樂雞蛋糕','活力赤肉粥'],stay:40,nt:'午後熱呼呼抓餅或雞蛋糕先墊墊胃'},{r:'巷弄臭豆腐麵線',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','柴寮鯊魚煙'],stay:45,nt:'傍晚開賣的人氣隱藏版酥脆臭豆腐'},{r:'夜市主餐大滿足',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','綠境 Aroma','京月香'],stay:60,nt:'切盤厚切土鵝肉或來份鍋氣炒飯主餐'},{r:'深夜炸物老麵攤',pool:'night_food',prefer:['唐山婆古早味炸肉-大同店','重慶北路3313老麵攤','燦津 呷滷肉飯米粉湯'],stay:45,nt:'最後用香酥古早味炸肉或巷弄老麵攤收官'}]},
+   slots:[{r:'午後點心飲品',pool:'snack',prefer:['陳員外抓餅','阿伯快樂雞蛋糕','活力赤肉粥'],stay:40,nt:'午後熱呼呼抓餅或雞蛋糕先墊墊胃'},{r:'巷弄臭豆腐麵線',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','柴寮鯊魚煙'],stay:45,nt:'傍晚開賣的人氣隱藏版酥脆臭豆腐'},{r:'夜市主餐大滿足',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','綠境 Aroma','京月香'],stay:60,nt:'切盤厚切土鵝肉或來份鍋氣炒飯主餐'},{r:'深夜炸物老麵攤',pool:'night_food',prefer:['唐山婆古早味炸肉','重慶北路3313老麵攤','燦津 呷滷肉飯米粉湯'],stay:45,nt:'最後用香酥古早味炸肉或巷弄老麵攤收官'}]},
   {id:21,dur:'half',win:'afternoon',vibe:'family',who:['family','elder'],title:'親子午後放電＋夜市覓食半日',fit:'下午先逛臨濟禪寺與花博大草地讓孩子放電，傍晚散步保安宮再輕鬆吃夜市。',
    slots:[{r:'花博公園放電',pool:'spot_park',prefer:['hb','lj'],stay:60,nt:'在圓山站旁大片草地野餐奔跑或逛市集'},{r:'午後點心飲品',pool:'dessert',prefer:['舉人豆花','阿伯快樂雞蛋糕','紅茶屋'],stay:45,nt:'補充糖分！豆花、雞蛋糕與古早味冰沙'},{r:'保安宮傍晚散步',pool:'spot_temple',prefer:['bt','lg'],stay:45,nt:'傍晚涼爽時段逛廟埕與鄰聖苑看魚池'},{r:'親子夜市晚餐',pool:'night_food',prefer:['阿仁炒飯','燦津 呷滷肉飯米粉湯','活力赤肉粥'],stay:55,nt:'選間座位寬敞明亮的在地小吃或餐館吃晚餐'}]},
   {id:22,dur:'short',win:'evening',vibe:'food',who:['food','mix','solo'],title:'傍晚保安宮點燈＋夜市美食快閃',fit:'下班或傍晚路過圓山站？2 小時看保安宮絕美夜景再吃翻大龍夜市！',
-   slots:[{r:'保安宮夜間點燈',pool:'spot_temple',prefer:['bt','ct'],stay:45,nt:'欣賞夜間金黃燈火映照的百年古蹟屋簷'},{r:'大龍夜市招牌主食',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','燦津 呷滷肉飯米粉湯','魚の棧(魚之棧)'],stay:55,nt:'大龍夜市必吃鵝肉、炒飯或熱炒料理'},{r:'古早味飲品/宵夜',pool:'night_food',prefer:['紅茶屋','唐山婆古早味炸肉-大同店','重慶北路3313老麵攤'],stay:35,nt:'配杯古早味紅茶或再外帶份古早味炸肉'}]},
+   slots:[{r:'保安宮夜間點燈',pool:'spot_temple',prefer:['bt','ct'],stay:45,nt:'欣賞夜間金黃燈火映照的百年古蹟屋簷'},{r:'大龍夜市招牌主食',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','燦津 呷滷肉飯米粉湯','魚の棧(魚之棧)'],stay:55,nt:'大龍夜市必吃鵝肉、炒飯或熱炒料理'},{r:'古早味飲品/宵夜',pool:'night_food',prefer:['紅茶屋','唐山婆古早味炸肉','重慶北路3313老麵攤'],stay:35,nt:'配杯古早味紅茶或再外帶份古早味炸肉'}]},
   {id:23,dur:'short',win:'evening',vibe:'cafe',who:['cafe','couple','solo'],title:'下班微醺・質感餐館＋深夜咖啡',fit:'適合情侶或下班想喘口氣的夜晚：先吃私房料理，散步看古蹟夜色，再泡深夜咖啡廳。',
-   slots:[{r:'口碑質感晚餐',pool:'restaurant',prefer:['京月香','綠境 Aroma','魚の棧(魚之棧)','小里子海鮮'],stay:65,nt:'品嚐大龍峒高評分私房料理或創意熱炒'},{r:'古蹟夜色散步',pool:'spot_temple',prefer:['bt','ww','hb'],stay:35,nt:'餐後散步欣賞保安宮點燈或花博夜色'},{r:'深夜復古咖啡館',pool:'late_cafe',prefer:['Vis Cafe 圓山店（窩是咖啡）','光嶼','KADOKIN Café角金咖啡'],stay:65,nt:'在安靜復古空間喝杯拿鐵聊聊一整天'}]},
+   slots:[{r:'口碑質感晚餐',pool:'restaurant',prefer:['京月香','綠境 Aroma','魚の棧(魚之棧)','小里子海鮮'],stay:65,nt:'品嚐大龍峒高評分私房料理或創意熱炒'},{r:'古蹟夜色散步',pool:'spot_temple',prefer:['bt','ww','hb'],stay:35,nt:'餐後散步欣賞保安宮點燈或花博夜色'},{r:'深夜復古咖啡館',pool:'late_cafe',prefer:['Vis Cafe 窩是咖啡','光嶼','KADOKIN Cafè 角金咖啡'],stay:65,nt:'在安靜復古空間喝杯拿鐵聊聊一整天'}]},
   {id:24,dur:'half',win:'evening',vibe:'food',who:['food','mix'],title:'夜間老饕・大龍夜市連吃四攤',fit:'從下午茶銜接到深夜宵夜！把大龍街與酒泉街最精華的夜間小吃通通吃一輪。',
-   slots:[{r:'傍晚開胃小吃',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','活力赤肉粥','陳員外抓餅'],stay:40,nt:'先以現炸臭豆腐或香菇赤肉粥開胃'},{r:'人氣招牌主餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)'],stay:55,nt:'切盤鮮嫩土鵝肉配切仔麵或招牌炒飯'},{r:'古早味解膩飲品',pool:'dessert',prefer:['紅茶屋','光嶼'],stay:30,nt:'喝杯古早味紅茶冰沙清清味蕾'},{r:'深夜宵夜收尾',pool:'night_food',prefer:['唐山婆古早味炸肉-大同店','重慶北路3313老麵攤','燦津 呷滷肉飯米粉湯'],stay:45,nt:'營業到深夜的古早味炸肉與巷弄老麵攤'}]}
+   slots:[{r:'傍晚開胃小吃',pool:'snack',prefer:['紅燈籠臭豆腐大腸麵線','活力赤肉粥','陳員外抓餅'],stay:40,nt:'先以現炸臭豆腐或香菇赤肉粥開胃'},{r:'人氣招牌主餐',pool:'night_food',prefer:['第一土鵝肉','阿仁炒飯','魚の棧(魚之棧)'],stay:55,nt:'切盤鮮嫩土鵝肉配切仔麵或招牌炒飯'},{r:'古早味解膩飲品',pool:'dessert',prefer:['紅茶屋','光嶼'],stay:30,nt:'喝杯古早味紅茶冰沙清清味蕾'},{r:'深夜宵夜收尾',pool:'night_food',prefer:['唐山婆古早味炸肉','重慶北路3313老麵攤','燦津 呷滷肉飯米粉湯'],stay:45,nt:'營業到深夜的古早味炸肉與巷弄老麵攤'}]}
 ];
 
 /* 每個景點／店家專屬停留時間（分鐘） */
@@ -2934,11 +2924,11 @@ var STAY_MAP={
   '魚の棧(魚之棧)':75,
   '綠境 Aroma':60,
   '京月香':60,
-  'Vis Cafe 圓山店（窩是咖啡）':60,
+  'Vis Cafe 窩是咖啡':60,
   'OOPARTS 咖啡':60,
-  'KADOKIN Café角金咖啡':60,
+  'KADOKIN Cafè 角金咖啡':60,
   '漫嶼 Manyu':60,
-  'JOMO Coffee 大龍店':60,
+  'JOMO Coffee':60,
   '光嶼':60,
   'Chew The Day 嚼日子':55,
   '素園藏書':55,
@@ -2955,7 +2945,7 @@ var STAY_MAP={
   '阿仁炒飯':45,
   '燦津 呷滷肉飯米粉湯':45,
   '第一土鵝肉':50,
-  '唐山婆古早味炸肉-大同店':40,
+  '唐山婆古早味炸肉':40,
   '重慶北路3313老麵攤':40
 };
 function getStayDuration(p){
@@ -2998,12 +2988,12 @@ var PLACE_WARM_ROLES={
   '花生舉人咖啡店（舉人豆花）':{e:'百年老宅豆花',l:'老宅豆花小憩',a:'午後老宅豆花',v:'傍晚老宅甜湯',n:'百年老宅豆花'},
   'Chew The Day 嚼日子':{e:'晨間老宅貝果',l:'老宅貝果早午',a:'老宅午後咖啡',v:'老宅手作貝果',n:'老宅手作貝果'},
   '素園藏書':{e:'晨間書香茶屋',l:'老宅書店茶屋',a:'午後老宅茶香',v:'老宅書店茶屋',n:'老宅書店茶屋'},
-  'JOMO Coffee 大龍店':{e:'晨間手沖咖啡',l:'質感社區咖啡',a:'午後手沖甜點',v:'傍晚咖啡歇腳',n:'自家烘焙咖啡'},
+  'JOMO Coffee':{e:'晨間手沖咖啡',l:'質感社區咖啡',a:'午後手沖甜點',v:'傍晚咖啡歇腳',n:'自家烘焙咖啡'},
   'OOPARTS 咖啡':{e:'昭和晨間喫茶',l:'昭和復古喫茶',a:'復古喫茶午茶',v:'昭和復古喫茶',n:'昭和復古喫茶'},
-  'Vis Cafe 圓山店（窩是咖啡）':{e:'古董咖啡慢活',l:'古董咖啡慢活',a:'復古咖啡午茶',v:'微光古董咖啡',n:'深夜古董咖啡'},
+  'Vis Cafe 窩是咖啡':{e:'古董咖啡慢活',l:'古董咖啡慢活',a:'復古咖啡午茶',v:'微光古董咖啡',n:'深夜古董咖啡'},
   '漫嶼 Manyu':{e:'靜巷甜點咖啡',l:'靜巷甜點咖啡',a:'午後水果蛋糕',v:'傍晚靜巷甜點',n:'韓系水果甜點'},
   '小里子海鮮':{e:'澎湃海味餐館',l:'澎湃海味午餐',a:'澎湃海味餐館',v:'澎湃海味晚餐',n:'預約海鮮桌菜'},
-  'KADOKIN Café角金咖啡':{e:'轉角精品咖啡',l:'轉角精品咖啡',a:'午後質感咖啡',v:'傍晚手沖歇腳',n:'巷弄精品咖啡'},
+  'KADOKIN Cafè 角金咖啡':{e:'轉角精品咖啡',l:'轉角精品咖啡',a:'午後質感咖啡',v:'傍晚手沖歇腳',n:'巷弄精品咖啡'},
   '重慶北路3313老麵攤':{e:'巷弄傳統麵攤',l:'巷弄傳統麵攤',a:'巷弄傳統麵攤',v:'巷弄老味晚餐',n:'深夜人情宵夜'},
   '紅燈籠臭豆腐大腸麵線':{e:'酥脆臭豆腐攤',l:'酥脆臭豆腐攤',a:'傍晚酥脆點心',v:'夜市酥香小吃',n:'夜市酥香小吃'},
   '紅茶屋':{e:'晨間古早味茶',l:'佐餐古早紅茶',a:'午後解渴冰沙',v:'夜市解膩紅茶',n:'古早味冰飲店'},
@@ -3016,7 +3006,7 @@ var PLACE_WARM_ROLES={
   '綠境 Aroma':{e:'香料質感小館',l:'香料質感午餐',a:'巷弄香料午茶',v:'香料小館晚餐',n:'香料小館晚餐'},
   '燦津 呷滷肉飯米粉湯':{e:'古早味滷肉飯',l:'古早味午間餐',a:'午後暖心小吃',v:'夜市暖胃晚餐',n:'深夜暖胃小吃'},
   '第一土鵝肉':{e:'老字號土鵝肉',l:'老字號土鵝肉',a:'午後搶先鵝肉',v:'夜市招牌鵝肉',n:'夜市招牌鵝肉'},
-  '唐山婆古早味炸肉-大同店':{e:'古早味現炸肉',l:'酥炸古早午餐',a:'午後香酥炸肉',v:'夜市香酥晚餐',n:'深夜香酥宵夜'},
+  '唐山婆古早味炸肉':{e:'古早味現炸肉',l:'酥炸古早午餐',a:'午後香酥炸肉',v:'夜市香酥晚餐',n:'深夜香酥宵夜'},
   '活力赤肉粥':{e:'早市暖胃鹹粥',l:'在地暖胃午餐',a:'午後暖胃小吃',v:'夜市暖胃晚餐',n:'古早味赤肉粥'},
   '柴寮鯊魚煙':{e:'百年煙燻小吃',l:'百年老味午餐',a:'午後煙燻小吃',v:'老字號味晚餐',n:'百年煙燻小吃'},
   '大龍峒熊會長油飯':{e:'早市秒殺油飯',l:'早市秒殺油飯',a:'早市秒殺油飯',v:'早市秒殺油飯',n:'早市秒殺油飯'},
@@ -3758,45 +3748,6 @@ function renderPlanner(){
     }
     var defStay=getStayDuration(pl);
     var isCustomStay=!!(s.customStay&&s.customStay>0&&s.customStay!==defStay);
-    var isOpenStay=plState.stayEditIdx===idx;
-    var stayPanel='';
-    if(isOpenStay){
-      var wheelOpts='';
-      for(var wm=10;wm<=180;wm+=5){
-        var woi=getOpenInfo(pl,p.day,s.time,wm);
-        var wCls='stay-wheel-opt'+(wm===s.stay?' is-cur':'')+(!woi.fits?' is-over':'');
-        var wTag=(wm===defStay)?'<small>建議</small>':(!woi.fits&&woi.status==='overtime'?'<small>超時</small>':'');
-        wheelOpts+='<button type="button" class="'+wCls+'" data-wheel-val="'+wm+'" data-wheel-idx="'+idx+'">'+wm+' 分'+wTag+'</button>';
-      }
-      var curLiveTxt=s.openInfo.fits?('離開 '+fmtClock(s.time+s.stay)):(s.openInfo.status==='overtime'?('⚠ 超出營業 '+s.openInfo.overMin+' 分'):'⚠ 抵達未營業');
-      stayPanel='<div class="stay-editor">'
-        +'<div class="stay-ed-top">'
-          +'<span class="stay-ed-info">滑動調整停留時間<small>建議 '+defStay+' 分</small></span>'
-          +'<span class="stay-ed-live'+(s.openInfo.fits?'':' is-warn')+'" id="stay-live-'+idx+'">'+curLiveTxt+'</span>'
-        +'</div>'
-        +'<div class="stay-wheel-wrap">'
-          +'<div class="stay-wheel-box">'
-            +'<div class="stay-wheel-band" aria-hidden="true"></div>'
-            +'<div class="stay-wheel" data-wheel-idx="'+idx+'" data-picked="'+s.stay+'" role="listbox" aria-label="停留分鐘數（每 5 分鐘一階）">'
-              +'<div class="stay-wheel-pad" aria-hidden="true"></div>'
-              +wheelOpts
-              +'<div class="stay-wheel-pad" aria-hidden="true"></div>'
-            +'</div>'
-          +'</div>'
-          +'<div class="stay-wheel-nudge">'
-            +'<button type="button" class="stay-step-btn" data-wheel-step="-5" data-wheel-idx="'+idx+'" aria-label="減少 5 分鐘">▲</button>'
-            +'<button type="button" class="stay-step-btn" data-wheel-step="5" data-wheel-idx="'+idx+'" aria-label="增加 5 分鐘">▼</button>'
-          +'</div>'
-        +'</div>'
-        +'<div class="stay-ed-foot">'
-          +'<span class="stay-ed-hint">每 5 分鐘一階</span>'
-          +'<div class="stay-ed-acts">'
-            +(isCustomStay?'<button type="button" class="stay-reset-btn" data-stay-reset="'+idx+'">恢復建議</button>':'')
-            +'<button type="button" class="stay-apply-btn" data-wheel-apply="'+idx+'">套用</button>'
-          +'</div>'
-        +'</div>'
-      +'</div>';
-    }
     var oi=s.openInfo||{open:true,fits:true,status:'ok',label:'',close:0,depart:s.time+s.stay,overMin:0,remainMin:999,maxFitStay:180,todayHours:''};
     var isConflict=!oi.fits;
     var openLineTxt=oi.fits?('● 營業 '+esc(oi.label)):(oi.status==='overtime'?('⚠ 營業 '+esc(oi.label)+'（超出 '+oi.overMin+' 分）'):('⚠ '+(oi.status==='rest'?'今日公休':(oi.status==='early'?'尚未開門':'抵達未營業'))));
@@ -3836,17 +3787,17 @@ function renderPlanner(){
         +'<div class="it-card-top">'
           +'<div class="it-top-left">'
             +'<button type="button" class="it-drag" aria-label="按住上下拖曳調整 '+esc(pl.n)+' 順序" title="按住上下拖曳調整順序">⋮⋮</button>'
-            +'<span class="it-time">'+fmtClock(s.time)+'<span class="it-dep">–'+fmtClock(s.time+s.stay)+'</span></span>'
-            +'<button type="button" class="it-stay-btn'+(isCustomStay?' is-custom':'')+'" data-toggle-stay="'+idx+'" aria-expanded="'+isOpenStay+'" title="點此上下滑動調整停留時間">停留 '+s.stay+' 分 ▾</button>'
+            +'<span class="it-time">'+fmtClock(s.time)+'</span>'
+            +'<button type="button" class="it-stay-btn'+(isCustomStay?' is-custom':'')+'" data-toggle-stay="'+idx+'" aria-expanded="false" title="點此上下滑動調整停留時間">停留 '+s.stay+' 分 ▾</button>'
+            +'<span class="it-role">'+esc(s.role)+'</span>'
           +'</div>'
           +(canRemove?'<button type="button" class="it-rm-btn" data-rm-idx="'+idx+'" aria-label="移除 '+esc(pl.n)+'" title="移除此站">✕</button>':'')
         +'</div>'
-        +stayPanel
         +'<div class="it-card-main">'
           +'<div class="it-body">'
-            +'<span class="it-role">'+esc(s.role)+'</span>'
             +'<button type="button" class="it-name" data-pid="'+pl.id+'">'+esc(pl.n)+'</button>'
             +'<span class="it-open'+(isConflict?' is-warn':'')+'">'+openLineTxt+'</span>'
+            +(s.note?'<span class="it-note">'+esc(s.note)+'</span>':'')
           +'</div>'
           +'<div class="it-side">'
             +'<button type="button" class="it-thumb" data-pid="'+pl.id+'" aria-label="查看 '+esc(pl.n)+' 介紹">'+thumbHtml(pl)+'</button>'
@@ -3937,89 +3888,122 @@ function renderPlanner(){
     generatePlan(parseInt(b.getAttribute('data-picktpl'),10),true);
   })});
   $$('[data-pid]',box).forEach(function(b){b.addEventListener('click',function(){openPlace(b.getAttribute('data-pid'),b)})});
-  function applyCustomStay(idx,mins,closeEditor){
+  function applyCustomStay(idx,mins){
     var st=plState.plan&&plState.plan.stops[idx];
     if(!st)return;
     var clamped=Math.max(10,Math.min(180,Math.round(mins/5)*5));
     var defStay=getStayDuration(PMAP[st.placeId]);
     st.customStay=(clamped===defStay)?0:clamped;
     plState.customized=true;
-    if(closeEditor)plState.stayEditIdx=-1;
     recalcTimeline(plState.plan);
     renderPlanner();
   }
-  $$('[data-toggle-stay]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-toggle-stay'),10);
-    if(plState.stayEditIdx===idx){
-      var w=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
-      var picked=w?parseInt(w.getAttribute('data-picked'),10):NaN;
-      var curSt=plState.plan&&plState.plan.stops[idx];
-      if(!isNaN(picked)&&curSt&&picked!==curSt.stay){applyCustomStay(idx,picked,true);return}
-      plState.stayEditIdx=-1;renderPlanner();return;
-    }
-    plState.swapIdx=-1;plState.addAtIdx=-1;
-    plState.stayEditIdx=idx;
-    renderPlanner();
-  })});
-  $$('.stay-wheel',box).forEach(function(wheel){
-    var idx=parseInt(wheel.getAttribute('data-wheel-idx'),10);
+  function closeStayPopover(commit){
+    var existing=$('#stay-wheel-bg');
+    if(!existing)return;
+    var cb=existing._onClose;
+    existing.remove();
+    if(cb)cb(!!commit);
+  }
+  function openStayWheelPopover(idx,anchorBtn){
+    closeStayPopover(false);
     var st=plState.plan&&plState.plan.stops[idx];
     var pl=st&&PMAP[st.placeId];
-    if(!st||!pl)return;
-    var ITEM_H=42,MIN_V=10,MAX_V=180,STEP=5,COUNT=(MAX_V-MIN_V)/STEP+1;
+    if(!st||!pl||!anchorBtn)return;
+    var ITEM_H=36,MIN_V=10,MAX_V=180,STEP=5,COUNT=(MAX_V-MIN_V)/STEP+1;
+    var rect=anchorBtn.getBoundingClientRect();
+    var popW=Math.max(108,Math.round(rect.width+16));
+    var popH=ITEM_H*5;
+    var left=Math.max(8,Math.min(window.innerWidth-popW-8,Math.round(rect.left+rect.width/2-popW/2)));
+    var top=Math.max(10,Math.min(window.innerHeight-popH-10,Math.round(rect.top+rect.height/2-popH/2)));
+
+    var bg=document.createElement('div');
+    bg.id='stay-wheel-bg';
+    bg.className='stay-pop-bg';
+    var optsHtml='';
+    for(var wm=MIN_V;wm<=MAX_V;wm+=STEP){
+      var woi=getOpenInfo(pl,plState.plan.day,st.time,wm);
+      var isCur=(wm===st.stay);
+      var wCls='stay-pop-opt'+(isCur?' is-cur':'')+(!woi.fits?' is-over':'');
+      optsHtml+='<button type="button" class="'+wCls+'" data-pval="'+wm+'">'+(isCur?'停留 ':'')+wm+' 分'+(!woi.fits&&woi.status==='overtime'?' ⚠':'')+'</button>';
+    }
+    bg.innerHTML='<div class="stay-pop" id="stay-wheel-pop" style="left:'+left+'px;top:'+top+'px;width:'+popW+'px">'
+      +'<div class="stay-pop-band" aria-hidden="true"></div>'
+      +'<div class="stay-pop-wheel" role="listbox" aria-label="上下滑動調整停留時間（每 5 分鐘）">'
+        +'<div class="stay-pop-pad" aria-hidden="true"></div>'
+        +optsHtml
+        +'<div class="stay-pop-pad" aria-hidden="true"></div>'
+      +'</div>'
+    +'</div>';
+    document.body.appendChild(bg);
+    anchorBtn.setAttribute('aria-expanded','true');
+
+    var pop=$('#stay-wheel-pop',bg);
+    var wheel=$('.stay-pop-wheel',bg);
+    var picked=st.stay;
     var initSlot=Math.max(0,Math.min(COUNT-1,Math.round((st.stay-MIN_V)/STEP)));
     wheel.scrollTop=initSlot*ITEM_H;
-    var raf=0;
-    function syncWheelUI(){
+
+    var raf=0,closed=false;
+    function refreshWheel(){
       raf=0;
       var slot=Math.max(0,Math.min(COUNT-1,Math.round(wheel.scrollTop/ITEM_H)));
-      var val=MIN_V+slot*STEP;
-      wheel.setAttribute('data-picked',String(val));
-      $$('.stay-wheel-opt',wheel).forEach(function(opt,oi2){opt.classList.toggle('is-cur',oi2===slot)});
-      var liveEl=$('#stay-live-'+idx,box);
-      if(liveEl){
-        var oi=getOpenInfo(pl,plState.plan.day,st.time,val);
-        liveEl.classList.toggle('is-warn',!oi.fits);
-        liveEl.textContent=oi.fits?('離開 '+fmtClock(st.time+val)):(oi.status==='overtime'?('⚠ 超出營業 '+oi.overMin+' 分'):'⚠ 抵達未營業');
+      picked=MIN_V+slot*STEP;
+      $$('.stay-pop-opt',wheel).forEach(function(opt,i){
+        var isC=(i===slot);
+        opt.classList.toggle('is-cur',isC);
+        var v=MIN_V+i*STEP;
+        var over=opt.classList.contains('is-over');
+        opt.textContent=(isC?'停留 ':'')+v+' 分'+(over?' ⚠':'');
+      });
+      anchorBtn.textContent='停留 '+picked+' 分 ▾';
+    }
+    wheel.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(refreshWheel)},{passive:true});
+
+    function cleanup(shouldCommit){
+      if(closed)return;
+      closed=true;
+      window.removeEventListener('keydown',onKey);
+      window.removeEventListener('resize',onWinDismiss);
+      anchorBtn.setAttribute('aria-expanded','false');
+      if(shouldCommit&&picked!==st.stay){
+        applyCustomStay(idx,picked);
+        toast('已調整停留 '+picked+' 分鐘，後續時間已重算');
+      }else{
+        anchorBtn.textContent='停留 '+st.stay+' 分 ▾';
       }
     }
-    wheel.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(syncWheelUI)},{passive:true});
-    $$('.stay-wheel-opt',wheel).forEach(function(opt,oi2){
-      opt.addEventListener('click',function(){
+    bg._onClose=cleanup;
+
+    function onKey(e){if(e.key==='Escape')closeStayPopover(false);else if(e.key==='Enter')closeStayPopover(true)}
+    function onWinDismiss(){closeStayPopover(true)}
+    window.addEventListener('keydown',onKey);
+    window.addEventListener('resize',onWinDismiss);
+
+    bg.addEventListener('click',function(e){
+      if(e.target===bg)closeStayPopover(true);
+    });
+    $$('.stay-pop-opt',wheel).forEach(function(opt,i){
+      opt.addEventListener('click',function(e){
+        e.stopPropagation();
         var curSlot=Math.max(0,Math.min(COUNT-1,Math.round(wheel.scrollTop/ITEM_H)));
-        var val=parseInt(opt.getAttribute('data-wheel-val'),10);
-        if(curSlot===oi2){applyCustomStay(idx,val,true);toast('已更新停留 '+val+' 分鐘');return}
-        wheel.scrollTo({top:oi2*ITEM_H,behavior:reduce?'auto':'smooth'});
+        picked=MIN_V+i*STEP;
+        if(curSlot===i){closeStayPopover(true);return}
+        wheel.scrollTo({top:i*ITEM_H,behavior:reduce?'auto':'smooth'});
+        setTimeout(function(){closeStayPopover(true)},210);
       });
     });
-  });
-  $$('[data-wheel-step]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-wheel-idx'),10);
-    var delta=parseInt(b.getAttribute('data-wheel-step'),10);
-    var wheel=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
-    if(!wheel)return;
-    var curVal=parseInt(wheel.getAttribute('data-picked'),10)||45;
-    var nextVal=Math.max(10,Math.min(180,curVal+delta));
-    var slot=Math.round((nextVal-10)/5);
-    wheel.scrollTo({top:slot*42,behavior:reduce?'auto':'smooth'});
-  })});
-  $$('[data-wheel-apply]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-wheel-apply'),10);
-    var wheel=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
-    var val=wheel?parseInt(wheel.getAttribute('data-picked'),10):45;
-    applyCustomStay(idx,val,true);
-    toast('已更新停留 '+val+' 分鐘，後續時間已重算');
+  }
+  $$('[data-toggle-stay]',box).forEach(function(b){b.addEventListener('click',function(e){
+    e.stopPropagation();
+    var idx=parseInt(b.getAttribute('data-toggle-stay'),10);
+    openStayWheelPopover(idx,b);
   })});
   $$('[data-stay-quick]',box).forEach(function(b){b.addEventListener('click',function(){
     var idx=parseInt(b.getAttribute('data-stay-quick'),10);
     var val=parseInt(b.getAttribute('data-stay-val'),10);
-    applyCustomStay(idx,val,true);
+    applyCustomStay(idx,val);
     toast('已調整為停留 '+val+' 分鐘，剛好在打烊前結束！');
-  })});
-  $$('[data-stay-reset]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-stay-reset'),10);
-    var st=plState.plan.stops[idx];
-    if(st){applyCustomStay(idx,getStayDuration(PMAP[st.placeId]),true);toast('已恢復建議停留時間')}
   })});
   $$('[data-toggle-swap]',box).forEach(function(b){b.addEventListener('click',function(){
     var idx=parseInt(b.getAttribute('data-toggle-swap'),10);
