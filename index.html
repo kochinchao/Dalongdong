@@ -605,47 +605,69 @@ h2{isolation:isolate}
 .it-drag-ghost{position:fixed;z-index:90;pointer-events:none;margin:0;border-radius:16px;background:#fff;border:2px solid var(--deep);box-shadow:0 20px 44px rgba(13,59,102,.32);transform:scale(1.02);opacity:.96;will-change:top;overflow:hidden}
 .it-drop-line{position:fixed;z-index:88;pointer-events:none;height:4px;border-radius:999px;background:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 22%,transparent);display:flex;align-items:center;justify-content:center;transition:top .07s ease-out}
 .it-drop-line::after{content:"放開插入這裡";position:absolute;padding:.14rem .62rem;border-radius:999px;background:var(--hot);color:#fff;font:700 .72rem/1.2 var(--font-body);white-space:nowrap;box-shadow:0 4px 12px rgba(201,59,30,.3)}
-.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.82rem .88rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.62rem;min-width:0;max-width:100%;overflow:hidden;transition:box-shadow .16s,border-color .16s,opacity .16s}
-.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding-bottom:.52rem;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
-.it-top-left{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .42rem;min-width:0}
-.it-drag{width:30px;height:32px;margin:-4px 0 -4px -6px;border:0;border-radius:8px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1.05rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
+.it-card{background:#fff;border:1.5px solid color-mix(in srgb,var(--deep) 14%,var(--line));border-radius:16px;padding:.7rem .8rem;box-shadow:0 3px 10px rgba(13,59,102,.06);display:grid;gap:.5rem;min-width:0;max-width:100%;overflow:hidden;transition:box-shadow .16s,border-color .16s,opacity .16s}
+.it-card.is-conflict{border-color:#dc2626!important;box-shadow:0 0 0 1px rgba(220,38,38,.18),0 4px 12px rgba(185,28,28,.12)!important}
+.it-card-top{display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding-bottom:.42rem;border-bottom:1px solid color-mix(in srgb,var(--line) 62%,transparent)}
+.it-top-left{display:flex;align-items:center;flex-wrap:nowrap;gap:.35rem;min-width:0;overflow:hidden}
+.it-drag{width:26px;height:28px;margin:-3px 0 -3px -5px;border:0;border-radius:7px;padding:0;background:transparent;color:var(--muted);cursor:grab;touch-action:none;display:grid;place-items:center;font-size:1rem;line-height:1;user-select:none;-webkit-user-select:none;flex:none;transition:background-color .14s,color .14s}
 .it-drag:hover{background:var(--cream);color:var(--deep)}
 .it-drag:active{cursor:grabbing;background:var(--cream);color:var(--hot-text)}
-.it-time{font:700 .9rem var(--font-mono);color:var(--hot-text);letter-spacing:.02em}
-.it-stay-btn{display:inline-flex;align-items:center;gap:.2rem;padding:.1rem .48rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--deep) 35%,var(--line));background:transparent;font:600 .75rem var(--font-body);color:var(--muted);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.it-time{font:700 .84rem var(--font-mono);color:var(--hot-text);letter-spacing:.01em;white-space:nowrap}
+.it-time .it-dep{color:var(--muted);font-weight:600}
+.it-card.is-conflict .it-time .it-dep{color:#dc2626;font-weight:700}
+.it-stay-btn{display:inline-flex;align-items:center;gap:.16rem;padding:.12rem .48rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--deep) 35%,var(--line));background:transparent;font:700 .74rem var(--font-body);color:var(--deep);white-space:nowrap;flex:none;transition:background-color .15s,border-color .15s,color .15s}
 .it-stay-btn:hover,.it-stay-btn[aria-expanded="true"]{background:var(--cream);border-style:solid;border-color:var(--deep);color:var(--deep)}
-.it-stay-btn.is-custom{background:color-mix(in srgb,var(--sun) 42%,#fff);border-style:solid;border-color:var(--amber);color:var(--ink)}
-.stay-editor{display:grid;gap:.48rem;padding:.65rem .72rem;border-radius:12px;background:var(--cream);border:1px solid color-mix(in srgb,var(--deep) 16%,transparent);min-width:0}
-.stay-ed-top{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.it-stay-btn.is-custom{background:color-mix(in srgb,var(--sun) 44%,#fff);border-style:solid;border-color:var(--amber);color:var(--ink)}
+.stay-editor{display:grid;gap:.5rem;padding:.62rem .72rem;border-radius:12px;background:var(--cream);border:1px solid color-mix(in srgb,var(--deep) 16%,transparent);min-width:0}
+.stay-ed-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
 .stay-ed-info{font:700 .76rem var(--font-body);color:var(--deep)}
-.stay-ed-info small{font-weight:500;color:var(--muted);margin-left:.3rem}
-.stay-stepper{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.14rem .22rem}
-.stay-step-btn{width:28px;height:28px;border-radius:999px;border:0;background:var(--cream);color:var(--deep);font:700 .95rem/1 var(--font-body);display:grid;place-items:center}
+.stay-ed-info small{font-weight:500;color:var(--muted);margin-left:.28rem}
+.stay-ed-live{font:700 .74rem var(--font-mono);color:#15803d;white-space:nowrap}
+.stay-ed-live.is-warn{color:#dc2626}
+.stay-wheel-wrap{position:relative;display:flex;align-items:center;gap:.4rem}
+.stay-wheel-box{position:relative;flex:1;height:126px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--deep) 14%,var(--line));overflow:hidden;box-shadow:inset 0 2px 6px rgba(13,59,102,.06)}
+.stay-wheel-band{position:absolute;left:6px;right:6px;top:42px;height:42px;border-radius:8px;background:color-mix(in srgb,var(--sun) 30%,var(--cream));border-top:1px solid color-mix(in srgb,var(--amber) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--amber) 55%,transparent);pointer-events:none;z-index:1}
+.stay-wheel{position:relative;z-index:2;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(to bottom,transparent 0%,#000 28%,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 28%,#000 72%,transparent 100%)}
+.stay-wheel::-webkit-scrollbar{display:none}
+.stay-wheel-pad{height:42px;flex:none}
+.stay-wheel-opt{display:flex;align-items:center;justify-content:center;gap:.35rem;width:100%;height:42px;border:0;background:transparent;scroll-snap-align:center;font:600 .9rem var(--font-mono);color:var(--muted);cursor:pointer;transition:color .14s,transform .14s}
+.stay-wheel-opt.is-cur{font:800 1.05rem var(--font-mono);color:var(--deep);transform:scale(1.04)}
+.stay-wheel-opt.is-over{color:#dc2626}
+.stay-wheel-opt small{font:600 .7rem var(--font-body);opacity:.78}
+.stay-wheel-nudge{display:flex;flex-direction:column;gap:.35rem;flex:none}
+.stay-step-btn{width:34px;height:34px;border-radius:10px;border:1px solid color-mix(in srgb,var(--deep) 16%,var(--line));background:#fff;color:var(--deep);font:700 .95rem/1 var(--font-body);display:grid;place-items:center}
 .stay-step-btn:hover{background:var(--deep);color:var(--on-deep)}
-.stay-val{min-width:3.4rem;text-align:center;font:700 .8rem var(--font-mono);color:var(--ink)}
-.stay-presets{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem}
-.stay-pre-btn{min-height:28px;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .74rem var(--font-body)}
-.stay-pre-btn:hover{border-color:var(--deep);color:var(--deep)}
-.stay-pre-btn.is-on{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
-.stay-reset-btn{margin-left:auto;background:none;border:0;padding:.1rem .25rem;font:600 .73rem var(--font-body);color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
-.it-role{font:700 .73rem var(--font-body);color:var(--deep);padding:.1rem .46rem;border-radius:999px;background:var(--cream);white-space:nowrap}
-.it-rm-btn{flex:none;width:30px;height:30px;margin:-4px -4px -4px 0;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:.9rem;display:grid;place-items:center;transition:background-color .15s,color .15s}
+.stay-ed-foot{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.stay-ed-hint{font-size:.71rem;color:var(--muted)}
+.stay-ed-acts{display:flex;align-items:center;gap:.45rem}
+.stay-reset-btn{background:none;border:0;padding:.15rem .3rem;font:600 .74rem var(--font-body);color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
+.stay-apply-btn{min-height:30px;padding:.18rem .78rem;border-radius:999px;border:0;background:var(--deep);color:var(--on-deep);font:700 .76rem var(--font-body)}
+.stay-apply-btn:hover{background:var(--hot-text);color:#fff}
+.it-role{display:inline-flex;align-items:center;font:700 .7rem var(--font-body);color:var(--deep);padding:.08rem .44rem;border-radius:999px;background:var(--cream);white-space:nowrap;width:fit-content}
+.it-rm-btn{flex:none;width:28px;height:28px;margin:-3px -4px -3px 0;border-radius:999px;border:0;background:transparent;color:var(--muted);font-size:.86rem;display:grid;place-items:center;transition:background-color .15s,color .15s}
 .it-rm-btn:hover{background:#fee2e2;color:#b91c1c}
-.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:.75rem;align-items:stretch}
-@media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 98px;gap:1rem}}
-.it-body{min-width:0;display:grid;gap:.26rem;align-content:start}
-.it-name{background:none;border:0;padding:0;text-align:left;font:700 1.06rem/1.32 var(--font-display);color:var(--ink);cursor:pointer}
+.it-card-main{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:.68rem;align-items:center}
+@media(min-width:560px){.it-card-main{grid-template-columns:minmax(0,1fr) 84px;gap:.85rem}}
+.it-body{min-width:0;display:grid;gap:.24rem;align-content:center}
+.it-name{background:none;border:0;padding:0;text-align:left;font:700 1.02rem/1.28 var(--font-display);color:var(--ink);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .it-name:hover{color:var(--hot-text);text-decoration:underline;text-underline-offset:3px}
-.it-open{font-size:.76rem;color:#15803d;font-weight:600}
-.it-open.is-warn{color:#b45309}
-.it-note{font-size:.83rem;line-height:1.52;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.it-side{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:.44rem;width:88px;flex:none}
-@media(min-width:560px){.it-side{width:98px}}
-.it-thumb{width:88px;height:88px;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
-@media(min-width:560px){.it-thumb{width:98px;height:98px}}
+.it-open{font-size:.75rem;color:#15803d;font-weight:600;line-height:1.35}
+.it-open.is-warn{color:#dc2626;font-weight:700}
+.it-alert{display:grid;gap:.38rem;padding:.55rem .68rem;border-radius:11px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.77rem;line-height:1.45}
+.it-alert b{display:block;font-weight:700;color:#b91c1c}
+.it-alert-acts{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.06rem}
+.it-fix-btn{min-height:28px;padding:.14rem .62rem;border-radius:999px;border:1px solid #dc2626;background:#dc2626;color:#fff;font:700 .73rem var(--font-body)}
+.it-fix-btn:hover{background:#b91c1c;border-color:#b91c1c}
+.it-fix-btn.is-ghost{background:#fff;color:#b91c1c;border-color:#fca5a5}
+.it-fix-btn.is-ghost:hover{background:#fee2e2}
+.res-warn-banner{display:flex;align-items:flex-start;gap:.45rem;padding:.58rem .76rem;border-radius:12px;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;font:700 .8rem/1.45 var(--font-body)}
+.it-side{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.38rem;width:74px;flex:none}
+@media(min-width:560px){.it-side{width:84px}}
+.it-thumb{width:74px;height:66px;border-radius:12px;overflow:hidden;border:0;padding:0;background:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
+@media(min-width:560px){.it-thumb{width:84px;height:74px}}
 .it-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.it-thumb .ic{width:28px;height:28px;color:var(--deep);opacity:.65}
-.it-swap-btn{width:100%;min-height:30px;padding:.16rem .45rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--deep) 18%,var(--line));background:var(--cream);color:var(--deep);font:700 .78rem var(--font-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.24rem;transition:background-color .16s,color .16s,border-color .16s}
+.it-thumb .ic{width:24px;height:24px;color:var(--deep);opacity:.65}
+.it-swap-btn{width:100%;min-height:27px;padding:.12rem .35rem;border-radius:9px;border:1px solid color-mix(in srgb,var(--deep) 18%,var(--line));background:var(--cream);color:var(--deep);font:700 .75rem var(--font-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;transition:background-color .16s,color .16s,border-color .16s}
 .it-swap-btn:hover,.it-swap-btn[aria-expanded="true"]{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
 
 /* Connector between cards: walking time + "+" insert button */
@@ -2551,11 +2573,19 @@ function loadLiveStoresFromSheet(){
         PLACES.push(place);
         PMAP[place.id]=place;
       });
-      // 微調座標幾乎重疊的相鄰店家（如舉人豆花與素園藏書），僅載入時一次性分開，縮放絕不跳動
+      // 將綠境、活力赤肉粥、舉人豆花與素園藏書整齊定位在 44 坎街區範圍內（保安宮西側），互不重疊且好點選
       var sheetPlaces=PLACES.filter(function(p){return p.fromSheet});
+      sheetPlaces.forEach(function(p){
+        if(p.n.indexOf('綠境')>=0||p.s==='綠境'){p.x=588;p.y=456;p.pinFixed=true}
+        else if(p.n.indexOf('活力赤肉粥')>=0||p.s==='活力赤肉粥'){p.x=594;p.y=496;p.pinFixed=true}
+        else if(p.n.indexOf('素園藏書')>=0||p.s==='素園藏書'){p.x=638;p.y=460;p.pinFixed=true}
+        else if(p.n.indexOf('舉人豆花')>=0||p.s==='舉人豆花'){p.x=638;p.y=498;p.pinFixed=true}
+      });
+      // 微調其餘座標幾乎重疊的相鄰店家，僅載入時一次性分開，縮放絕不跳動
       for(var si=0;si<sheetPlaces.length;si++){
         for(var sj=si+1;sj<sheetPlaces.length;sj++){
           var pa=sheetPlaces[si],pb=sheetPlaces[sj];
+          if(pa.pinFixed||pb.pinFixed)continue;
           var ddx=pb.x-pa.x,ddy=pb.y-pa.y,dd=Math.hypot(ddx,ddy);
           if(dd<40){
             var push=(42-dd)*0.5;
@@ -2739,7 +2769,7 @@ function parseOpeningHours(raw){
   segs.forEach(function(seg){
     seg=seg.trim();
     if(!seg)return;
-    var reT=/(\d{1,2}):(\d{2})\s*[-–—~～]\s*(\d{1,2}):(\d{2})/g;
+    var reT=/(\d{1,2})[:：](\d{2})\s*[-–—~～]\s*(\d{1,2})[:：](\d{2})/g;
     var times=[],m;
     while((m=reT.exec(seg))!==null){
       var sMin=parseInt(m[1],10)*60+parseInt(m[2],10);
@@ -2749,7 +2779,7 @@ function parseOpeningHours(raw){
     }
     if(!times.length)return;
     anyParsed=true;
-    var firstIdx=seg.search(/\d{1,2}:\d{2}/);
+    var firstIdx=seg.search(/\d{1,2}[:：]\d{2}/);
     var dayPart=firstIdx>0?seg.slice(0,firstIdx):'';
     var days=[];
     if(!dayPart||/每日|每天/.test(dayPart)){
@@ -2774,6 +2804,19 @@ function parseOpeningHours(raw){
     }
     days.forEach(function(d){times.forEach(function(iv){sched[d].push(iv)})});
   });
+  var restRe=/(?:週|星期)([日天一二三四五六])(?:[、,，至到\-–—~～]+(?:週|星期)?([日天一二三四五六]))*\s*(?:公休|休息|休館)/g;
+  var rm2;
+  while((rm2=restRe.exec(key))!==null){
+    var frag=rm2[0].replace(/(?:公休|休息|休館)$/,'');
+    var rRange=frag.match(/([日天一二三四五六])(?:至|到|[-–—~～])(?:週|星期)?([日天一二三四五六])/);
+    if(rRange){
+      var rd1=DAY_CHAR[rRange[1]],rd2=DAY_CHAR[rRange[2]],rc=rd1,rg=0;
+      while(rg++<8){sched[rc]=[];if(rc===rd2)break;rc=(rc+1)%7}
+    }else{
+      var rChars=frag.match(/[日天一二三四五六]/g)||[];
+      rChars.forEach(function(ch){sched[DAY_CHAR[ch]]=[]});
+    }
+  }
   if(!anyParsed){for(var b=0;b<7;b++)sched[b].push([540,1260])}
   return _hoursCache[key]=sched;
 }
@@ -2784,15 +2827,25 @@ function fmtClock(min){
 function getOpenInfo(p,day,min,stay){
   var sched=parseOpeningHours(p.hours);
   var ivs=sched[day]||[];
-  var req=Math.min(stay||40,35);
+  var stDur=(typeof stay==='number'&&stay>0)?stay:getStayDuration(p);
+  var dep=min+stDur;
+  var todayHours=ivs.length?ivs.map(function(iv){return (iv[0]===0&&iv[1]>=1440)?'24小時開放':(fmtClock(iv[0])+'–'+fmtClock(iv[1]))}).join('、'):'今日公休';
   for(var i=0;i<ivs.length;i++){
     var s=ivs[i][0],e=ivs[i][1];
-    if(min>=s&&min+req<=e){
+    if(min>=s&&min<e){
       var label=(s===0&&e>=1440)?'24小時開放':(fmtClock(s)+'–'+fmtClock(e));
-      return {open:true,label:label,close:e};
+      var remain=e-min;
+      var over=dep-e;
+      if(over<=0){
+        return {open:true,fits:true,status:'ok',label:label,close:e,depart:dep,overMin:0,remainMin:remain,maxFitStay:Math.floor(remain/5)*5,todayHours:todayHours};
+      }
+      return {open:true,fits:false,status:'overtime',label:label,close:e,depart:dep,overMin:Math.ceil(over),remainMin:Math.floor(remain),maxFitStay:Math.floor(remain/5)*5,todayHours:todayHours};
     }
   }
-  return {open:false,label:'',close:0};
+  var st='closed';
+  if(!ivs.length)st='rest';
+  else if(min<ivs[0][0])st='early';
+  return {open:false,fits:false,status:st,label:todayHours,close:0,depart:dep,overMin:0,remainMin:0,maxFitStay:0,todayHours:todayHours};
 }
 function placeHasCat(p,cat){
   return p.c===cat||(p.cats&&p.cats.indexOf(cat)>=0);
@@ -2995,7 +3048,7 @@ function roleLabelForPlace(p,arrMin){
 }
 function recalcTimeline(plan){
   if(!plan||!plan.stops)return plan;
-  var cur=plan.startMin,prev=null,openHits=0,totalWalkMin=0,totalWalkM=0;
+  var cur=plan.startMin,prev=null,openHits=0,fitHits=0,conflictCount=0,totalWalkMin=0,totalWalkM=0;
   plan.stops.forEach(function(st,idx){
     var pl=PMAP[st.placeId];
     var m=(idx===0||!prev||!pl)?0:getWalkMeters(prev,pl);
@@ -3005,20 +3058,24 @@ function recalcTimeline(plan){
     st.time=cur;
     st.stay=(st.customStay&&st.customStay>0)?st.customStay:getStayDuration(pl);
     st.role=roleLabelForPlace(pl,st.time);
-    st.openInfo=pl?getOpenInfo(pl,plan.day,st.time,st.stay):{open:true,label:'',close:0};
+    st.openInfo=pl?getOpenInfo(pl,plan.day,st.time,st.stay):{open:true,fits:true,status:'ok',label:'',close:0,depart:cur+st.stay,overMin:0,remainMin:999,maxFitStay:180,todayHours:''};
     if(st.openInfo.open)openHits++;
+    if(st.openInfo.fits)fitHits++;
+    else conflictCount++;
     cur+=st.stay;
     prev=pl;
   });
   plan.openHits=openHits;
+  plan.fitHits=fitHits;
+  plan.conflictCount=conflictCount;
   plan.totalWalkMin=totalWalkMin;
   plan.totalWalkM=Math.round(totalWalkM);
   plan.endMin=cur;
   return plan;
 }
-/* 一鍵順路排序：兼顧「各站抵達時有營業」與「最短步行不繞路」 */
+/* 一鍵順路排序：兼顧「各站完整符合營業時間不超時」與「最短步行不繞路」 */
 function evalOrderScore(stops,day,startMin){
-  var cur=startMin,prev=null,openHits=0,meters=0,walkMins=0;
+  var cur=startMin,prev=null,fitHits=0,openHits=0,meters=0,walkMins=0;
   for(var i=0;i<stops.length;i++){
     var pl=PMAP[stops[i].placeId];
     if(i>0&&prev&&pl){
@@ -3027,10 +3084,12 @@ function evalOrderScore(stops,day,startMin){
       meters+=m;walkMins+=w;cur+=w;
     }
     var stMin=(stops[i].customStay&&stops[i].customStay>0)?stops[i].customStay:getStayDuration(pl);
-    if(!pl||getOpenInfo(pl,day,cur,stMin).open)openHits++;
+    var oi=pl?getOpenInfo(pl,day,cur,stMin):{open:true,fits:true};
+    if(oi.fits)fitHits++;
+    if(oi.open)openHits++;
     cur+=stMin;prev=pl;
   }
-  return {openHits:openHits,meters:meters,walkMins:walkMins};
+  return {fitHits:fitHits,openHits:openHits,meters:meters,walkMins:walkMins};
 }
 function optimizeRouteOrder(plan){
   if(!plan||!plan.stops||plan.stops.length<3)return {changed:false};
@@ -3038,6 +3097,7 @@ function optimizeRouteOrder(plan){
   var before=evalOrderScore(orig,plan.day,plan.startMin);
   var bestOrder=orig,bestScore=before;
   function better(sc,ref){
+    if(sc.fitHits!==ref.fitHits)return sc.fitHits>ref.fitHits;
     if(sc.openHits!==ref.openHits)return sc.openHits>ref.openHits;
     return sc.meters<ref.meters-1;
   }
@@ -3083,12 +3143,12 @@ function optimizeRouteOrder(plan){
   var savedM=Math.round(before.meters-bestScore.meters);
   var savedMin=before.walkMins-bestScore.walkMins;
   var sameOrder=bestOrder.every(function(st,idx){return st.placeId===orig[idx].placeId});
-  if(sameOrder||(bestScore.openHits<=before.openHits&&savedM<25)){
+  if(sameOrder||(bestScore.fitHits<=before.fitHits&&bestScore.openHits<=before.openHits&&savedM<25)){
     return {changed:false};
   }
   plan.stops=bestOrder;
   recalcTimeline(plan);
-  return {changed:true,savedM:Math.max(0,savedM),savedMin:Math.max(0,savedMin),openGain:bestScore.openHits-before.openHits};
+  return {changed:true,savedM:Math.max(0,savedM),savedMin:Math.max(0,savedMin),openGain:(bestScore.fitHits-before.fitHits)+(bestScore.openHits-before.openHits)};
 }
 
 var plState=(function(){
@@ -3128,18 +3188,25 @@ function pickBestForSlot(slot,day,curMin,used,prevPlace){
   var cands=PLACES.filter(function(p){
     if(p.c==='station'||used[p.id])return false;
     if(!matchPool(p,slot.pool))return false;
-    return getOpenInfo(p,day,curMin,getStayDuration(p)).open;
+    return getOpenInfo(p,day,curMin,getStayDuration(p)).fits;
   });
   if(!cands.length){
     var isSpot=slot.pool.indexOf('spot')===0;
     cands=PLACES.filter(function(p){
       if(p.c==='station'||used[p.id])return false;
       if(isSpot?(p.c!=='spot'):(p.c==='spot'))return false;
-      return getOpenInfo(p,day,curMin,getStayDuration(p)).open;
+      return getOpenInfo(p,day,curMin,getStayDuration(p)).fits;
     });
   }
   if(!cands.length){
-    cands=PLACES.filter(function(p){return p.c!=='station'&&!used[p.id]&&getOpenInfo(p,day,curMin,25).open});
+    cands=PLACES.filter(function(p){return p.c!=='station'&&!used[p.id]&&getOpenInfo(p,day,curMin,getStayDuration(p)).fits});
+  }
+  if(!cands.length){
+    cands=PLACES.filter(function(p){
+      if(p.c==='station'||used[p.id])return false;
+      var oi=getOpenInfo(p,day,curMin,25);
+      return oi.open&&oi.remainMin>=25;
+    });
   }
   if(!cands.length)return null;
   var pref=slot.prefer||[];
@@ -3197,14 +3264,15 @@ function rankTemplates(day,startMin,dur,who,vibe){
     else if(tpl.vibe==='mix')sc+=8;
     if(who==='mix'||tpl.who.indexOf(who)>=0)sc+=18;
     var built=buildPlanFromTemplate(tpl,day,startMin);
-    var ratio=tpl.slots.length?(built.openHits/tpl.slots.length):0;
-    sc+=Math.round(ratio*24);
+    var ratio=tpl.slots.length?((built.fitHits||0)/tpl.slots.length):0;
+    sc+=Math.round(ratio*28);
+    if(built.conflictCount>0)sc-=built.conflictCount*14;
     return {tpl:tpl,sc:sc,built:built};
   });
   arr.sort(function(a,b){return b.sc-a.sc||a.tpl.id-b.tpl.id});
   return arr;
 }
-/* 換一家：同時列出有營業的「美食/餐廳/咖啡」與「景點」，依目前站點類型決定優先順序 */
+/* 換一家：同時列出有營業且停留時間不超時的「美食/餐廳/咖啡」與「景點」，依目前站點類型決定優先順序 */
 function getOpenAlternatives(stop,plan){
   var used={};
   plan.stops.forEach(function(st){if(st.placeId!==stop.placeId)used[st.placeId]=true});
@@ -3215,7 +3283,7 @@ function getOpenAlternatives(stop,plan){
     if(p.c==='station'||p.id===stop.placeId||used[p.id])return;
     var stMin=getStayDuration(p);
     var oi=getOpenInfo(p,plan.day,stop.time,stMin);
-    if(!oi.open)return;
+    if(!oi.fits)return;
     var item={p:p,oi:oi,stay:stMin,exact:matchPool(p,stop.pool),isRest:placeHasCat(p,'restaurant')};
     if(p.c==='spot'){spots.push(item)}else{foods.push(item)}
   });
@@ -3257,7 +3325,7 @@ function getAddCandidates(plan,insertAt){
     var arr=baseTime+walk;
     var stMin=getStayDuration(p);
     var oi=getOpenInfo(p,plan.day,arr,stMin);
-    if(!oi.open)return;
+    if(!oi.fits)return;
     var item={p:p,oi:oi,stay:stMin,walk:walk,arr:arr};
     if(p.c==='spot'){spots.push(item)}else{foods.push(item)}
   });
@@ -3348,7 +3416,7 @@ var pendingSharedPlan=(function(){
           var seg=tk.split(':');
           ids.push(seg[0]);
           var sv=seg[1]?parseInt(seg[1],10):0;
-          stays.push((!isNaN(sv)&&sv>=15&&sv<=180)?sv:0);
+          stays.push((!isNaN(sv)&&sv>=10&&sv<=180)?sv:0);
         });
         if(!isNaN(d)&&d>=0&&d<=6&&!isNaN(sm)&&ids.length){
           return {source:'url',day:d,startMin:Math.max(360,Math.min(1320,sm)),tplId:isNaN(tid)?1:tid,ids:ids,stays:stays,scrolled:false};
@@ -3693,21 +3761,64 @@ function renderPlanner(){
     var isOpenStay=plState.stayEditIdx===idx;
     var stayPanel='';
     if(isOpenStay){
-      var presets=[20,40,60,90,120];
+      var wheelOpts='';
+      for(var wm=10;wm<=180;wm+=5){
+        var woi=getOpenInfo(pl,p.day,s.time,wm);
+        var wCls='stay-wheel-opt'+(wm===s.stay?' is-cur':'')+(!woi.fits?' is-over':'');
+        var wTag=(wm===defStay)?'<small>建議</small>':(!woi.fits&&woi.status==='overtime'?'<small>超時</small>':'');
+        wheelOpts+='<button type="button" class="'+wCls+'" data-wheel-val="'+wm+'" data-wheel-idx="'+idx+'">'+wm+' 分'+wTag+'</button>';
+      }
+      var curLiveTxt=s.openInfo.fits?('離開 '+fmtClock(s.time+s.stay)):(s.openInfo.status==='overtime'?('⚠ 超出營業 '+s.openInfo.overMin+' 分'):'⚠ 抵達未營業');
       stayPanel='<div class="stay-editor">'
         +'<div class="stay-ed-top">'
-          +'<span class="stay-ed-info">調整停留時間<small>建議 '+defStay+' 分</small></span>'
-          +'<div class="stay-stepper">'
-            +'<button type="button" class="stay-step-btn" data-stay-delta="-15" data-stay-idx="'+idx+'" aria-label="減少 15 分鐘">−</button>'
-            +'<span class="stay-val">'+s.stay+' 分</span>'
-            +'<button type="button" class="stay-step-btn" data-stay-delta="15" data-stay-idx="'+idx+'" aria-label="增加 15 分鐘">＋</button>'
+          +'<span class="stay-ed-info">滑動調整停留時間<small>建議 '+defStay+' 分</small></span>'
+          +'<span class="stay-ed-live'+(s.openInfo.fits?'':' is-warn')+'" id="stay-live-'+idx+'">'+curLiveTxt+'</span>'
+        +'</div>'
+        +'<div class="stay-wheel-wrap">'
+          +'<div class="stay-wheel-box">'
+            +'<div class="stay-wheel-band" aria-hidden="true"></div>'
+            +'<div class="stay-wheel" data-wheel-idx="'+idx+'" data-picked="'+s.stay+'" role="listbox" aria-label="停留分鐘數（每 5 分鐘一階）">'
+              +'<div class="stay-wheel-pad" aria-hidden="true"></div>'
+              +wheelOpts
+              +'<div class="stay-wheel-pad" aria-hidden="true"></div>'
+            +'</div>'
+          +'</div>'
+          +'<div class="stay-wheel-nudge">'
+            +'<button type="button" class="stay-step-btn" data-wheel-step="-5" data-wheel-idx="'+idx+'" aria-label="減少 5 分鐘">▲</button>'
+            +'<button type="button" class="stay-step-btn" data-wheel-step="5" data-wheel-idx="'+idx+'" aria-label="增加 5 分鐘">▼</button>'
           +'</div>'
         +'</div>'
-        +'<div class="stay-presets">'
-          +presets.map(function(pv){return '<button type="button" class="stay-pre-btn'+(s.stay===pv?' is-on':'')+'" data-stay-set="'+pv+'" data-stay-idx="'+idx+'">'+pv+'分</button>'}).join('')
-          +(isCustomStay?'<button type="button" class="stay-reset-btn" data-stay-reset="'+idx+'">恢復建議</button>':'')
+        +'<div class="stay-ed-foot">'
+          +'<span class="stay-ed-hint">每 5 分鐘一階</span>'
+          +'<div class="stay-ed-acts">'
+            +(isCustomStay?'<button type="button" class="stay-reset-btn" data-stay-reset="'+idx+'">恢復建議</button>':'')
+            +'<button type="button" class="stay-apply-btn" data-wheel-apply="'+idx+'">套用</button>'
+          +'</div>'
         +'</div>'
       +'</div>';
+    }
+    var oi=s.openInfo||{open:true,fits:true,status:'ok',label:'',close:0,depart:s.time+s.stay,overMin:0,remainMin:999,maxFitStay:180,todayHours:''};
+    var isConflict=!oi.fits;
+    var openLineTxt=oi.fits?('● 營業 '+esc(oi.label)):(oi.status==='overtime'?('⚠ 營業 '+esc(oi.label)+'（超出 '+oi.overMin+' 分）'):('⚠ '+(oi.status==='rest'?'今日公休':(oi.status==='early'?'尚未開門':'抵達未營業'))));
+    var alertHtml='';
+    if(isConflict){
+      if(oi.status==='overtime'){
+        var fitBtn=(oi.maxFitStay>=10)?'<button type="button" class="it-fix-btn" data-stay-quick="'+idx+'" data-stay-val="'+oi.maxFitStay+'">縮短為 '+oi.maxFitStay+' 分</button>':'';
+        var swBtn=alts.total?'<button type="button" class="it-fix-btn is-ghost" data-toggle-swap="'+idx+'">⇄ 換一家</button>':'';
+        alertHtml='<div class="it-alert" role="alert">'
+          +'<b>⚠ 停留至 '+fmtClock(oi.depart)+' 將超出營業時間（'+fmtClock(oi.close)+' 打烊，超時 '+oi.overMin+' 分）</b>'
+          +'<span>請重新安排時間、縮短停留時間，或更換其他店家。</span>'
+          +((fitBtn||swBtn)?'<div class="it-alert-acts">'+fitBtn+swBtn+'</div>':'')
+          +'</div>';
+      }else{
+        var swBtn2=alts.total?'<button type="button" class="it-fix-btn is-ghost" data-toggle-swap="'+idx+'">⇄ 換一家</button>':'';
+        var reasonTxt=oi.status==='rest'?'此店今日公休':(oi.status==='early'?'預計 '+fmtClock(s.time)+' 抵達時尚未營業':'預計 '+fmtClock(s.time)+' 抵達時已打烊／休息中');
+        alertHtml='<div class="it-alert" role="alert">'
+          +'<b>⚠ '+reasonTxt+'（營業：'+esc(oi.todayHours)+'）</b>'
+          +'<span>請重新安排出發時間、調整前後順序，或更換其他營業中店家。</span>'
+          +(swBtn2?'<div class="it-alert-acts">'+swBtn2+'</div>':'')
+          +'</div>';
+      }
     }
     var nextStop=p.stops[idx+1];
     var insertAt=idx+1;
@@ -3721,28 +3832,28 @@ function renderPlanner(){
         +(isAddHere?buildAddBox(insertAt):'');
     }
     return '<li class="it-stop" data-idx="'+idx+'">'
-      +'<div class="it-card">'
+      +'<div class="it-card'+(isConflict?' is-conflict':'')+'">'
         +'<div class="it-card-top">'
           +'<div class="it-top-left">'
             +'<button type="button" class="it-drag" aria-label="按住上下拖曳調整 '+esc(pl.n)+' 順序" title="按住上下拖曳調整順序">⋮⋮</button>'
-            +'<span class="it-time">'+fmtClock(s.time)+'</span>'
-            +'<button type="button" class="it-stay-btn'+(isCustomStay?' is-custom':'')+'" data-toggle-stay="'+idx+'" aria-expanded="'+isOpenStay+'" title="點此自訂停留時間">停留 '+s.stay+' 分 ▾</button>'
-            +'<span class="it-role">'+esc(s.role)+'</span>'
+            +'<span class="it-time">'+fmtClock(s.time)+'<span class="it-dep">–'+fmtClock(s.time+s.stay)+'</span></span>'
+            +'<button type="button" class="it-stay-btn'+(isCustomStay?' is-custom':'')+'" data-toggle-stay="'+idx+'" aria-expanded="'+isOpenStay+'" title="點此上下滑動調整停留時間">停留 '+s.stay+' 分 ▾</button>'
           +'</div>'
           +(canRemove?'<button type="button" class="it-rm-btn" data-rm-idx="'+idx+'" aria-label="移除 '+esc(pl.n)+'" title="移除此站">✕</button>':'')
         +'</div>'
         +stayPanel
         +'<div class="it-card-main">'
           +'<div class="it-body">'
+            +'<span class="it-role">'+esc(s.role)+'</span>'
             +'<button type="button" class="it-name" data-pid="'+pl.id+'">'+esc(pl.n)+'</button>'
-            +'<span class="it-open'+(s.openInfo.open?'':' is-warn')+'">'+(s.openInfo.open?'● 營業 '+esc(s.openInfo.label):'⚠ 留意打烊（建議更換）')+'</span>'
-            +'<span class="it-note">'+esc(s.note)+'</span>'
+            +'<span class="it-open'+(isConflict?' is-warn':'')+'">'+openLineTxt+'</span>'
           +'</div>'
           +'<div class="it-side">'
             +'<button type="button" class="it-thumb" data-pid="'+pl.id+'" aria-label="查看 '+esc(pl.n)+' 介紹">'+thumbHtml(pl)+'</button>'
             +(alts.total?'<button type="button" class="it-swap-btn" data-toggle-swap="'+idx+'" aria-expanded="'+isOpenSwap+'" aria-label="更換 '+esc(pl.n)+'">'+(isOpenSwap?'收起 ▴':'⇄ 換')+'</button>':'')
           +'</div>'
         +'</div>'
+        +alertHtml
         +swapPanel
       +'</div>'
       +gapHtml
@@ -3762,6 +3873,7 @@ function renderPlanner(){
    +(p.stops.length>=3?'<button type="button" class="opt-route-btn" id="pl-opt-route" title="依地理位置與營業時間自動排最順路動線">'+optSvg+'<span>一鍵順路排序</span></button>':'')
    +'</div>';
 
+  var warnBannerHtml=(p.conflictCount>0)?('<div class="res-warn-banner" role="alert"><span aria-hidden="true">⚠️</span><span>行程中有 '+p.conflictCount+' 站超出或未符合營業時間，請微調停留時間、順序或更換店家。</span></div>'):'';
   var resHtml='<article class="pl-card pl-result" aria-labelledby="res-t">'
    +'<div class="res-topbar">'
      +'<div class="res-ctx"><span class="res-ctx-pill">'+DAY_NAMES[p.day]+' '+fmtClock(p.startMin)+'–'+fmtClock(p.endMin||p.startMin)+' · '+p.stops.length+' 站</span>'+(plState.customized?'<span class="res-ctx-mod">已客製微調</span>':'')+'</div>'
@@ -3772,6 +3884,7 @@ function renderPlanner(){
      +'<p class="fit">'+esc(p.tpl.fit)+'</p>'
      +'<div class="res-all-wrap"><button type="button" class="quiet-link" id="pl-toggle-all" style="padding:0">'+(plState.showAllTpls?'收合全部 24 種組合 ▴':'查看全部 '+PLAN_TEMPLATES.length+' 種行程組合 ▾')+'</button>'+drawerHtml+'</div>'
      +toolsBarHtml
+     +warnBannerHtml
    +'</div>'
    +'<ol class="it-list" id="it-list">'+stopsHtml+'</ol>'
    +endAddHtml
@@ -3824,37 +3937,89 @@ function renderPlanner(){
     generatePlan(parseInt(b.getAttribute('data-picktpl'),10),true);
   })});
   $$('[data-pid]',box).forEach(function(b){b.addEventListener('click',function(){openPlace(b.getAttribute('data-pid'),b)})});
-  $$('[data-toggle-stay]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-toggle-stay'),10);
-    plState.swapIdx=-1;plState.addAtIdx=-1;
-    plState.stayEditIdx=(plState.stayEditIdx===idx)?-1:idx;
-    renderPlanner();
-  })});
-  function applyCustomStay(idx,mins){
+  function applyCustomStay(idx,mins,closeEditor){
     var st=plState.plan&&plState.plan.stops[idx];
     if(!st)return;
-    var clamped=Math.max(15,Math.min(180,Math.round(mins)));
+    var clamped=Math.max(10,Math.min(180,Math.round(mins/5)*5));
     var defStay=getStayDuration(PMAP[st.placeId]);
     st.customStay=(clamped===defStay)?0:clamped;
     plState.customized=true;
+    if(closeEditor)plState.stayEditIdx=-1;
     recalcTimeline(plState.plan);
     renderPlanner();
   }
-  $$('[data-stay-delta]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-stay-idx'),10);
-    var delta=parseInt(b.getAttribute('data-stay-delta'),10);
-    var st=plState.plan.stops[idx];
-    if(st)applyCustomStay(idx,st.stay+delta);
+  $$('[data-toggle-stay]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-toggle-stay'),10);
+    if(plState.stayEditIdx===idx){
+      var w=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
+      var picked=w?parseInt(w.getAttribute('data-picked'),10):NaN;
+      var curSt=plState.plan&&plState.plan.stops[idx];
+      if(!isNaN(picked)&&curSt&&picked!==curSt.stay){applyCustomStay(idx,picked,true);return}
+      plState.stayEditIdx=-1;renderPlanner();return;
+    }
+    plState.swapIdx=-1;plState.addAtIdx=-1;
+    plState.stayEditIdx=idx;
+    renderPlanner();
   })});
-  $$('[data-stay-set]',box).forEach(function(b){b.addEventListener('click',function(){
-    var idx=parseInt(b.getAttribute('data-stay-idx'),10);
-    var val=parseInt(b.getAttribute('data-stay-set'),10);
-    applyCustomStay(idx,val);
+  $$('.stay-wheel',box).forEach(function(wheel){
+    var idx=parseInt(wheel.getAttribute('data-wheel-idx'),10);
+    var st=plState.plan&&plState.plan.stops[idx];
+    var pl=st&&PMAP[st.placeId];
+    if(!st||!pl)return;
+    var ITEM_H=42,MIN_V=10,MAX_V=180,STEP=5,COUNT=(MAX_V-MIN_V)/STEP+1;
+    var initSlot=Math.max(0,Math.min(COUNT-1,Math.round((st.stay-MIN_V)/STEP)));
+    wheel.scrollTop=initSlot*ITEM_H;
+    var raf=0;
+    function syncWheelUI(){
+      raf=0;
+      var slot=Math.max(0,Math.min(COUNT-1,Math.round(wheel.scrollTop/ITEM_H)));
+      var val=MIN_V+slot*STEP;
+      wheel.setAttribute('data-picked',String(val));
+      $$('.stay-wheel-opt',wheel).forEach(function(opt,oi2){opt.classList.toggle('is-cur',oi2===slot)});
+      var liveEl=$('#stay-live-'+idx,box);
+      if(liveEl){
+        var oi=getOpenInfo(pl,plState.plan.day,st.time,val);
+        liveEl.classList.toggle('is-warn',!oi.fits);
+        liveEl.textContent=oi.fits?('離開 '+fmtClock(st.time+val)):(oi.status==='overtime'?('⚠ 超出營業 '+oi.overMin+' 分'):'⚠ 抵達未營業');
+      }
+    }
+    wheel.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(syncWheelUI)},{passive:true});
+    $$('.stay-wheel-opt',wheel).forEach(function(opt,oi2){
+      opt.addEventListener('click',function(){
+        var curSlot=Math.max(0,Math.min(COUNT-1,Math.round(wheel.scrollTop/ITEM_H)));
+        var val=parseInt(opt.getAttribute('data-wheel-val'),10);
+        if(curSlot===oi2){applyCustomStay(idx,val,true);toast('已更新停留 '+val+' 分鐘');return}
+        wheel.scrollTo({top:oi2*ITEM_H,behavior:reduce?'auto':'smooth'});
+      });
+    });
+  });
+  $$('[data-wheel-step]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-wheel-idx'),10);
+    var delta=parseInt(b.getAttribute('data-wheel-step'),10);
+    var wheel=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
+    if(!wheel)return;
+    var curVal=parseInt(wheel.getAttribute('data-picked'),10)||45;
+    var nextVal=Math.max(10,Math.min(180,curVal+delta));
+    var slot=Math.round((nextVal-10)/5);
+    wheel.scrollTo({top:slot*42,behavior:reduce?'auto':'smooth'});
+  })});
+  $$('[data-wheel-apply]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-wheel-apply'),10);
+    var wheel=$('.stay-wheel[data-wheel-idx="'+idx+'"]',box);
+    var val=wheel?parseInt(wheel.getAttribute('data-picked'),10):45;
+    applyCustomStay(idx,val,true);
+    toast('已更新停留 '+val+' 分鐘，後續時間已重算');
+  })});
+  $$('[data-stay-quick]',box).forEach(function(b){b.addEventListener('click',function(){
+    var idx=parseInt(b.getAttribute('data-stay-quick'),10);
+    var val=parseInt(b.getAttribute('data-stay-val'),10);
+    applyCustomStay(idx,val,true);
+    toast('已調整為停留 '+val+' 分鐘，剛好在打烊前結束！');
   })});
   $$('[data-stay-reset]',box).forEach(function(b){b.addEventListener('click',function(){
     var idx=parseInt(b.getAttribute('data-stay-reset'),10);
     var st=plState.plan.stops[idx];
-    if(st){applyCustomStay(idx,getStayDuration(PMAP[st.placeId]));toast('已恢復建議停留時間')}
+    if(st){applyCustomStay(idx,getStayDuration(PMAP[st.placeId]),true);toast('已恢復建議停留時間')}
   })});
   $$('[data-toggle-swap]',box).forEach(function(b){b.addEventListener('click',function(){
     var idx=parseInt(b.getAttribute('data-toggle-swap'),10);
