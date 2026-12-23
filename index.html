@@ -232,21 +232,37 @@ h1 span{display:block}
 .hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-copy>*:nth-child(2){animation-delay:.06s}.hero-copy>*:nth-child(3){animation-delay:.12s}.hero-copy>*:nth-child(4){animation-delay:.18s}
 
-.dual{margin-top:1.4rem;display:grid;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden}
-@media(min-width:768px){.dual{margin-top:clamp(2rem,5vw,3.2rem)}}
-.dual-tabs{display:grid;grid-template-columns:1fr 1fr}
-.dual-tabs button{display:grid;gap:.1rem;text-align:left;border:0;padding:.8rem .95rem;min-height:60px;font-weight:700;font-size:.95rem;background:var(--paper);color:var(--ink);transition:background-color .25s,color .25s}
-.dual-tabs button small{font-weight:400;font-size:.76rem;opacity:.85}
-.dual-tabs button[data-time="am"][aria-selected="true"]{background:var(--sun);color:var(--ink)}
-.dual-tabs button[data-time="pm"][aria-selected="true"]{background:var(--deep);color:var(--on-deep)}
-.dual-tabs button[aria-selected="false"]:hover{background:var(--cream)}
-.dual-panel{padding:1.1rem 1rem;display:grid;gap:.75rem;transition:background-color .25s,color .25s;font-size:.93rem}
-.dual-panel[data-time="am"]{background:var(--sun);color:var(--ink)}
-.dual-panel[data-time="pm"]{background:var(--deep);color:var(--on-deep)}
-.dual-panel ul{display:grid;gap:.35rem}
-.dual-panel li{display:flex;gap:.55rem;align-items:baseline}
-.dual-panel li::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:currentColor;flex:none;transform:translateY(-.1rem)}
-@media(min-width:760px){.dual-panel{grid-template-columns:1fr 1.2fr;align-items:center;padding:1.5rem 1.8rem;font-size:1rem}}
+/* 3D Papercraft Hero Video Embed Card */
+.hero-video{
+  margin-top:1.4rem;
+  padding:.55rem;
+  border-radius:20px;
+  background:var(--p-paper-hi,#fffdf6);
+  border:1px solid rgba(13,59,102,.12);
+  box-shadow:var(--p-edge,inset 0 1px 0 #fff),0 4px 0 rgba(226,212,170,.75),var(--p-sh-md,0 14px 32px rgba(13,59,102,.14));
+  overflow:hidden;
+}
+@media(min-width:768px){.hero-video{margin-top:clamp(1.8rem,4.2vw,2.8rem);padding:.7rem;border-radius:24px}}
+.hero-video iframe{
+  display:block;
+  width:100%;
+  height:clamp(380px,52dvh,430px);
+  border:0;
+  border-radius:14px;
+  background:#0D3B66;
+}
+@media(min-width:768px){.hero-video iframe{height:600px;border-radius:16px}}
+.hero-video-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.5rem .35rem .15rem;
+  font-size:.78rem;color:var(--muted);
+}
+.hero-video-foot span{font-weight:700;color:var(--deep)}
+.hero-video-link{
+  font:700 .78rem var(--font-body);color:var(--hot-text);text-decoration:none;
+  display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap;
+}
+.hero-video-link:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* explorer: zones + map + panel in one section */
 .z-temple{--zc:var(--sun);--zfg:var(--ink)}
@@ -1649,20 +1665,24 @@ symbol.art .a-brick{stroke:rgba(255,253,245,.65);stroke-width:1.1}
     </div>
   </div>
   <div class="wrap">
-    <div class="dual">
-      <div class="dual-tabs" role="tablist" aria-label="早市與夜市預覽">
-        <button type="button" role="tab" id="tab-am" data-time="am" aria-selected="true" aria-controls="panel-time">早市文化<small>清晨 · 在地人的一天</small></button>
-        <button type="button" role="tab" id="tab-pm" data-time="pm" aria-selected="false" aria-controls="panel-time" tabindex="-1">夜市美食<small>傍晚 · 燈亮起的小吃街</small></button>
+    <div class="hero-video" id="hero-video">
+      <iframe
+        src="https://klfishmen.github.io/dalongdong-walk/templates/dalongdong-walk/?embed"
+        title="大龍峒智慧漫遊介紹影片"
+        width="100%"
+        height="600"
+        style="border:0; border-radius:14px;"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+      <div class="hero-video-foot">
+        <span>🎬 大龍峒慢走導覽影片</span>
+        <a class="hero-video-link" href="https://klfishmen.github.io/dalongdong-walk/" target="_blank" rel="noopener">新視窗全螢幕觀看 ↗</a>
       </div>
-      <div class="dual-panel" id="panel-time" role="tabpanel" aria-labelledby="tab-am" data-time="am"></div>
     </div>
   </div>
 </section>
-
-<div class="ribbons" aria-hidden="true">
-  <div class="ribbon r1"><div class="rt" data-words="大龍峒智慧漫遊|保安宮|孔廟|44坎|大龍市場|大龍夜市"></div></div>
-  <div class="ribbon r2"><div class="rt" data-words="圓山站走路就到|清晨鹹粥|白天古蹟|夜晚豆花冰|半日剛剛好"></div></div>
-</div>
 
 <div class="paper-wave" aria-hidden="true" style="background:var(--paper)">
   <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><defs><filter id="pw1" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="-3" stdDeviation="4" flood-color="#0D3B66" flood-opacity="0.13"/></filter></defs>
@@ -2161,25 +2181,6 @@ function copyText(txt){
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('已複製行程')},fallback)}else fallback();
 }
-
-/* ---------- hero dual-time ---------- */
-var DUAL={
- am:{t:'早市文化',s:'清晨的大龍市場，是在地人的一天開場。',i:['紅燒肉鹹粥與手工米苔目','大龍街現桿炸蛋餅','孔廟與保安宮的清晨安靜時光']},
- pm:{t:'夜市美食',s:'傍晚之後，小吃街的燈一盞盞亮起。',i:['傳統豆花與黑糖刨冰','邊走邊吃的大龍夜市小吃','保安宮夜間點燈散步']}
-};
-function setTime(k){
-  var d=DUAL[k],p=$('#panel-time');
-  p.setAttribute('data-time',k);p.setAttribute('aria-labelledby','tab-'+k);
-  p.innerHTML='<div><h3>'+esc(d.t)+'</h3><p>'+esc(d.s)+'</p></div><ul>'+d.i.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
-  $$('.dual-tabs [role="tab"]').forEach(function(b){var on=b.getAttribute('data-time')===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
-}
-$$('.dual-tabs [role="tab"]').forEach(function(b){
-  b.addEventListener('click',function(){setTime(b.getAttribute('data-time'))});
-  b.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var k=b.getAttribute('data-time')==='am'?'pm':'am';setTime(k);$('#tab-'+k).focus()}
-  });
-});
-setTime('am');
 
 /* ---------- explorer: draggable illustrated map ---------- */
 var ZORDER=['baoan','kan','mkt','night'];
