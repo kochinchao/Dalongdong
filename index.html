@@ -1389,52 +1389,71 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
 .it-time{font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:.01em}
 
 /* Tabular Numerals for Crisp Time, Duration & Counter Alignment */
-.it-time,.it-stay-btn,.stay-pop-opt,.aud-time,.aud-speed-badge,.aud-tick,.rate,.ph-count,.about-stat b,.about-era,.spot-fest-when,.tpl-item small,.r-n,.hist .yr{font-variant-numeric:tabular-nums}
+.it-time,.it-stay-btn,.stay-pop-opt,.aud-times,.aud-seg-btn,.rate,.ph-count,.about-stat b,.about-era,.spot-fest-when,.tpl-item small,.r-n,.hist .yr{font-variant-numeric:tabular-nums}
 
-/* Spot Audio Guide Tactile Speed Slider (拉桿) & Scrubbable Track */
-.aud-speed-badge{
-  display:inline-flex;align-items:center;gap:.2rem;
-  padding:.14rem .58rem;border-radius:999px;
-  border:1px solid rgba(13,59,102,.14);background:var(--p-paper-hi);color:var(--deep);
-  font:700 var(--t-caption)/1.25 var(--font-body);white-space:nowrap;
-  box-shadow:var(--p-edge),0 1px 3px rgba(13,59,102,.07);
+/* Museum-Grade Papercraft Spot Audio Guide Player */
+.spot-aud{padding:.85rem .95rem .75rem;gap:.65rem}
+.aud-head{display:flex;align-items:center;gap:.72rem;min-width:0}
+.aud-play-btn{
+  flex:none;width:44px;height:44px;border-radius:50%;padding:0;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 90%,#1c568c),var(--deep));
+  border:1px solid rgba(13,59,102,.35);color:var(--on-deep);
+  box-shadow:var(--p-edge-dark),0 3px 0 #072340,0 6px 14px rgba(13,59,102,.22);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .14s ease,background-color .16s ease,box-shadow .16s ease;
 }
-.aud-speed-badge.is-fast{background:color-mix(in srgb,var(--sun) 45%,var(--p-paper-hi));border-color:var(--amber);color:var(--ink)}
-.aud-slider-box{
-  display:grid;gap:.35rem;
-  padding:.55rem .72rem .48rem;border-radius:12px;
-  background:rgba(255,253,245,.78);border:1px solid rgba(13,59,102,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+.aud-play-btn:hover{transform:translateY(-1px);background:linear-gradient(180deg,#d8482b,var(--hot-text));border-color:var(--hot-text);box-shadow:var(--p-edge-dark),0 3px 0 #8f2511,0 8px 16px rgba(194,58,31,.25)}
+.aud-play-btn:active{transform:scale(.95)}
+.aud-play-btn svg{width:18px;height:18px;fill:currentColor;display:block}
+.aud-play-btn .ic-play{margin-left:2px}
+.aud-play-btn .ic-pause{display:none}
+.spot-aud.is-playing .aud-play-btn{background:linear-gradient(180deg,#f06444,var(--hot));border-color:var(--hot-text);color:#fff;box-shadow:var(--p-edge-dark),0 3px 0 #9f2912,0 0 0 4px rgba(249,87,56,.18)}
+.spot-aud.is-playing .aud-play-btn .ic-play{display:none}
+.spot-aud.is-playing .aud-play-btn .ic-pause{display:block}
+.aud-meta{flex:1;min-width:0;display:grid;gap:.08rem}
+.aud-meta b{font:700 var(--t-sub)/1.25 var(--font-body);color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aud-meta small{font:500 var(--t-caption)/1.3 var(--font-body);color:var(--muted)}
+.aud-seg{
+  flex:none;display:inline-flex;align-items:center;gap:2px;padding:3px;
+  border-radius:999px;background:rgba(13,59,102,.08);
+  border:1px solid rgba(13,59,102,.08);
 }
-.aud-slider-row{display:flex;align-items:center;gap:.65rem}
-.aud-slider-lbl{flex:none;font:700 var(--t-caption)/1.2 var(--font-body);color:var(--muted);white-space:nowrap}
-.aud-range{
-  -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;outline:none;cursor:pointer;margin:0;
-  background:linear-gradient(to right,var(--deep) 0%,var(--deep) var(--pct,43.75%),rgba(13,59,102,.16) var(--pct,43.75%),rgba(13,59,102,.16) 100%);
+.aud-seg-btn{
+  border:0;background:transparent;color:var(--muted);
+  min-width:34px;min-height:26px;padding:.12rem .42rem;border-radius:999px;
+  font:700 .72rem/1 var(--font-body);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s,color .15s,box-shadow .15s;
+}
+.aud-seg-btn:hover{color:var(--deep)}
+.aud-seg-btn[aria-pressed="true"]{
+  background:var(--p-paper-hi);color:var(--deep);
+  box-shadow:0 1px 4px rgba(13,59,102,.16),inset 0 1px 0 #fff;
+}
+.aud-prog-wrap{display:grid;gap:.24rem;padding-top:.05rem}
+.aud-seek{
+  -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:999px;outline:none;cursor:pointer;margin:0;
+  background:linear-gradient(to right,var(--deep) 0%,var(--deep) var(--pct,0%),rgba(13,59,102,.16) var(--pct,0%),rgba(13,59,102,.16) 100%);
   touch-action:pan-y;
 }
-.aud-range::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+.spot-aud.is-playing .aud-seek{
+  background:linear-gradient(to right,var(--hot) 0%,var(--hot) var(--pct,0%),rgba(13,59,102,.16) var(--pct,0%),rgba(13,59,102,.16) 100%);
+}
+.aud-seek::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
   background:var(--p-paper-hi);border:2.5px solid var(--deep);
-  box-shadow:0 2px 6px rgba(13,59,102,.24),inset 0 1px 0 #fff;
-  cursor:grab;transition:transform .14s ease,border-color .14s ease,background-color .14s ease;
+  box-shadow:0 1px 4px rgba(13,59,102,.25);cursor:grab;
+  transition:transform .14s ease,border-color .14s ease;
 }
-.aud-range::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.12);border-color:var(--hot);background:var(--sun)}
-.aud-range::-moz-range-thumb{
-  width:22px;height:22px;border-radius:50%;box-sizing:border-box;
+.spot-aud.is-playing .aud-seek::-webkit-slider-thumb{border-color:var(--hot)}
+.aud-seek::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.22)}
+.aud-seek::-moz-range-thumb{
+  width:15px;height:15px;border-radius:50%;box-sizing:border-box;
   background:var(--p-paper-hi);border:2.5px solid var(--deep);
-  box-shadow:0 2px 6px rgba(13,59,102,.24);cursor:grab;
+  box-shadow:0 1px 4px rgba(13,59,102,.25);cursor:grab;
 }
-.aud-ticks{display:flex;justify-content:space-between;align-items:center;padding-left:2.35rem;gap:.15rem}
-.aud-tick{
-  background:none;border:0;padding:.12rem .26rem;border-radius:6px;
-  font:600 .68rem/1.2 var(--font-body);color:var(--muted);cursor:pointer;
-  transition:color .14s,background-color .14s;
-}
-.aud-tick:hover{color:var(--deep);background:var(--cream)}
-.aud-tick.is-on{color:var(--hot-text);font-weight:700;background:color-mix(in srgb,var(--sun) 42%,transparent)}
-.aud-track{cursor:pointer;height:7px;position:relative}
-.aud-track i{border-radius:999px}
+.aud-times{display:flex;align-items:center;justify-content:space-between;font:600 .72rem/1.2 var(--font-body);color:var(--muted)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2808,17 +2827,25 @@ function openPlace(id,opener){
 
   var catTags=(p.catLabels&&p.catLabels.length?p.catLabels:[p.catLabel||CATS[p.c].label])
     .map(function(lb){return '<span class="tag">'+esc(lb)+'</span>'}).join('');
-  var audPct=Math.max(0,Math.min(100,((spotAudioRate-0.8)/0.8)*100)).toFixed(1)+'%';
-  var audTicks=[0.8,1.0,1.2,1.4,1.6].map(function(v){
-    return '<button type="button" class="aud-tick'+(Math.abs(spotAudioRate-v)<0.03?' is-on':'')+'" data-rate="'+v+'">'+v.toFixed(1)+'x</button>';
+  var audSegBtns=SPOT_AUD_RATES.map(function(v){
+    var lbl=(v===1?'1x':v.toFixed(1)+'x');
+    return '<button type="button" class="aud-seg-btn" data-rate="'+v+'" aria-pressed="'+(spotAudioRate===v?'true':'false')+'">'+lbl+'</button>';
   }).join('');
-  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'"><div class="spot-aud-top"><span class="spot-aud-title">🎧 景點 1 分鐘語音導覽</span><span class="aud-speed-badge'+(spotAudioRate>1.01?' is-fast':'')+'" id="spot-speed-val">語速 '+fmtRate(spotAudioRate)+'</span></div>'
-    +'<div class="spot-aud-row"><button type="button" class="btn btn--ghost speak" id="spot-speak" aria-pressed="false">▶ 播放語音導覽</button>'
-    +'<div class="aud-prog"><span class="aud-track" id="aud-track" title="點擊調整播放進度"><i></i></span><span class="aud-time">0:00</span></div></div>'
-    +'<div class="aud-slider-box"><div class="aud-slider-row"><label class="aud-slider-lbl" for="spot-speed-slider">語速</label>'
-    +'<input type="range" class="aud-range" id="spot-speed-slider" min="0.8" max="1.6" step="0.05" value="'+spotAudioRate.toFixed(2)+'" style="--pct:'+audPct+'" aria-label="調整語音導覽語速"></div>'
-    +'<div class="aud-ticks">'+audTicks+'</div></div>'
-    +(p.audioText?'<details><summary>展開導覽文字稿 ▾</summary><p>'+esc(p.audioText)+'</p></details>':'')+'</div>'):'';
+  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'">'
+    +'<div class="aud-head">'
+      +'<button type="button" class="aud-play-btn" id="spot-speak" aria-pressed="false" aria-label="播放語音導覽">'
+        +'<svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>'
+        +'<svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.4"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.4"/></svg>'
+      +'</button>'
+      +'<div class="aud-meta"><b>景點語音導覽</b><small>1 分鐘在地小故事</small></div>'
+      +'<div class="aud-seg" role="group" aria-label="語速切換">'+audSegBtns+'</div>'
+    +'</div>'
+    +'<div class="aud-prog-wrap">'
+      +'<input type="range" class="aud-seek" id="aud-seek" min="0" max="1000" value="0" style="--pct:0%" aria-label="語音導覽播放進度">'
+      +'<div class="aud-times"><span id="aud-cur">0:00</span><span id="aud-rem">--:--</span></div>'
+    +'</div>'
+    +(p.audioText?'<details><summary>展開導覽文字稿 ▾</summary><p>'+esc(p.audioText)+'</p></details>':'')
+    +'</div>'):'';
   var festHtml=p.festival?('<div class="spot-fest"><div class="spot-fest-top"><span class="spot-fest-k">🏮 年度節慶盛事</span><span class="spot-fest-when">'+esc(p.festival.when)+'</span></div><b>'+esc(p.festival.name)+'</b><p>'+esc(p.festival.desc)+'</p></div>'):'';
   var html='<div class="car"><div class="car-track" id="car-track" tabindex="0" aria-label="照片輪播">'+slides(p)+'</div>'+carNav+'</div>'
    +'<div class="m-info"><div class="tags">'
@@ -4213,17 +4240,14 @@ function renderPlanner(){
 if(!tryRestoreSharedPlan(false))renderPlanner();
 
 /* ---------- spot embedded audio guide (inside detail modal) ---------- */
-var AUD_MIN_RATE=0.8,AUD_MAX_RATE=1.6;
-var spotAudioRate=1.15;
+var SPOT_AUD_RATES=[1,1.2,1.4];
+var spotAudioRate=1.2;
 try{
   var savedRate=parseFloat(localStorage.getItem('dld_aud_rate_v1'));
-  if(!isNaN(savedRate)&&savedRate>=AUD_MIN_RATE&&savedRate<=AUD_MAX_RATE){
-    spotAudioRate=Math.round(savedRate*20)/20;
-  }
+  if(SPOT_AUD_RATES.indexOf(savedRate)>-1)spotAudioRate=savedRate;
 }catch(e){}
-var spotPlayingId=null,spotAudio=new Audio();
-spotAudio.preload='none';
-function fmtRate(r){var v=Math.round(r*100)/100;return (Math.round(v*100)%10===0?v.toFixed(1):v.toFixed(2))+'x'}
+var spotLoadedId=null,spotPlayingId=null,spotAudio=new Audio();
+spotAudio.preload='metadata';
 function applySpotAudioRate(){
   try{
     spotAudio.preservesPitch=true;
@@ -4236,24 +4260,36 @@ function applySpotAudioRate(){
 applySpotAudioRate();
 function fmtSec(sec){var n=Math.max(0,Math.floor(sec||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function updateSpotAudProgress(){
-  if(!spotPlayingId)return;
-  var boxAud=$('#spot-aud');if(!boxAud||boxAud.getAttribute('data-pid')!==spotPlayingId)return;
-  var dur=spotAudio.duration||0,cur=spotAudio.currentTime||0;
-  var bar=$('.aud-track i',boxAud);if(bar&&dur>0)bar.style.width=Math.min(100,cur/dur*100).toFixed(1)+'%';
-  var tm=$('.aud-time',boxAud);
-  if(tm)tm.textContent=fmtSec(cur/spotAudioRate)+(dur>0?' / '+fmtSec(dur/spotAudioRate):'');
+  var boxAud=$('#spot-aud');
+  if(!boxAud||boxAud.getAttribute('data-pid')!==spotLoadedId)return;
+  var dur=(isFinite(spotAudio.duration)&&spotAudio.duration>0)?spotAudio.duration:0;
+  var cur=Math.max(0,Math.min(dur||0,spotAudio.currentTime||0));
+  var ratio=dur>0?(cur/dur):0;
+  var seek=$('#aud-seek',boxAud);
+  if(seek){
+    seek.value=String(Math.round(ratio*1000));
+    seek.style.setProperty('--pct',(ratio*100).toFixed(1)+'%');
+  }
+  var curEl=$('#aud-cur',boxAud),remEl=$('#aud-rem',boxAud);
+  if(curEl)curEl.textContent=fmtSec(cur/spotAudioRate);
+  if(remEl)remEl.textContent=dur>0?('-'+fmtSec(Math.max(0,dur-cur)/spotAudioRate)):'--:--';
+}
+function setSpotPlayUI(playing){
+  var boxAud=$('#spot-aud');
+  if(!boxAud)return;
+  boxAud.classList.toggle('is-playing',playing);
+  var btn=$('#spot-speak',boxAud);
+  if(btn){
+    btn.setAttribute('aria-pressed',String(playing));
+    btn.setAttribute('aria-label',playing?'暫停語音導覽':'播放語音導覽');
+  }
 }
 function stopSpotAudio(){
   try{spotAudio.pause();spotAudio.currentTime=0}catch(e){}
   if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
   spotPlayingId=null;
-  var boxAud=$('#spot-aud');
-  if(boxAud){
-    boxAud.classList.remove('is-playing');
-    var bar=$('.aud-track i',boxAud);if(bar)bar.style.width='0%';
-    var tm=$('.aud-time',boxAud);if(tm)tm.textContent='0:00';
-    var btn=$('#spot-speak',boxAud);if(btn){btn.textContent='▶ 播放語音導覽';btn.setAttribute('aria-pressed','false')}
-  }
+  setSpotPlayUI(false);
+  updateSpotAudProgress();
 }
 function fallbackSpotTTS(p){
   if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'&&p.audioText){
@@ -4266,44 +4302,52 @@ function fallbackSpotTTS(p){
   stopSpotAudio();toast('無法播放語音，請確認網路連線');
 }
 function wireSpotAudio(p){
-  var btn=$('#spot-speak'),boxAud=$('#spot-aud'),slider=$('#spot-speed-slider'),valEl=$('#spot-speed-val'),trk=$('#aud-track');
+  var btn=$('#spot-speak'),boxAud=$('#spot-aud'),seek=$('#aud-seek');
   if(!btn||!boxAud)return;
-  function syncRateUI(r){
-    spotAudioRate=Math.max(AUD_MIN_RATE,Math.min(AUD_MAX_RATE,Math.round(r*20)/20));
-    try{localStorage.setItem('dld_aud_rate_v1',String(spotAudioRate))}catch(e){}
-    var pct=Math.max(0,Math.min(100,((spotAudioRate-AUD_MIN_RATE)/(AUD_MAX_RATE-AUD_MIN_RATE))*100)).toFixed(1)+'%';
-    if(slider){slider.value=spotAudioRate.toFixed(2);slider.style.setProperty('--pct',pct)}
-    if(valEl){valEl.textContent='語速 '+fmtRate(spotAudioRate);valEl.classList.toggle('is-fast',spotAudioRate>1.01)}
-    $$('.aud-tick',boxAud).forEach(function(tk){
-      var v=parseFloat(tk.getAttribute('data-rate'));
-      tk.classList.toggle('is-on',Math.abs(spotAudioRate-v)<0.03);
-    });
-    applySpotAudioRate();
-    updateSpotAudProgress();
+  if(spotLoadedId!==p.id){
+    stopSpotAudio();
+    spotLoadedId=p.id;
+    spotAudio.src=p.audio;
+    try{spotAudio.load()}catch(e){}
   }
-  syncRateUI(spotAudioRate);
-  if(slider){
-    slider.addEventListener('input',function(){syncRateUI(parseFloat(slider.value))});
-  }
-  $$('.aud-tick',boxAud).forEach(function(tk){
-    tk.addEventListener('click',function(){syncRateUI(parseFloat(tk.getAttribute('data-rate')))});
-  });
-  if(trk){
-    trk.addEventListener('click',function(ev){
-      if(!spotPlayingId||!spotAudio.duration)return;
-      var rect=trk.getBoundingClientRect();
-      var ratio=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
-      try{spotAudio.currentTime=ratio*spotAudio.duration}catch(e){}
+  applySpotAudioRate();
+  updateSpotAudProgress();
+  $$('.aud-seg-btn',boxAud).forEach(function(sb){
+    sb.addEventListener('click',function(){
+      var r=parseFloat(sb.getAttribute('data-rate'));
+      if(SPOT_AUD_RATES.indexOf(r)<0)return;
+      spotAudioRate=r;
+      try{localStorage.setItem('dld_aud_rate_v1',String(r))}catch(e){}
+      $$('.aud-seg-btn',boxAud).forEach(function(b){b.setAttribute('aria-pressed',String(parseFloat(b.getAttribute('data-rate'))===r))});
+      applySpotAudioRate();
       updateSpotAudProgress();
+    });
+  });
+  if(seek){
+    seek.addEventListener('input',function(){
+      var dur=(isFinite(spotAudio.duration)&&spotAudio.duration>0)?spotAudio.duration:0;
+      var ratio=parseFloat(seek.value)/1000;
+      seek.style.setProperty('--pct',(ratio*100).toFixed(1)+'%');
+      if(dur>0){
+        try{spotAudio.currentTime=ratio*dur}catch(e){}
+        updateSpotAudProgress();
+      }
     });
   }
   btn.addEventListener('click',function(){
-    if(spotPlayingId===p.id){stopSpotAudio();return}
-    stopSpotAudio();
+    if(spotPlayingId===p.id&&!spotAudio.paused){
+      try{spotAudio.pause()}catch(e){}
+      spotPlayingId=null;
+      setSpotPlayUI(false);
+      return;
+    }
+    if(spotLoadedId!==p.id){
+      stopSpotAudio();
+      spotLoadedId=p.id;
+      spotAudio.src=p.audio;
+    }
     spotPlayingId=p.id;
-    btn.textContent='■ 停止導覽';btn.setAttribute('aria-pressed','true');
-    boxAud.classList.add('is-playing');
-    spotAudio.src=p.audio;
+    setSpotPlayUI(true);
     applySpotAudioRate();
     var pr=spotAudio.play();
     applySpotAudioRate();
@@ -4311,6 +4355,7 @@ function wireSpotAudio(p){
   });
 }
 spotAudio.addEventListener('loadedmetadata',function(){applySpotAudioRate();updateSpotAudProgress()});
+spotAudio.addEventListener('durationchange',updateSpotAudProgress);
 spotAudio.addEventListener('playing',applySpotAudioRate);
 spotAudio.addEventListener('timeupdate',updateSpotAudProgress);
 spotAudio.addEventListener('ended',function(){if(spotPlayingId)stopSpotAudio()});
