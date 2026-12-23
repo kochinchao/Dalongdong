@@ -202,27 +202,42 @@ h3{font:600 1.15rem/1.4 var(--font-display);text-wrap:balance}
 .link-btn{background:none;border:0;padding:.4rem 0;min-height:40px;font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:4px}
 
 /* header */
-.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:.8rem;min-height:54px}
-.brand{display:flex;align-items:center;gap:.52rem;text-decoration:none}
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:45;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .wrap{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;column-gap:.8rem;min-height:56px}
+.brand{display:flex;align-items:center;gap:.52rem;text-decoration:none;flex:none;white-space:nowrap}
 .brand-mark{width:36px;height:36px;flex:none;display:block;filter:drop-shadow(0 3px 6px rgba(13,59,102,.20));transition:transform .18s ease,filter .18s ease}
 .brand:hover .brand-mark{transform:translateY(-1.5px) rotate(-2deg);filter:drop-shadow(0 5px 10px rgba(13,59,102,.26))}
 .brand-txt{display:flex;align-items:baseline;gap:.45rem}
 .brand b{font:900 1.5rem/1 var(--font-display)}
 .brand span{font:500 .75rem/1.2 var(--font-mono);letter-spacing:.06em;color:var(--muted)}
-.nav{display:none;flex-direction:column;order:3;width:100%;border-top:1px solid var(--line)}
-.site.open .nav{display:flex}
-.nav a{text-decoration:none;font-weight:500;font-size:1rem;padding:.55rem .2rem;min-height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.nav a:last-child{border-bottom:0}
-.head-act{display:flex;align-items:center;gap:.5rem}
-.menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:transparent;padding:0;color:var(--ink)}
-.menu-btn .ic{width:1.3rem;height:1.3rem}
+.nav-backdrop{position:fixed;inset:0;z-index:40;background:rgba(13,59,102,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.nav-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.nav{position:absolute;top:calc(100% + 10px);left:12px;right:12px;z-index:50;display:flex;flex-direction:column;gap:4px;padding:.55rem;border-radius:20px;background:var(--p-paper-hi,#fffdf5);background-image:var(--p-grain);border:1px solid rgba(13,59,102,.13);box-shadow:var(--p-edge),0 5px 0 rgba(226,210,162,.75),var(--p-sh-lg);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .2s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility .2s ease}
+.site.open .nav{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.nav a{text-decoration:none;font-weight:600;font-size:1rem;padding:.72rem .95rem;min-height:46px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;color:var(--ink);border-bottom:0;-webkit-tap-highlight-color:transparent;transition:background-color .16s ease,color .16s ease}
+.nav a::after{content:"›";font-size:1.15rem;line-height:1;color:var(--muted);opacity:.7;transition:transform .16s ease,color .16s ease}
+.nav a:hover,.nav a:active{background:var(--cream);color:var(--deep)}
+.nav a:hover::after{transform:translateX(2px);color:var(--hot-text)}
+.head-act{display:flex;align-items:center;gap:.5rem;flex:none}
+.menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:transparent;padding:0;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .14s ease}
+.menu-btn:active{transform:scale(.94)}
+.site.open .menu-btn{background:var(--deep);border-color:var(--deep);color:var(--on-deep);box-shadow:var(--p-edge-dark),0 3px 10px rgba(13,59,102,.25)}
+.menu-btn .ic{width:1.25rem;height:1.25rem}
 .menu-btn[aria-expanded="false"] .m-x{display:none}
 .menu-btn[aria-expanded="true"] .m-open{display:none}
-.nav a:hover{border-color:var(--hot)}
-.site .btn{min-height:38px;padding:.25rem .95rem;font-size:.86rem}
-@media(min-width:860px){.site .wrap{min-height:60px}.brand-mark{width:40px;height:40px}.brand b{font-size:1.7rem}.nav{display:flex;flex-direction:row;order:0;width:auto;border-top:0;gap:1.5rem}.nav a,.nav a:last-child{font-size:.96rem;min-height:0;padding:.3rem 0;border-bottom:2px solid transparent}.menu-btn{display:none}}
-@media(max-width:480px){.brand-txt span{display:none}}
+.site .btn{min-height:38px;padding:.25rem .95rem;font-size:.86rem;white-space:nowrap}
+@media(min-width:920px){
+  .site .wrap{min-height:62px;gap:1rem}
+  .brand-mark{width:40px;height:40px}
+  .brand b{font-size:1.65rem}
+  .nav-backdrop{display:none!important}
+  .nav{position:static;top:auto;left:auto;right:auto;padding:0;border-radius:0;background:none;background-image:none;border:0;box-shadow:none;flex-direction:row;align-items:center;gap:clamp(.9rem,1.7vw,1.5rem);opacity:1;visibility:visible;pointer-events:auto;transform:none;flex:1;justify-content:center}
+  .nav a{min-height:0;padding:.35rem .15rem;border-radius:0;border-bottom:2px solid transparent;white-space:nowrap}
+  .nav a::after{display:none}
+  .nav a:hover,.nav a:active{background:transparent;border-bottom-color:var(--hot)}
+  .menu-btn{display:none}
+}
+@media(max-width:1079px){.brand-txt span{display:none}}
 
 /* hero (mobile-first) */
 .hero{padding-top:1.35rem;padding-bottom:1rem}
@@ -924,21 +939,6 @@ h2{
   box-shadow:var(--p-edge),0 5px 0 rgba(13,59,102,.25),0 12px 24px rgba(3,12,24,.36);
 }
 
-/* Hero hanging papercraft bookmark ribbon (inspired by reference 1) */
-.hero-bookmark{
-  display:none;
-  position:absolute;top:-2px;right:max(18px,4vw);z-index:4;
-  width:72px;padding:.85rem .45rem 1.35rem;
-  background:linear-gradient(180deg,var(--p-paper-hi),var(--cream));
-  background-image:var(--p-grain),linear-gradient(180deg,var(--p-paper-hi),var(--cream));
-  color:var(--deep);text-align:center;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
-  filter:drop-shadow(0 6px 10px rgba(13,59,102,.18));
-  pointer-events:none;
-}
-.hero-bookmark span{display:block;font:900 .78rem/1.35 var(--font-display);letter-spacing:.16em}
-.hero-bookmark small{display:block;margin-top:.22rem;font:700 .6rem/1.2 var(--font-mono);color:var(--hot-text);letter-spacing:.12em}
-@media(min-width:980px){.hero-bookmark{display:block}}
 .hero-copy .eyebrow{
   display:inline-flex;align-items:center;gap:.4rem;
   padding:.22rem .75rem;border-radius:999px;
@@ -1375,7 +1375,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
 /* Unified Buttons, Tabs, Pills & Form Controls */
 .btn,.res-nav-btn{font:700 var(--t-body)/1.2 var(--font-body);letter-spacing:var(--tr-ui)}
 .nav a{font:600 var(--t-body)/1.3 var(--font-body);letter-spacing:var(--tr-ui)}
-@media(min-width:860px){.nav a,.nav a:last-child{font-size:var(--t-sub)}}
+@media(min-width:920px){.nav a,.nav a:last-child{font-size:var(--t-sub)}}
 .site .btn,.res-sub-btn,.mode-card b,.time-pickers select,.seg-item,.vibe-pill,.cbtn,.pl-label,.spot-aud-title,.spot-aud .speak,.about-link,.zhist-box summary{font-family:var(--font-body);font-size:var(--t-sub);font-weight:700;letter-spacing:var(--tr-ui)}
 .vibe-pill{font-weight:600}
 .zbtn,.soft-btn,.opt-route-btn,.tpl-item,.it-end-btn,.swap-box-h,.util-meta,.so-info b,.hero-video-link,.res-ctx{font-family:var(--font-body);font-size:var(--t-meta);font-weight:700;letter-spacing:var(--tr-ui)}
@@ -1389,20 +1389,50 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
 .it-time{font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:.01em}
 
 /* Tabular Numerals for Crisp Time, Duration & Counter Alignment */
-.it-time,.it-stay-btn,.stay-pop-opt,.aud-time,.aud-speed,.rate,.ph-count,.about-stat b,.about-era,.spot-fest-when,.tpl-item small,.r-n,.hist .yr{font-variant-numeric:tabular-nums}
+.it-time,.it-stay-btn,.stay-pop-opt,.aud-time,.aud-speed-badge,.aud-tick,.rate,.ph-count,.about-stat b,.about-era,.spot-fest-when,.tpl-item small,.r-n,.hist .yr{font-variant-numeric:tabular-nums}
 
-/* Spot Audio Guide Speed Toggle & Scrubbable Track */
-.aud-speed{
-  display:inline-flex;align-items:center;gap:.25rem;
-  min-height:28px;padding:.15rem .62rem;border-radius:999px;
-  border:1px solid rgba(13,59,102,.18);background:var(--p-paper-hi);color:var(--deep);
-  font:700 var(--t-caption)/1.2 var(--font-body);white-space:nowrap;
-  box-shadow:var(--p-edge),0 2px 5px rgba(13,59,102,.08);
-  transition:background-color .15s,color .15s,border-color .15s,transform .12s;
+/* Spot Audio Guide Tactile Speed Slider (拉桿) & Scrubbable Track */
+.aud-speed-badge{
+  display:inline-flex;align-items:center;gap:.2rem;
+  padding:.14rem .58rem;border-radius:999px;
+  border:1px solid rgba(13,59,102,.14);background:var(--p-paper-hi);color:var(--deep);
+  font:700 var(--t-caption)/1.25 var(--font-body);white-space:nowrap;
+  box-shadow:var(--p-edge),0 1px 3px rgba(13,59,102,.07);
 }
-.aud-speed:hover{border-color:var(--deep);background:var(--cream)}
-.aud-speed:active{transform:scale(.96)}
-.aud-speed.is-fast{background:color-mix(in srgb,var(--sun) 45%,var(--p-paper-hi));border-color:var(--amber);color:var(--ink)}
+.aud-speed-badge.is-fast{background:color-mix(in srgb,var(--sun) 45%,var(--p-paper-hi));border-color:var(--amber);color:var(--ink)}
+.aud-slider-box{
+  display:grid;gap:.35rem;
+  padding:.55rem .72rem .48rem;border-radius:12px;
+  background:rgba(255,253,245,.78);border:1px solid rgba(13,59,102,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.aud-slider-row{display:flex;align-items:center;gap:.65rem}
+.aud-slider-lbl{flex:none;font:700 var(--t-caption)/1.2 var(--font-body);color:var(--muted);white-space:nowrap}
+.aud-range{
+  -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;outline:none;cursor:pointer;margin:0;
+  background:linear-gradient(to right,var(--deep) 0%,var(--deep) var(--pct,43.75%),rgba(13,59,102,.16) var(--pct,43.75%),rgba(13,59,102,.16) 100%);
+  touch-action:pan-y;
+}
+.aud-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--p-paper-hi);border:2.5px solid var(--deep);
+  box-shadow:0 2px 6px rgba(13,59,102,.24),inset 0 1px 0 #fff;
+  cursor:grab;transition:transform .14s ease,border-color .14s ease,background-color .14s ease;
+}
+.aud-range::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.12);border-color:var(--hot);background:var(--sun)}
+.aud-range::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;box-sizing:border-box;
+  background:var(--p-paper-hi);border:2.5px solid var(--deep);
+  box-shadow:0 2px 6px rgba(13,59,102,.24);cursor:grab;
+}
+.aud-ticks{display:flex;justify-content:space-between;align-items:center;padding-left:2.35rem;gap:.15rem}
+.aud-tick{
+  background:none;border:0;padding:.12rem .26rem;border-radius:6px;
+  font:600 .68rem/1.2 var(--font-body);color:var(--muted);cursor:pointer;
+  transition:color .14s,background-color .14s;
+}
+.aud-tick:hover{color:var(--deep);background:var(--cream)}
+.aud-tick.is-on{color:var(--hot-text);font-weight:700;background:color-mix(in srgb,var(--sun) 42%,transparent)}
 .aud-track{cursor:pointer;height:7px;position:relative}
 .aud-track i{border-radius:999px}
 </style>
@@ -1664,10 +1694,10 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
     </div>
   </div>
 </header>
+<div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-bookmark" aria-hidden="true"><span>街力<br>大龍峒</span><small>TAIPEI</small></div>
   <i class="deco d-sun" data-par="-0.16" aria-hidden="true"></i>
   <i class="deco d-ring" data-par="0.22" aria-hidden="true"></i>
   <div class="wrap hero-grid">
@@ -2108,9 +2138,15 @@ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce
 document.documentElement.lang='zh-Hant-TW';
 
 /* ---------- mobile menu ---------- */
-var site=$('.site'),mb=$('.menu-btn');
-function setMenu(open){site.classList.toggle('open',open);mb.setAttribute('aria-expanded',String(open));mb.setAttribute('aria-label',open?'關閉選單':'開啟選單')}
+var site=$('.site'),mb=$('.menu-btn'),navBg=$('#nav-backdrop');
+function setMenu(open){
+  site.classList.toggle('open',open);
+  if(navBg)navBg.classList.toggle('is-open',open);
+  mb.setAttribute('aria-expanded',String(open));
+  mb.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+}
 mb.addEventListener('click',function(){setMenu(!site.classList.contains('open'))});
+if(navBg)navBg.addEventListener('click',function(){setMenu(false)});
 $$('.nav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&site.classList.contains('open')){setMenu(false);mb.focus()}});
 document.addEventListener('click',function(e){if(site.classList.contains('open')&&!site.contains(e.target))setMenu(false)});
@@ -2772,9 +2808,16 @@ function openPlace(id,opener){
 
   var catTags=(p.catLabels&&p.catLabels.length?p.catLabels:[p.catLabel||CATS[p.c].label])
     .map(function(lb){return '<span class="tag">'+esc(lb)+'</span>'}).join('');
-  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'"><div class="spot-aud-top"><span class="spot-aud-title">🎧 景點 1 分鐘語音導覽</span><button type="button" class="aud-speed'+(spotAudioRate>1?' is-fast':'')+'" id="spot-speed" aria-label="切換語音導覽語速">語速 '+fmtRate(spotAudioRate)+'</button></div>'
+  var audPct=Math.max(0,Math.min(100,((spotAudioRate-0.8)/0.8)*100)).toFixed(1)+'%';
+  var audTicks=[0.8,1.0,1.2,1.4,1.6].map(function(v){
+    return '<button type="button" class="aud-tick'+(Math.abs(spotAudioRate-v)<0.03?' is-on':'')+'" data-rate="'+v+'">'+v.toFixed(1)+'x</button>';
+  }).join('');
+  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'"><div class="spot-aud-top"><span class="spot-aud-title">🎧 景點 1 分鐘語音導覽</span><span class="aud-speed-badge'+(spotAudioRate>1.01?' is-fast':'')+'" id="spot-speed-val">語速 '+fmtRate(spotAudioRate)+'</span></div>'
     +'<div class="spot-aud-row"><button type="button" class="btn btn--ghost speak" id="spot-speak" aria-pressed="false">▶ 播放語音導覽</button>'
     +'<div class="aud-prog"><span class="aud-track" id="aud-track" title="點擊調整播放進度"><i></i></span><span class="aud-time">0:00</span></div></div>'
+    +'<div class="aud-slider-box"><div class="aud-slider-row"><label class="aud-slider-lbl" for="spot-speed-slider">語速</label>'
+    +'<input type="range" class="aud-range" id="spot-speed-slider" min="0.8" max="1.6" step="0.05" value="'+spotAudioRate.toFixed(2)+'" style="--pct:'+audPct+'" aria-label="調整語音導覽語速"></div>'
+    +'<div class="aud-ticks">'+audTicks+'</div></div>'
     +(p.audioText?'<details><summary>展開導覽文字稿 ▾</summary><p>'+esc(p.audioText)+'</p></details>':'')+'</div>'):'';
   var festHtml=p.festival?('<div class="spot-fest"><div class="spot-fest-top"><span class="spot-fest-k">🏮 年度節慶盛事</span><span class="spot-fest-when">'+esc(p.festival.when)+'</span></div><b>'+esc(p.festival.name)+'</b><p>'+esc(p.festival.desc)+'</p></div>'):'';
   var html='<div class="car"><div class="car-track" id="car-track" tabindex="0" aria-label="照片輪播">'+slides(p)+'</div>'+carNav+'</div>'
@@ -4170,15 +4213,17 @@ function renderPlanner(){
 if(!tryRestoreSharedPlan(false))renderPlanner();
 
 /* ---------- spot embedded audio guide (inside detail modal) ---------- */
-var SPOT_AUD_RATES=[1.0,1.15,1.25,1.4];
+var AUD_MIN_RATE=0.8,AUD_MAX_RATE=1.6;
 var spotAudioRate=1.15;
 try{
   var savedRate=parseFloat(localStorage.getItem('dld_aud_rate_v1'));
-  if(SPOT_AUD_RATES.indexOf(savedRate)>-1)spotAudioRate=savedRate;
+  if(!isNaN(savedRate)&&savedRate>=AUD_MIN_RATE&&savedRate<=AUD_MAX_RATE){
+    spotAudioRate=Math.round(savedRate*20)/20;
+  }
 }catch(e){}
 var spotPlayingId=null,spotAudio=new Audio();
 spotAudio.preload='none';
-function fmtRate(r){return (Math.round(r*100)%10===0?r.toFixed(1):r.toFixed(2))+'x'}
+function fmtRate(r){var v=Math.round(r*100)/100;return (Math.round(v*100)%10===0?v.toFixed(1):v.toFixed(2))+'x'}
 function applySpotAudioRate(){
   try{
     spotAudio.preservesPitch=true;
@@ -4221,22 +4266,28 @@ function fallbackSpotTTS(p){
   stopSpotAudio();toast('無法播放語音，請確認網路連線');
 }
 function wireSpotAudio(p){
-  var btn=$('#spot-speak'),boxAud=$('#spot-aud'),spd=$('#spot-speed'),trk=$('#aud-track');
+  var btn=$('#spot-speak'),boxAud=$('#spot-aud'),slider=$('#spot-speed-slider'),valEl=$('#spot-speed-val'),trk=$('#aud-track');
   if(!btn||!boxAud)return;
-  if(spd){
-    spd.textContent='語速 '+fmtRate(spotAudioRate);
-    spd.classList.toggle('is-fast',spotAudioRate>1);
-    spd.addEventListener('click',function(){
-      var idx=SPOT_AUD_RATES.indexOf(spotAudioRate);
-      spotAudioRate=SPOT_AUD_RATES[(idx+1)%SPOT_AUD_RATES.length];
-      try{localStorage.setItem('dld_aud_rate_v1',String(spotAudioRate))}catch(e){}
-      spd.textContent='語速 '+fmtRate(spotAudioRate);
-      spd.classList.toggle('is-fast',spotAudioRate>1);
-      applySpotAudioRate();
-      updateSpotAudProgress();
-      toast('導覽語速已切換為 '+fmtRate(spotAudioRate));
+  function syncRateUI(r){
+    spotAudioRate=Math.max(AUD_MIN_RATE,Math.min(AUD_MAX_RATE,Math.round(r*20)/20));
+    try{localStorage.setItem('dld_aud_rate_v1',String(spotAudioRate))}catch(e){}
+    var pct=Math.max(0,Math.min(100,((spotAudioRate-AUD_MIN_RATE)/(AUD_MAX_RATE-AUD_MIN_RATE))*100)).toFixed(1)+'%';
+    if(slider){slider.value=spotAudioRate.toFixed(2);slider.style.setProperty('--pct',pct)}
+    if(valEl){valEl.textContent='語速 '+fmtRate(spotAudioRate);valEl.classList.toggle('is-fast',spotAudioRate>1.01)}
+    $$('.aud-tick',boxAud).forEach(function(tk){
+      var v=parseFloat(tk.getAttribute('data-rate'));
+      tk.classList.toggle('is-on',Math.abs(spotAudioRate-v)<0.03);
     });
+    applySpotAudioRate();
+    updateSpotAudProgress();
   }
+  syncRateUI(spotAudioRate);
+  if(slider){
+    slider.addEventListener('input',function(){syncRateUI(parseFloat(slider.value))});
+  }
+  $$('.aud-tick',boxAud).forEach(function(tk){
+    tk.addEventListener('click',function(){syncRateUI(parseFloat(tk.getAttribute('data-rate')))});
+  });
   if(trk){
     trk.addEventListener('click',function(ev){
       if(!spotPlayingId||!spotAudio.duration)return;
