@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -138,13 +138,28 @@
   --road:color-mix(in srgb,var(--ink) 11%,var(--paper));
   --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-mono:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+  --font-mono:var(--font-body);
+  --t-hero:clamp(2.55rem,11.2vw,4.9rem);
+  --t-h2:clamp(1.55rem,4.8vw,2.35rem);
+  --t-h3:clamp(1.2rem,2.6vw,1.42rem);
+  --t-title:1.02rem;
+  --t-body:.9375rem;
+  --t-sub:.875rem;
+  --t-meta:.8125rem;
+  --t-caption:.75rem;
+  --lh-tight:1.12;
+  --lh-head:1.3;
+  --lh-ui:1.45;
+  --lh-body:1.72;
+  --tr-head:.02em;
+  --tr-ui:.015em;
+  --tr-eyebrow:.14em;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.75 var(--font-body);transition:background-color .4s,color .4s}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/var(--lh-body) var(--font-body);letter-spacing:.01em;transition:background-color .4s,color .4s}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
 h1,h2,h3,p,ul,ol,figure{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -1326,6 +1341,70 @@ symbol.art .a-brick{stroke:rgba(255,253,245,.65);stroke-width:1.1}
   border:1px solid rgba(255,255,255,.22);
   box-shadow:var(--p-edge-dark),var(--p-sh-lg);
 }
+
+/* ==========================================================================
+   SYSTEMATIC TYPOGRAPHY & AUDIO SPEED CONTROLS
+   2-Family Pairing: Noto Serif TC (Editorial Display) + Noto Sans TC (UI/Body)
+   8-Step Modular Scale: --t-hero > --t-h2 > --t-h3 > --t-title > --t-body > --t-sub > --t-meta > --t-caption
+   ========================================================================== */
+/* Editorial Display Serif (reserved strictly for brand & major cultural headings) */
+h1{font:900 var(--t-hero)/var(--lh-tight) var(--font-display);letter-spacing:.01em}
+h2{font:900 var(--t-h2)/var(--lh-head) var(--font-display);letter-spacing:var(--tr-head)}
+.brand b{font:900 1.48rem/1 var(--font-display);letter-spacing:.04em}
+@media(min-width:860px){.brand b{font-size:1.65rem}}
+.res-head h3,.pbody h3,#m-title{font:700 var(--t-h3)/var(--lh-head) var(--font-display);letter-spacing:var(--tr-head)}
+.about-body h3{font:700 1.15rem/var(--lh-head) var(--font-display);letter-spacing:var(--tr-head)}
+.about-stat b{font:900 clamp(1.05rem,3.6vw,1.45rem)/1.2 var(--font-display);letter-spacing:.01em}
+
+/* Unified UI & Component Headings (Noto Sans TC — crisp, consistent across all interactive cards) */
+h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(--tr-ui)}
+.sec-head .sec-sub{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(--tr-ui);color:var(--deep)}
+@media(min-width:768px){.sec-head .sec-sub{font-size:1.1rem}}
+.it-name,.util-card h3,.faq summary,.spot-fest b,.hist b,.pn{font-family:var(--font-body);font-weight:700;font-size:var(--t-title);line-height:var(--lh-ui);letter-spacing:var(--tr-ui)}
+.faq summary{font-weight:600}
+.it-name{font-size:1rem;line-height:1.35}
+
+/* Unified Body, Secondary & Meta Copy */
+.lede{font-size:var(--t-body);line-height:var(--lh-body)}
+@media(min-width:768px){.lede{font-size:1.02rem}}
+.sec-head p,.res-head .fit,.about-body p,.faq details p,.hours{font-size:var(--t-sub);line-height:1.68}
+@media(min-width:768px){.sec-head p{font-size:var(--t-body)}}
+.note,.hist .bd,.spot-fest p,.spot-aud details p,.it-note,.util-sub,.hero-video-foot{font-size:var(--t-meta);line-height:1.58}
+.it-note{font-size:var(--t-caption);line-height:1.5}
+
+/* Unified Buttons, Tabs, Pills & Form Controls */
+.btn,.res-nav-btn{font:700 var(--t-body)/1.2 var(--font-body);letter-spacing:var(--tr-ui)}
+.nav a{font:600 var(--t-body)/1.3 var(--font-body);letter-spacing:var(--tr-ui)}
+@media(min-width:860px){.nav a,.nav a:last-child{font-size:var(--t-sub)}}
+.site .btn,.res-sub-btn,.mode-card b,.time-pickers select,.seg-item,.vibe-pill,.cbtn,.pl-label,.spot-aud-title,.spot-aud .speak,.about-link,.zhist-box summary{font-family:var(--font-body);font-size:var(--t-sub);font-weight:700;letter-spacing:var(--tr-ui)}
+.vibe-pill{font-weight:600}
+.zbtn,.soft-btn,.opt-route-btn,.tpl-item,.it-end-btn,.swap-box-h,.util-meta,.so-info b,.hero-video-link,.res-ctx{font-family:var(--font-body);font-size:var(--t-meta);font-weight:700;letter-spacing:var(--tr-ui)}
+.tpl-item{font-weight:600}
+@media(max-width:519px){.zbtn{font-size:var(--t-caption)}}
+
+/* Unified Eyebrows, Badges, Tags & Micro-labels */
+.eyebrow,.chips-label,.facts b,.pl-label span,.brand span{font-family:var(--font-body);font-size:var(--t-caption);font-weight:700;letter-spacing:var(--tr-eyebrow)}
+.tag,.it-stay-btn,.it-role,.it-open,.it-walk-pill,.it-fix-btn,.it-alert,.res-warn-banner,.swap-sec-h,.so-info small,.so-cat,.tpl-fbtn,.tpl-item small,.spot-fest-k,.spot-fest-when,.about-era,.about-stat span,.aud-time,.ph-count,.hist .yr,.maplegend,.swipe-hint,.active-zone-toast{font-family:var(--font-body);font-size:var(--t-caption);letter-spacing:.02em}
+.so-cat{font-size:.7rem}
+.it-time{font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:.01em}
+
+/* Tabular Numerals for Crisp Time, Duration & Counter Alignment */
+.it-time,.it-stay-btn,.stay-pop-opt,.aud-time,.aud-speed,.rate,.ph-count,.about-stat b,.about-era,.spot-fest-when,.tpl-item small,.r-n,.hist .yr{font-variant-numeric:tabular-nums}
+
+/* Spot Audio Guide Speed Toggle & Scrubbable Track */
+.aud-speed{
+  display:inline-flex;align-items:center;gap:.25rem;
+  min-height:28px;padding:.15rem .62rem;border-radius:999px;
+  border:1px solid rgba(13,59,102,.18);background:var(--p-paper-hi);color:var(--deep);
+  font:700 var(--t-caption)/1.2 var(--font-body);white-space:nowrap;
+  box-shadow:var(--p-edge),0 2px 5px rgba(13,59,102,.08);
+  transition:background-color .15s,color .15s,border-color .15s,transform .12s;
+}
+.aud-speed:hover{border-color:var(--deep);background:var(--cream)}
+.aud-speed:active{transform:scale(.96)}
+.aud-speed.is-fast{background:color-mix(in srgb,var(--sun) 45%,var(--p-paper-hi));border-color:var(--amber);color:var(--ink)}
+.aud-track{cursor:pointer;height:7px;position:relative}
+.aud-track i{border-radius:999px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2693,9 +2772,9 @@ function openPlace(id,opener){
 
   var catTags=(p.catLabels&&p.catLabels.length?p.catLabels:[p.catLabel||CATS[p.c].label])
     .map(function(lb){return '<span class="tag">'+esc(lb)+'</span>'}).join('');
-  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'"><div class="spot-aud-top"><span class="spot-aud-title">🎧 景點 1 分鐘語音導覽</span></div>'
+  var audioHtml=p.audio?('<div class="spot-aud" id="spot-aud" data-pid="'+p.id+'"><div class="spot-aud-top"><span class="spot-aud-title">🎧 景點 1 分鐘語音導覽</span><button type="button" class="aud-speed'+(spotAudioRate>1?' is-fast':'')+'" id="spot-speed" aria-label="切換語音導覽語速">語速 '+fmtRate(spotAudioRate)+'</button></div>'
     +'<div class="spot-aud-row"><button type="button" class="btn btn--ghost speak" id="spot-speak" aria-pressed="false">▶ 播放語音導覽</button>'
-    +'<div class="aud-prog" aria-hidden="true"><span class="aud-track"><i></i></span><span class="aud-time">0:00</span></div></div>'
+    +'<div class="aud-prog"><span class="aud-track" id="aud-track" title="點擊調整播放進度"><i></i></span><span class="aud-time">0:00</span></div></div>'
     +(p.audioText?'<details><summary>展開導覽文字稿 ▾</summary><p>'+esc(p.audioText)+'</p></details>':'')+'</div>'):'';
   var festHtml=p.festival?('<div class="spot-fest"><div class="spot-fest-top"><span class="spot-fest-k">🏮 年度節慶盛事</span><span class="spot-fest-when">'+esc(p.festival.when)+'</span></div><b>'+esc(p.festival.name)+'</b><p>'+esc(p.festival.desc)+'</p></div>'):'';
   var html='<div class="car"><div class="car-track" id="car-track" tabindex="0" aria-label="照片輪播">'+slides(p)+'</div>'+carNav+'</div>'
@@ -2704,7 +2783,7 @@ function openPlace(id,opener){
    +catTags
    +(isSt||!p.z?'':'<span class="tag">'+esc(ZONES[p.z].label)+'</span>')
    +(p.tags||[]).map(function(t){return '<span class="tag">'+esc(CATS[t].label)+'</span>'}).join('')+'</div>'
-   +'<h3 id="m-title" style="font-size:1.6rem">'+esc(p.n)+'</h3>'
+   +'<h3 id="m-title">'+esc(p.n)+'</h3>'
    +(isSt||p.fromSheet||!p.r?'':'<div class="rate"><span class="stars" style="--r:'+p.r+'" aria-hidden="true">★★★★★</span><span>'+p.r.toFixed(1)+'<span class="vh"> 分，滿分 5 分</span></span><span class="note" style="font-weight:400">示意評分</span></div>')
    +audioHtml
    +festHtml
@@ -4091,9 +4170,34 @@ function renderPlanner(){
 if(!tryRestoreSharedPlan(false))renderPlanner();
 
 /* ---------- spot embedded audio guide (inside detail modal) ---------- */
+var SPOT_AUD_RATES=[1.0,1.15,1.25,1.4];
+var spotAudioRate=1.15;
+try{
+  var savedRate=parseFloat(localStorage.getItem('dld_aud_rate_v1'));
+  if(SPOT_AUD_RATES.indexOf(savedRate)>-1)spotAudioRate=savedRate;
+}catch(e){}
 var spotPlayingId=null,spotAudio=new Audio();
 spotAudio.preload='none';
+function fmtRate(r){return (Math.round(r*100)%10===0?r.toFixed(1):r.toFixed(2))+'x'}
+function applySpotAudioRate(){
+  try{
+    spotAudio.preservesPitch=true;
+    spotAudio.mozPreservesPitch=true;
+    spotAudio.webkitPreservesPitch=true;
+    spotAudio.defaultPlaybackRate=spotAudioRate;
+    spotAudio.playbackRate=spotAudioRate;
+  }catch(e){}
+}
+applySpotAudioRate();
 function fmtSec(sec){var n=Math.max(0,Math.floor(sec||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function updateSpotAudProgress(){
+  if(!spotPlayingId)return;
+  var boxAud=$('#spot-aud');if(!boxAud||boxAud.getAttribute('data-pid')!==spotPlayingId)return;
+  var dur=spotAudio.duration||0,cur=spotAudio.currentTime||0;
+  var bar=$('.aud-track i',boxAud);if(bar&&dur>0)bar.style.width=Math.min(100,cur/dur*100).toFixed(1)+'%';
+  var tm=$('.aud-time',boxAud);
+  if(tm)tm.textContent=fmtSec(cur/spotAudioRate)+(dur>0?' / '+fmtSec(dur/spotAudioRate):'');
+}
 function stopSpotAudio(){
   try{spotAudio.pause();spotAudio.currentTime=0}catch(e){}
   if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
@@ -4109,7 +4213,7 @@ function stopSpotAudio(){
 function fallbackSpotTTS(p){
   if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'&&p.audioText){
     try{
-      var u=new SpeechSynthesisUtterance(p.n+'。'+p.audioText);u.lang='zh-TW';
+      var u=new SpeechSynthesisUtterance(p.n+'。'+p.audioText);u.lang='zh-TW';u.rate=spotAudioRate;
       u.onend=u.onerror=function(){if(spotPlayingId===p.id)stopSpotAudio()};
       window.speechSynthesis.speak(u);return;
     }catch(e){}
@@ -4117,8 +4221,31 @@ function fallbackSpotTTS(p){
   stopSpotAudio();toast('無法播放語音，請確認網路連線');
 }
 function wireSpotAudio(p){
-  var btn=$('#spot-speak'),boxAud=$('#spot-aud');
+  var btn=$('#spot-speak'),boxAud=$('#spot-aud'),spd=$('#spot-speed'),trk=$('#aud-track');
   if(!btn||!boxAud)return;
+  if(spd){
+    spd.textContent='語速 '+fmtRate(spotAudioRate);
+    spd.classList.toggle('is-fast',spotAudioRate>1);
+    spd.addEventListener('click',function(){
+      var idx=SPOT_AUD_RATES.indexOf(spotAudioRate);
+      spotAudioRate=SPOT_AUD_RATES[(idx+1)%SPOT_AUD_RATES.length];
+      try{localStorage.setItem('dld_aud_rate_v1',String(spotAudioRate))}catch(e){}
+      spd.textContent='語速 '+fmtRate(spotAudioRate);
+      spd.classList.toggle('is-fast',spotAudioRate>1);
+      applySpotAudioRate();
+      updateSpotAudProgress();
+      toast('導覽語速已切換為 '+fmtRate(spotAudioRate));
+    });
+  }
+  if(trk){
+    trk.addEventListener('click',function(ev){
+      if(!spotPlayingId||!spotAudio.duration)return;
+      var rect=trk.getBoundingClientRect();
+      var ratio=Math.max(0,Math.min(1,(ev.clientX-rect.left)/rect.width));
+      try{spotAudio.currentTime=ratio*spotAudio.duration}catch(e){}
+      updateSpotAudProgress();
+    });
+  }
   btn.addEventListener('click',function(){
     if(spotPlayingId===p.id){stopSpotAudio();return}
     stopSpotAudio();
@@ -4126,17 +4253,15 @@ function wireSpotAudio(p){
     btn.textContent='■ 停止導覽';btn.setAttribute('aria-pressed','true');
     boxAud.classList.add('is-playing');
     spotAudio.src=p.audio;
+    applySpotAudioRate();
     var pr=spotAudio.play();
+    applySpotAudioRate();
     if(pr&&pr.catch){pr.catch(function(){if(spotPlayingId===p.id)fallbackSpotTTS(p)})}
   });
 }
-spotAudio.addEventListener('timeupdate',function(){
-  if(!spotPlayingId)return;
-  var boxAud=$('#spot-aud');if(!boxAud||boxAud.getAttribute('data-pid')!==spotPlayingId)return;
-  var dur=spotAudio.duration||0,cur=spotAudio.currentTime||0;
-  var bar=$('.aud-track i',boxAud);if(bar&&dur>0)bar.style.width=Math.min(100,cur/dur*100).toFixed(1)+'%';
-  var tm=$('.aud-time',boxAud);if(tm)tm.textContent=fmtSec(cur)+(dur>0?' / '+fmtSec(dur):'');
-});
+spotAudio.addEventListener('loadedmetadata',function(){applySpotAudioRate();updateSpotAudProgress()});
+spotAudio.addEventListener('playing',applySpotAudioRate);
+spotAudio.addEventListener('timeupdate',updateSpotAudProgress);
 spotAudio.addEventListener('ended',function(){if(spotPlayingId)stopSpotAudio()});
 spotAudio.addEventListener('error',function(){
   if(!spotPlayingId)return;
