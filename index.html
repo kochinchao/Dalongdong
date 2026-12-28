@@ -1454,6 +1454,102 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
   box-shadow:0 1px 4px rgba(13,59,102,.25);cursor:grab;
 }
 .aud-times{display:flex;align-items:center;justify-content:space-between;font:600 .72rem/1.2 var(--font-body);color:var(--muted)}
+
+/* Prominent 3D Papercraft Deep-Guide Buttons & Chooser Dialog */
+.btn--guide{
+  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
+  border:1px solid rgba(158,38,16,.45);
+  color:#FFFDF5;
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.55),0 3px 0 #9E2610,0 7px 18px rgba(229,68,36,.32);
+}
+.btn--guide:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%);
+  border-color:#8F200C;
+  color:#FFFDF5;
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.65),0 5px 0 #8A1E0B,0 11px 24px rgba(229,68,36,.42);
+}
+.btn--guide:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.45),0 1px 0 #9E2610,0 2px 6px rgba(229,68,36,.26);
+}
+.btn--guide .ic{width:1.08em;height:1.08em;fill:currentColor;stroke:none}
+@media(max-width:519px){.cta-row .btn--guide{grid-column:1/-1}}
+
+.about-acts{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.55rem;flex-wrap:wrap;padding-top:.2rem;
+}
+.about-acts .about-link{margin-top:0}
+.about-guide-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.28rem;
+  min-height:38px;padding:.24rem .98rem;border-radius:999px;
+  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
+  border:1px solid rgba(158,38,16,.45);
+  color:#FFFDF5;text-decoration:none;
+  font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:var(--tr-ui);white-space:nowrap;
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.55),0 3px 0 #9E2610,0 6px 14px rgba(229,68,36,.30);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;
+}
+.about-guide-btn:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%);
+  color:#FFFDF5;
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.65),0 4px 0 #8A1E0B,0 10px 20px rgba(229,68,36,.38);
+}
+.about-guide-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #9E2610,0 2px 5px rgba(229,68,36,.24)}
+
+/* Deep Guide Chooser Dialog */
+.guide-modal{align-items:center;padding:16px}
+.guide-sheet{
+  position:relative;width:100%;max-width:520px;max-height:90dvh;overflow:auto;
+  background:var(--paper);background-image:var(--p-grain);color:var(--ink);
+  border-radius:24px;border:1px solid rgba(13,59,102,.15);
+  padding:1.35rem 1.25rem 1.35rem;
+  box-shadow:var(--p-edge),0 6px 0 rgba(226,210,162,.8),var(--p-sh-lg);
+  animation:guidePop .2s cubic-bezier(.22,1,.36,1);
+}
+@keyframes guidePop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.guide-head{padding-right:2.4rem;margin-bottom:1rem;display:grid;gap:.28rem}
+.guide-head h3{font:900 var(--t-h3)/var(--lh-head) var(--font-display);color:var(--deep);letter-spacing:var(--tr-head)}
+.guide-head p{font-size:var(--t-meta);line-height:1.55;color:var(--muted)}
+.guide-grid{display:grid;gap:.8rem}
+@media(min-width:480px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide-card{
+  display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  background:var(--p-paper-hi);border-radius:18px;overflow:hidden;
+  border:1.5px solid rgba(13,59,102,.12);
+  box-shadow:var(--p-edge),0 4px 0 rgba(226,210,162,.72),var(--p-sh-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.guide-card:hover{
+  transform:translateY(-3px);border-color:var(--hot);
+  box-shadow:var(--p-edge),0 6px 0 rgba(232,73,42,.24),var(--p-sh-md);
+}
+.guide-pic{position:relative;aspect-ratio:16/10;background:var(--cream);overflow:hidden}
+.guide-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.guide-card:hover .guide-pic img{transform:scale(1.05)}
+.guide-soon{
+  position:absolute;top:.55rem;right:.55rem;
+  padding:.14rem .55rem;border-radius:999px;
+  background:rgba(13,59,102,.88);color:var(--sun);
+  font:700 .7rem/1.25 var(--font-body);letter-spacing:.04em;
+  backdrop-filter:blur(4px);
+}
+.guide-soon[hidden]{display:none}
+.guide-card-body{padding:.85rem .9rem .95rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.guide-card-body b{font:900 1.06rem/1.3 var(--font-display);color:var(--deep)}
+.guide-card-body span{font-size:var(--t-caption);line-height:1.5;color:var(--muted)}
+.guide-cta{
+  margin-top:auto;padding-top:.45rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:.25rem;
+  width:100%;min-height:36px;border-radius:999px;
+  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
+  color:#FFFDF5;font:700 var(--t-meta)/1.2 var(--font-body);
+  box-shadow:inset 0 1px 0 rgba(255,244,210,.5),0 2px 0 #9E2610;
+}
+.guide-card:hover .guide-cta{background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1727,6 +1823,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
       <div class="cta-row">
         <a class="btn btn--primary" href="#quiz">AI 排行程</a>
         <a class="btn btn--ghost" href="#map">探索商圈</a>
+        <button type="button" class="btn btn--guide" id="hero-guide-btn" aria-haspopup="dialog" aria-controls="guide-modal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></button>
       </div>
     </div>
     <div class="hero-art" id="hero-art" aria-hidden="true">
@@ -1806,7 +1903,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
       </iframe>
       <div class="hero-video-foot">
         <span>🎬 大龍峒慢走導覽影片</span>
-        <a class="hero-video-link" href="https://klfishmen.github.io/dalongdong-walk/" target="_blank" rel="noopener">新視窗全螢幕觀看 ↗</a>
+        <a class="hero-video-link" href="https://klfishmen.github.io/dalongdong-walk/" target="_blank" rel="noopener noreferrer">新視窗全螢幕觀看 ↗</a>
       </div>
     </div>
   </div>
@@ -2020,25 +2117,31 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
         </div>
       </article>
       <article class="about-card" data-rise>
-        <a class="about-pic" href="https://www.baoan.org.tw/" target="_blank" rel="noopener" aria-label="前往大龍峒保安宮官網">
+        <a class="about-pic" href="https://www.baoan.org.tw/" target="_blank" rel="noopener noreferrer" aria-label="前往大龍峒保安宮官網">
           <img src="images/spots/bt-1.jpg" alt="大龍峒保安宮夜色點燈主殿" loading="lazy" decoding="async">
           <span class="about-era">1742 · 保安宮</span>
         </a>
         <div class="about-body">
           <h3>三百年信仰與國寶級古蹟工藝</h3>
           <p>同安先民渡海創建大龍峒保安宮主祀保生大帝，殿內保存精彩「對場作」交趾陶與彩繪壁畫，修復成果更榮獲聯合國教科文組織亞太文化遺產保護獎。</p>
-          <a class="about-link" href="https://www.baoan.org.tw/" target="_blank" rel="noopener">前往官網 ↗</a>
+          <div class="about-acts">
+            <a class="about-link" href="https://www.baoan.org.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a>
+            <a class="about-guide-btn" href="#" data-guide="bt" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>
+          </div>
         </div>
       </article>
       <article class="about-card" data-rise>
-        <a class="about-pic" href="https://tct.gov.taipei/" target="_blank" rel="noopener" aria-label="前往臺北市孔廟官網">
+        <a class="about-pic" href="https://tct.gov.taipei/" target="_blank" rel="noopener noreferrer" aria-label="前往臺北市孔廟官網">
           <img src="images/spots/ct-1.jpg" alt="臺北市孔廟大成殿正立面" loading="lazy" decoding="async">
           <span class="about-era">1927 · 臺北市孔廟</span>
         </a>
         <div class="about-body">
           <h3>「五步一秀、十步一舉」書香聚落</h3>
           <p>清代曾孕育多位舉人與秀才，名門陳悅記家族捐地興建臺北市孔廟與文昌書院；如今百年紅牆旁緊鄰早市、老宅咖啡與夜市，保留台北最迷人的慢活氣息。</p>
-          <a class="about-link" href="https://tct.gov.taipei/" target="_blank" rel="noopener">前往官網 ↗</a>
+          <div class="about-acts">
+            <a class="about-link" href="https://tct.gov.taipei/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a>
+            <a class="about-guide-btn" href="#" data-guide="ct" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>
+          </div>
         </div>
       </article>
     </div>
@@ -2060,7 +2163,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
       <p>點擊卡片立即開啟 Google 地圖導航或查看最近站點。</p>
     </div>
     <div class="util-grid">
-      <a class="util-card" data-rise href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%8D%B7%E9%81%8B%E5%9C%93%E5%B1%B1%E7%AB%992%E8%99%9F%E5%87%BA%E5%8F%A3&amp;destination=%E5%8F%B0%E5%8C%97%E5%AD%94%E5%BB%9F&amp;travelmode=walking" target="_blank" rel="noopener">
+      <a class="util-card" data-rise href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%8D%B7%E9%81%8B%E5%9C%93%E5%B1%B1%E7%AB%992%E8%99%9F%E5%87%BA%E5%8F%A3&amp;destination=%E5%8F%B0%E5%8C%97%E5%AD%94%E5%BB%9F&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">
         <div class="util-top">
           <span class="util-ic util-ic--mrt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M8 17l-2 4M16 17l2 4"/></svg></span>
           <span class="util-go" aria-hidden="true">↗</span>
@@ -2069,7 +2172,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
         <span class="util-meta">紅線 R14 · 2 號出口</span>
         <span class="util-sub">步行約 6–10 分鐘抵保安宮與孔廟</span>
       </a>
-      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=YouBike%20%E5%A4%A7%E9%BE%8D%E5%B3%92" target="_blank" rel="noopener">
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=YouBike%20%E5%A4%A7%E9%BE%8D%E5%B3%92" target="_blank" rel="noopener noreferrer">
         <div class="util-top">
           <span class="util-ic util-ic--bike" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="16.5" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/><path d="M6.5 16.5l4-7.5h4l3 7.5M10.5 9l1.5 7.5M13.5 6.5h3"/></svg></span>
           <span class="util-go" aria-hidden="true">↗</span>
@@ -2078,7 +2181,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
         <span class="util-meta">借還車即時查詢</span>
         <span class="util-sub">圓山站・孔廟・保安宮周邊站點</span>
       </a>
-      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener noreferrer">
         <div class="util-top">
           <span class="util-ic util-ic--park" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3.5a2.5 2.5 0 0 1 0 5H10"/></svg></span>
           <span class="util-go" aria-hidden="true">↗</span>
@@ -2087,7 +2190,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
         <span class="util-meta">自駕停車導航</span>
         <span class="util-sub">大龍國小地下・保安宮周邊車位</span>
       </a>
-      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%85%AC%E5%85%B1%E5%BB%81%E6%89%80" target="_blank" rel="noopener">
+      <a class="util-card" data-rise href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BE%8D%E5%B3%92%20%E5%85%AC%E5%85%B1%E5%BB%81%E6%89%80" target="_blank" rel="noopener noreferrer">
         <div class="util-top">
           <span class="util-ic util-ic--wc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="2"/><path d="M6.5 11.5a2.5 2.5 0 0 1 5 0V15H10v5H8v-5H6.5z"/><circle cx="16.5" cy="6" r="2"/><path d="M14.5 11.5a2 2 0 0 1 4 0l1 4.5h-2v4h-2v-4h-2z"/></svg></span>
           <span class="util-go" aria-hidden="true">↗</span>
@@ -2145,6 +2248,41 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
     <div class="m-body" id="m-body"></div>
   </div>
 </div>
+<div class="modal guide-modal" id="guide-modal" hidden>
+  <div class="modal-backdrop" data-guide-close></div>
+  <div class="guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guide-m-title" tabindex="-1">
+    <button class="m-close" type="button" data-guide-close aria-label="關閉深度導覽選擇視窗">×</button>
+    <div class="guide-head">
+      <p class="eyebrow">Deep Guide</p>
+      <h3 id="guide-m-title">選擇深度導覽景點</h3>
+      <p>想先深入認識哪一座百年古蹟？點選後將以新分頁開啟專屬導覽頁。</p>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href="#" data-guide="bt" target="_blank" rel="noopener noreferrer">
+        <div class="guide-pic">
+          <img src="images/spots/bt-1.jpg" alt="大龍峒保安宮" loading="lazy" decoding="async">
+          <span class="guide-soon" data-guide-soon="bt">即將上線</span>
+        </div>
+        <div class="guide-card-body">
+          <b>大龍峒保安宮</b>
+          <span>探索對場作交趾陶、潘麗水彩繪與三百年保生大帝信仰。</span>
+          <div class="guide-cta">前往深度導覽 ↗</div>
+        </div>
+      </a>
+      <a class="guide-card" href="#" data-guide="ct" target="_blank" rel="noopener noreferrer">
+        <div class="guide-pic">
+          <img src="images/spots/ct-1.jpg" alt="臺北市孔廟" loading="lazy" decoding="async">
+          <span class="guide-soon" data-guide-soon="ct">即將上線</span>
+        </div>
+        <div class="guide-card-body">
+          <b>臺北市孔廟</b>
+          <span>走進萬仞宮牆、大成殿建築工藝與百年儒風書香文化。</span>
+          <div class="guide-cta">前往深度導覽 ↗</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -2170,6 +2308,77 @@ $$('.nav a').forEach(function(a){a.addEventListener('click',function(){setMenu(f
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&site.classList.contains('open')){setMenu(false);mb.focus()}});
 document.addEventListener('click',function(e){if(site.classList.contains('open')&&!site.contains(e.target))setMenu(false)});
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- deep guide external links & chooser modal ---------- */
+/* 團員深度導覽網頁完成後，將網址填入下方 bt（保安宮）與 ct（臺北市孔廟）即可自動以新分頁開啟 */
+var DEEP_GUIDE_URLS={
+  bt:'', // 大龍峒保安宮深度導覽網址（待填入）
+  ct:''  // 臺北市孔廟深度導覽網址（待填入）
+};
+var DEEP_GUIDE_NAMES={bt:'大龍峒保安宮',ct:'臺北市孔廟'};
+function guideHref(id){return DEEP_GUIDE_URLS[id]||'#'}
+function syncGuideLinks(){
+  $$('a[data-guide]').forEach(function(a){
+    var id=a.getAttribute('data-guide'),u=DEEP_GUIDE_URLS[id];
+    a.setAttribute('href',u||'#');
+    a.setAttribute('target','_blank');
+    a.setAttribute('rel','noopener noreferrer');
+  });
+  $$('[data-guide-soon]').forEach(function(el){
+    var id=el.getAttribute('data-guide-soon');
+    el.hidden=!!DEEP_GUIDE_URLS[id];
+  });
+}
+var guideModal=$('#guide-modal'),guideSheet=$('.guide-sheet',guideModal),guideLastFocus=null;
+function openGuideModal(){
+  if(!guideModal)return;
+  guideLastFocus=document.activeElement;
+  syncGuideLinks();
+  guideModal.hidden=false;
+  document.documentElement.style.overflow='hidden';
+  if(guideSheet)guideSheet.scrollTop=0;
+  var cb=$('.m-close',guideModal);if(cb)cb.focus();
+}
+function closeGuideModal(){
+  if(!guideModal||guideModal.hidden)return;
+  guideModal.hidden=true;
+  if(!modal||modal.hidden)document.documentElement.style.overflow='';
+  if(guideLastFocus&&guideLastFocus.focus){try{guideLastFocus.focus()}catch(e){}}
+}
+var heroGuideBtn=$('#hero-guide-btn');
+if(heroGuideBtn)heroGuideBtn.addEventListener('click',openGuideModal);
+if(guideModal){
+  $$('[data-guide-close]',guideModal).forEach(function(b){b.addEventListener('click',closeGuideModal)});
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&guideModal&&!guideModal.hidden)closeGuideModal();
+});
+document.addEventListener('click',function(e){
+  var gLink=e.target&&e.target.closest?e.target.closest('a[data-guide]'):null;
+  if(gLink){
+    var gid=gLink.getAttribute('data-guide'),url=DEEP_GUIDE_URLS[gid];
+    if(!url){
+      e.preventDefault();
+      toast('「'+(DEEP_GUIDE_NAMES[gid]||'古蹟')+'深度導覽」網頁籌備中，上線後將以新分頁開啟！');
+      return;
+    }
+    gLink.setAttribute('href',url);
+    gLink.setAttribute('target','_blank');
+    gLink.setAttribute('rel','noopener noreferrer');
+    if(guideModal&&!guideModal.hidden)closeGuideModal();
+    return;
+  }
+  /* 全站防呆：凡連往外部 http/https 網頁一律強制新分頁開啟 */
+  var ext=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+  if(ext){
+    var hr=ext.getAttribute('href')||'';
+    if(/^https?:\/\//i.test(hr)){
+      ext.setAttribute('target','_blank');
+      ext.setAttribute('rel','noopener noreferrer');
+    }
+  }
+});
+syncGuideLinks();
 
 /* ---------- data ---------- */
 var CATS={
@@ -2823,7 +3032,7 @@ function openPlace(id,opener){
   if(p.payment)dlHtml+='<dt>付款方式</dt><dd>'+esc(p.payment)+'</dd>';
   if(p.phone)dlHtml+='<dt>聯絡電話</dt><dd><a href="tel:'+esc(p.phone.replace(/[^0-9+*#-]/g,''))+'">'+esc(p.phone)+'</a></dd>';
   dlHtml+='<dt>地址</dt><dd>'+esc(p.addr||'台北市大同區大龍峒')+'</dd>';
-  if(p.website)dlHtml+='<dt>網站 / FB</dt><dd><a href="'+esc(p.website)+'" target="_blank" rel="noopener">'+esc(p.website)+'</a></dd>';
+  if(p.website)dlHtml+='<dt>網站 / FB</dt><dd><a href="'+esc(p.website)+'" target="_blank" rel="noopener noreferrer">'+esc(p.website)+'</a></dd>';
 
   var catTags=(p.catLabels&&p.catLabels.length?p.catLabels:[p.catLabel||CATS[p.c].label])
     .map(function(lb){return '<span class="tag">'+esc(lb)+'</span>'}).join('');
@@ -2860,8 +3069,10 @@ function openPlace(id,opener){
    +'<div class="hi">'+hiHtml+'</div>'
    +'<dl class="hours">'+dlHtml+'</dl>'
    +(p.tip?'<p class="note">'+esc(p.tip)+'</p>':'')
-   +'<div class="m-actions"><a class="btn btn--primary" href="'+gmap(p)+'" target="_blank" rel="noopener">Google 地圖導航</a>'
-   +(p.website?'<a class="btn btn--ghost" href="'+esc(p.website)+'" target="_blank" rel="noopener">前往網站 / FB</a>':'')
+   +'<div class="m-actions">'
+   +(p.id==='bt'||p.id==='ct'?'<a class="btn btn--guide" href="'+esc(guideHref(p.id))+'" data-guide="'+p.id+'" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>':'')
+   +'<a class="btn btn--primary" href="'+gmap(p)+'" target="_blank" rel="noopener noreferrer">Google 地圖導航</a>'
+   +(p.website?'<a class="btn btn--ghost" href="'+esc(p.website)+'" target="_blank" rel="noopener noreferrer">前往網站 / FB</a>':'')
    +'<button type="button" class="btn btn--ghost" data-close>關閉</button></div></div>';
   $('#m-body').innerHTML=html;
   wireSlideImages($('#m-body'));
@@ -3996,9 +4207,9 @@ function renderPlanner(){
    +'<ol class="it-list" id="it-list">'+stopsHtml+'</ol>'
    +endAddHtml
    +'<div class="res-actions">'
-     +'<a class="res-nav-btn" id="pl-nav-btn" href="'+gdirHref+'" target="_blank" rel="noopener">'+navSvg+'<span>開始導航</span></a>'
+     +'<a class="res-nav-btn" id="pl-nav-btn" href="'+gdirHref+'" target="_blank" rel="noopener noreferrer">'+navSvg+'<span>開始導航</span></a>'
      +'<div class="res-sub-acts">'
-       +'<a class="res-sub-btn is-line" id="pl-line-btn" target="_blank" rel="noopener" href="'+lineHref+'" aria-label="透過 LINE 分享這份行程">'+lineSvg+'<span>LINE 分享</span></a>'
+       +'<a class="res-sub-btn is-line" id="pl-line-btn" target="_blank" rel="noopener noreferrer" href="'+lineHref+'" aria-label="透過 LINE 分享這份行程">'+lineSvg+'<span>LINE 分享</span></a>'
        +'<button type="button" class="res-sub-btn" id="r-copy">'+copySvg+'<span>複製行程</span></button>'
      +'</div>'
    +'</div></article>';
