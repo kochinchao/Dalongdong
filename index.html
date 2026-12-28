@@ -921,9 +921,10 @@ h2{
 }
 .btn--primary:hover{
   transform:translateY(-2px);
-  background:linear-gradient(180deg,#d8482b,var(--hot-text));
-  border-color:var(--hot-text);
-  box-shadow:var(--p-edge-dark),0 5px 0 #8f2511,0 10px 22px rgba(194,58,31,.28);
+  background:linear-gradient(180deg,#1A568C,#092D50);
+  border-color:#092D50;
+  color:var(--on-deep);
+  box-shadow:var(--p-edge-dark),0 5px 0 #051A30,0 10px 22px rgba(13,59,102,.32);
 }
 .btn--ghost:hover{background:var(--deep);color:var(--paper);border-color:var(--deep)}
 .band--deep .btn--primary{
@@ -1455,101 +1456,131 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
 }
 .aud-times{display:flex;align-items:center;justify-content:space-between;font:600 .72rem/1.2 var(--font-body);color:var(--muted)}
 
-/* Prominent 3D Papercraft Deep-Guide Buttons & Chooser Dialog */
+/* Prominent 3D Papercraft Deep-Guide Buttons, Unified Action Grids & Single-Screen Chooser Dialog */
 .btn--guide{
-  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
-  border:1px solid rgba(158,38,16,.45);
+  background:linear-gradient(180deg,#F86B47 0%,#DF4224 100%);
+  border:1px solid rgba(158,38,16,.38);
   color:#FFFDF5;
-  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.55),0 3px 0 #9E2610,0 7px 18px rgba(229,68,36,.32);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.52),0 3px 0 #9E2610,0 6px 15px rgba(223,66,36,.28);
 }
 .btn--guide:hover{
   transform:translateY(-2px);
-  background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%);
+  background:linear-gradient(180deg,#FF7B59 0%,#EA4B2C 100%);
   border-color:#8F200C;
   color:#FFFDF5;
-  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.65),0 5px 0 #8A1E0B,0 11px 24px rgba(229,68,36,.42);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.62),0 5px 0 #8A1E0B,0 10px 22px rgba(223,66,36,.36);
 }
 .btn--guide:active{
   transform:translateY(1px);
-  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.45),0 1px 0 #9E2610,0 2px 6px rgba(229,68,36,.26);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.45),0 1px 0 #9E2610,0 2px 6px rgba(223,66,36,.22);
 }
-.btn--guide .ic{width:1.08em;height:1.08em;fill:currentColor;stroke:none}
+.btn--guide .ic,.about-guide-btn .ic,.guide-cta .ic{width:1.05em;height:1.05em;fill:currentColor;stroke:none;flex:none}
 @media(max-width:519px){.cta-row .btn--guide{grid-column:1/-1}}
 
+/* Unified symmetric 2-column action bar inside About cards */
 .about-acts{
   margin-top:auto;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:.55rem;flex-wrap:wrap;padding-top:.2rem;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.6rem;padding-top:.35rem;
 }
-.about-acts .about-link{margin-top:0}
+.about-acts .about-link{
+  margin-top:0;align-self:stretch;width:100%;justify-content:center;
+  min-height:42px;padding:.35rem .7rem;border-radius:999px;
+  border:1px solid rgba(13,59,102,.16);
+  background:var(--p-paper-hi);color:var(--deep);
+  font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:var(--tr-ui);white-space:nowrap;
+  box-shadow:var(--p-edge),0 3px 0 rgba(13,59,102,.14),0 5px 12px rgba(13,59,102,.10);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,color .16s ease;
+}
+.about-acts .about-link:hover{
+  transform:translateY(-2px);background:var(--deep);color:var(--on-deep);border-color:var(--deep);
+  box-shadow:var(--p-edge-dark),0 4px 0 #072340,0 8px 16px rgba(13,59,102,.20);
+}
+.about-acts .about-link:active{transform:translateY(1px);box-shadow:var(--p-edge),0 1px 0 rgba(13,59,102,.14)}
 .about-guide-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.28rem;
-  min-height:38px;padding:.24rem .98rem;border-radius:999px;
-  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
-  border:1px solid rgba(158,38,16,.45);
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;
+  width:100%;min-height:42px;padding:.35rem .7rem;border-radius:999px;
+  background:linear-gradient(180deg,#F86B47 0%,#DF4224 100%);
+  border:1px solid rgba(158,38,16,.38);
   color:#FFFDF5;text-decoration:none;
   font:700 var(--t-sub)/1.2 var(--font-body);letter-spacing:var(--tr-ui);white-space:nowrap;
-  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.55),0 3px 0 #9E2610,0 6px 14px rgba(229,68,36,.30);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.52),0 3px 0 #9E2610,0 6px 14px rgba(223,66,36,.26);
   transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;
 }
 .about-guide-btn:hover{
   transform:translateY(-2px);
-  background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%);
+  background:linear-gradient(180deg,#FF7B59 0%,#EA4B2C 100%);
   color:#FFFDF5;
-  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.65),0 4px 0 #8A1E0B,0 10px 20px rgba(229,68,36,.38);
+  box-shadow:inset 0 1.5px 0 rgba(255,244,210,.62),0 4px 0 #8A1E0B,0 10px 20px rgba(223,66,36,.34);
 }
-.about-guide-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #9E2610,0 2px 5px rgba(229,68,36,.24)}
+.about-guide-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #9E2610,0 2px 5px rgba(223,66,36,.22)}
 
-/* Deep Guide Chooser Dialog */
-.guide-modal{align-items:center;padding:16px}
+/* Unified symmetric 2-column action bar inside Place Detail Modal */
+.m-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding-top:.15rem}
+.m-actions .btn{width:100%;min-height:44px;padding:.45rem .7rem;font-size:var(--t-sub);white-space:nowrap}
+.m-actions.is-3 .btn--primary{grid-column:1/-1}
+
+/* Deep Guide Chooser Dialog — One-Screen Mobile Friendly */
+.guide-modal{align-items:center;padding:14px}
 .guide-sheet{
-  position:relative;width:100%;max-width:520px;max-height:90dvh;overflow:auto;
+  position:relative;width:100%;max-width:480px;max-height:90dvh;overflow:auto;
   background:var(--paper);background-image:var(--p-grain);color:var(--ink);
-  border-radius:24px;border:1px solid rgba(13,59,102,.15);
-  padding:1.35rem 1.25rem 1.35rem;
+  border-radius:22px;border:1px solid rgba(13,59,102,.15);
+  padding:1.1rem 1.05rem 1.15rem;
   box-shadow:var(--p-edge),0 6px 0 rgba(226,210,162,.8),var(--p-sh-lg);
   animation:guidePop .2s cubic-bezier(.22,1,.36,1);
 }
+@media(min-width:560px){.guide-sheet{max-width:520px;padding:1.3rem 1.25rem 1.35rem}}
 @keyframes guidePop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.guide-head{padding-right:2.4rem;margin-bottom:1rem;display:grid;gap:.28rem}
+.guide-head{padding-right:2.4rem;margin-bottom:.85rem;display:grid;gap:.18rem}
 .guide-head h3{font:900 var(--t-h3)/var(--lh-head) var(--font-display);color:var(--deep);letter-spacing:var(--tr-head)}
-.guide-head p{font-size:var(--t-meta);line-height:1.55;color:var(--muted)}
-.guide-grid{display:grid;gap:.8rem}
-@media(min-width:480px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guide-head p{font-size:var(--t-caption);line-height:1.45;color:var(--muted)}
+.guide-grid{display:grid;gap:.7rem}
 .guide-card{
-  display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  background:var(--p-paper-hi);border-radius:18px;overflow:hidden;
-  border:1.5px solid rgba(13,59,102,.12);
-  box-shadow:var(--p-edge),0 4px 0 rgba(226,210,162,.72),var(--p-sh-sm);
+  display:grid;grid-template-columns:92px minmax(0,1fr);align-items:stretch;
+  text-decoration:none;color:inherit;
+  background:var(--p-paper-hi);border-radius:16px;overflow:hidden;
+  border:1px solid rgba(13,59,102,.12);
+  box-shadow:var(--p-edge),0 3px 0 rgba(226,210,162,.72),var(--p-sh-sm);
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
 .guide-card:hover{
-  transform:translateY(-3px);border-color:var(--hot);
-  box-shadow:var(--p-edge),0 6px 0 rgba(232,73,42,.24),var(--p-sh-md);
+  transform:translateY(-2px);border-color:var(--hot);
+  box-shadow:var(--p-edge),0 5px 0 rgba(223,66,36,.24),var(--p-sh-md);
 }
-.guide-pic{position:relative;aspect-ratio:16/10;background:var(--cream);overflow:hidden}
+.guide-pic{position:relative;background:var(--cream);overflow:hidden;min-height:102px}
 .guide-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .guide-card:hover .guide-pic img{transform:scale(1.05)}
+.guide-card-body{padding:.68rem .8rem .72rem;display:flex;flex-direction:column;gap:.24rem;min-width:0}
+.guide-card-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.guide-card-body b{font:900 1.02rem/1.25 var(--font-display);color:var(--deep);white-space:nowrap}
 .guide-soon{
-  position:absolute;top:.55rem;right:.55rem;
-  padding:.14rem .55rem;border-radius:999px;
-  background:rgba(13,59,102,.88);color:var(--sun);
-  font:700 .7rem/1.25 var(--font-body);letter-spacing:.04em;
-  backdrop-filter:blur(4px);
+  flex:none;padding:.1rem .46rem;border-radius:999px;
+  background:var(--cream);color:var(--deep);border:1px solid rgba(13,59,102,.14);
+  font:700 .66rem/1.25 var(--font-body);letter-spacing:.03em;white-space:nowrap;
 }
 .guide-soon[hidden]{display:none}
-.guide-card-body{padding:.85rem .9rem .95rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-.guide-card-body b{font:900 1.06rem/1.3 var(--font-display);color:var(--deep)}
-.guide-card-body span{font-size:var(--t-caption);line-height:1.5;color:var(--muted)}
+.guide-card-body>span{
+  font-size:var(--t-caption);line-height:1.42;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
 .guide-cta{
-  margin-top:auto;padding-top:.45rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:.25rem;
-  width:100%;min-height:36px;border-radius:999px;
-  background:linear-gradient(180deg,#FF6E4A 0%,#E54424 100%);
-  color:#FFFDF5;font:700 var(--t-meta)/1.2 var(--font-body);
+  margin-top:auto;padding:.24rem .78rem;align-self:flex-start;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3em;
+  min-height:30px;border-radius:999px;
+  background:linear-gradient(180deg,#F86B47 0%,#DF4224 100%);
+  color:#FFFDF5;font:700 .76rem/1.1 var(--font-body);
   box-shadow:inset 0 1px 0 rgba(255,244,210,.5),0 2px 0 #9E2610;
 }
-.guide-card:hover .guide-cta{background:linear-gradient(180deg,#FF7E5D 0%,#F04E2E 100%)}
+.guide-cta span{color:#FFFDF5}
+.guide-card:hover .guide-cta{background:linear-gradient(180deg,#FF7B59 0%,#EA4B2C 100%)}
+@media(min-width:560px){
+  .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  .guide-card{grid-template-columns:1fr;display:flex;flex-direction:column}
+  .guide-pic{aspect-ratio:16/10;min-height:0}
+  .guide-card-body{padding:.8rem .88rem .9rem;gap:.32rem;flex:1}
+  .guide-cta{width:100%;min-height:36px;font-size:var(--t-meta);margin-top:.35rem}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2126,7 +2157,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
           <p>同安先民渡海創建大龍峒保安宮主祀保生大帝，殿內保存精彩「對場作」交趾陶與彩繪壁畫，修復成果更榮獲聯合國教科文組織亞太文化遺產保護獎。</p>
           <div class="about-acts">
             <a class="about-link" href="https://www.baoan.org.tw/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a>
-            <a class="about-guide-btn" href="#" data-guide="bt" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>
+            <a class="about-guide-btn" href="#" data-guide="bt" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></a>
           </div>
         </div>
       </article>
@@ -2140,7 +2171,7 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
           <p>清代曾孕育多位舉人與秀才，名門陳悅記家族捐地興建臺北市孔廟與文昌書院；如今百年紅牆旁緊鄰早市、老宅咖啡與夜市，保留台北最迷人的慢活氣息。</p>
           <div class="about-acts">
             <a class="about-link" href="https://tct.gov.taipei/" target="_blank" rel="noopener noreferrer">前往官網 ↗</a>
-            <a class="about-guide-btn" href="#" data-guide="ct" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>
+            <a class="about-guide-btn" href="#" data-guide="ct" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></a>
           </div>
         </div>
       </article>
@@ -2255,29 +2286,27 @@ h3,h4{font:700 var(--t-title)/var(--lh-ui) var(--font-body);letter-spacing:var(-
     <div class="guide-head">
       <p class="eyebrow">Deep Guide</p>
       <h3 id="guide-m-title">選擇深度導覽景點</h3>
-      <p>想先深入認識哪一座百年古蹟？點選後將以新分頁開啟專屬導覽頁。</p>
+      <p>點選百年古蹟，將以新分頁開啟專屬導覽頁。</p>
     </div>
     <div class="guide-grid">
       <a class="guide-card" href="#" data-guide="bt" target="_blank" rel="noopener noreferrer">
         <div class="guide-pic">
           <img src="images/spots/bt-1.jpg" alt="大龍峒保安宮" loading="lazy" decoding="async">
-          <span class="guide-soon" data-guide-soon="bt">即將上線</span>
         </div>
         <div class="guide-card-body">
-          <b>大龍峒保安宮</b>
-          <span>探索對場作交趾陶、潘麗水彩繪與三百年保生大帝信仰。</span>
-          <div class="guide-cta">前往深度導覽 ↗</div>
+          <div class="guide-card-top"><b>大龍峒保安宮</b><span class="guide-soon" data-guide-soon="bt">即將上線</span></div>
+          <span>對場作交趾陶、潘麗水彩繪與三百年保生大帝信仰。</span>
+          <div class="guide-cta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></div>
         </div>
       </a>
       <a class="guide-card" href="#" data-guide="ct" target="_blank" rel="noopener noreferrer">
         <div class="guide-pic">
           <img src="images/spots/ct-1.jpg" alt="臺北市孔廟" loading="lazy" decoding="async">
-          <span class="guide-soon" data-guide-soon="ct">即將上線</span>
         </div>
         <div class="guide-card-body">
-          <b>臺北市孔廟</b>
-          <span>走進萬仞宮牆、大成殿建築工藝與百年儒風書香文化。</span>
-          <div class="guide-cta">前往深度導覽 ↗</div>
+          <div class="guide-card-top"><b>臺北市孔廟</b><span class="guide-soon" data-guide-soon="ct">即將上線</span></div>
+          <span>萬仞宮牆、大成殿建築工藝與百年儒風書香文化。</span>
+          <div class="guide-cta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></div>
         </div>
       </a>
     </div>
@@ -3069,8 +3098,8 @@ function openPlace(id,opener){
    +'<div class="hi">'+hiHtml+'</div>'
    +'<dl class="hours">'+dlHtml+'</dl>'
    +(p.tip?'<p class="note">'+esc(p.tip)+'</p>':'')
-   +'<div class="m-actions">'
-   +(p.id==='bt'||p.id==='ct'?'<a class="btn btn--guide" href="'+esc(guideHref(p.id))+'" data-guide="'+p.id+'" target="_blank" rel="noopener noreferrer">深度導覽 ↗</a>':'')
+   +'<div class="m-actions'+((!(p.id==='bt'||p.id==='ct')&&p.website)?' is-3':'')+'">'
+   +(p.id==='bt'||p.id==='ct'?'<a class="btn btn--guide" href="'+esc(guideHref(p.id))+'" data-guide="'+p.id+'" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 5.7 5.7 2.3-5.7 2.3-2.3 5.7-2.3-5.7L4 10.5l5.7-2.3z"/></svg><span>深度導覽</span></a>':'')
    +'<a class="btn btn--primary" href="'+gmap(p)+'" target="_blank" rel="noopener noreferrer">Google 地圖導航</a>'
    +(p.website?'<a class="btn btn--ghost" href="'+esc(p.website)+'" target="_blank" rel="noopener noreferrer">前往網站 / FB</a>':'')
    +'<button type="button" class="btn btn--ghost" data-close>關閉</button></div></div>';
