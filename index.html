@@ -2932,7 +2932,13 @@ function loadLiveStoresFromSheet(){
           payment:st.paymentMethods||'',
           phone:st.phone||'',
           addr:st.address||'',
-          website:st.website||'',
+          website:(function(w){
+            var s=String(w||'').trim();
+            if(!s)return '';
+            if(/^https?:\/\//i.test(s))return s;
+            if(/^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(s))return 'https://'+s;
+            return '';
+          })(st.website),
           photos:photos,
           tip:''
         };
